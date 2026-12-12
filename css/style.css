@@ -561,8 +561,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     height: 3rem;
     /* Følger projektlinksområdernes 48 px højde. */
 
-    font-size: 1.375rem;
-    /* Svarer til Figma-undermenuens 22 px tekst. */
+    font-size: 1.125rem;
+    /* Bruger de godkendte 18 px, så begge projektetiketter holder sig inden for deres knapper. */
 }
 /* Projektlinks er mindre end hovedmenuens links. */
 
@@ -1479,34 +1479,34 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 /* Fælles størrelse og visning for de sociale links på mobil. */
 
 .social-link--linkedin {
-    --icon-default: url("../assets/icons/linkedin-mobile-default.png");
+    --icon-default: url("../assets/icons/linkedin-mobile-default.svg");
     /* Lokal eksport af ikonets starttilstand. */
 
-    --icon-glitch-one: url("../assets/icons/linkedin-mobile-glitch-1.png");
+    --icon-glitch-one: url("../assets/icons/linkedin-mobile-glitch-1.svg");
     /* Lokal eksport af første glitch-tilstand. */
 
-    --icon-glitch-two: url("../assets/icons/linkedin-mobile-glitch-2.png");
+    --icon-glitch-two: url("../assets/icons/linkedin-mobile-glitch-2.svg");
     /* Lokal eksport af anden glitch-tilstand. */
 
-    --icon-active: url("../assets/icons/linkedin-mobile-active.png");
+    --icon-active: url("../assets/icons/linkedin-mobile-active.svg");
     /* Lokal eksport af ikonets aktive tilstand. */
 }
-/* De fire originale mobiltilstande for linkedin. */
+/* LinkedIn-tilstandene bruger SVG, hvor Figma-eksportens uvedkommende sidebaggrund er fjernet. */
 
 .social-link--mail {
-    --icon-default: url("../assets/icons/mail-mobile-default.png");
+    --icon-default: url("../assets/icons/mail-mobile-default.svg");
     /* Lokal eksport af ikonets starttilstand. */
 
-    --icon-glitch-one: url("../assets/icons/mail-mobile-glitch-1.png");
+    --icon-glitch-one: url("../assets/icons/mail-mobile-glitch-1.svg");
     /* Lokal eksport af første glitch-tilstand. */
 
-    --icon-glitch-two: url("../assets/icons/mail-mobile-glitch-2.png");
+    --icon-glitch-two: url("../assets/icons/mail-mobile-glitch-2.svg");
     /* Lokal eksport af anden glitch-tilstand. */
 
-    --icon-active: url("../assets/icons/mail-mobile-active.png");
+    --icon-active: url("../assets/icons/mail-mobile-active.svg");
     /* Lokal eksport af ikonets aktive tilstand. */
 }
-/* De fire originale mobiltilstande for mail. */
+/* Mailtilstandene bruger SVG, så siden er synlig omkring de runde ikoner. */
 
 .social-link.is-animating::before {
     animation: social-touch 360ms step-end;
@@ -3051,6 +3051,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     .desktop-submenu .desktop-button {
         height: 5.1623rem;
         /* Følger projektlinksområdernes 82,597 px højde. */
+
+        font-size: 1.125rem;
+        /* Gør begge underknappers tekst 18 px; animationsudsnittene arver samme størrelse. */
     }
     /* Undermenuens links har deres egen aflæste størrelse. */
 
@@ -3091,31 +3094,31 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     /* Sociale links får deres desktopstørrelse. */
 
     .social-link--linkedin {
-        --icon-default: url("../assets/icons/linkedin-desktop-default.png");
+        --icon-default: url("../assets/icons/linkedin-desktop-default.svg");
         /* Den originale desktop-starttilstand. */
 
-        --icon-glitch-one: url("../assets/icons/linkedin-desktop-glitch-1.png");
+        --icon-glitch-one: url("../assets/icons/linkedin-desktop-glitch-1.svg");
         /* Første originale desktop-glitchtilstand. */
 
-        --icon-glitch-two: url("../assets/icons/linkedin-desktop-glitch-2.png");
+        --icon-glitch-two: url("../assets/icons/linkedin-desktop-glitch-2.svg");
         /* Anden originale desktop-glitchtilstand. */
 
-        --icon-active: url("../assets/icons/linkedin-desktop-active.png");
+        --icon-active: url("../assets/icons/linkedin-desktop-active.svg");
         /* Den originale afsluttende hover-tilstand. */
     }
     /* Desktopfilerne for linkedin erstatter mobilfilerne. */
 
     .social-link--mail {
-        --icon-default: url("../assets/icons/mail-desktop-default.png");
+        --icon-default: url("../assets/icons/mail-desktop-default.svg");
         /* Den originale desktop-starttilstand. */
 
-        --icon-glitch-one: url("../assets/icons/mail-desktop-glitch-1.png");
+        --icon-glitch-one: url("../assets/icons/mail-desktop-glitch-1.svg");
         /* Første originale desktop-glitchtilstand. */
 
-        --icon-glitch-two: url("../assets/icons/mail-desktop-glitch-2.png");
+        --icon-glitch-two: url("../assets/icons/mail-desktop-glitch-2.svg");
         /* Anden originale desktop-glitchtilstand. */
 
-        --icon-active: url("../assets/icons/mail-desktop-active.png");
+        --icon-active: url("../assets/icons/mail-desktop-active.svg");
         /* Den originale afsluttende hover-tilstand. */
     }
     /* Desktopfilerne for mail erstatter mobilfilerne. */
