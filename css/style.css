@@ -5629,3 +5629,798 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 /* Medieforespørgslen respekterer brugerens bevægelsesindstilling uden nye synlige designelementer. */
 
+
+/* ==========================================================
+   13. Contact – mobilversion og formularens visuelle felter
+   Alle nye regler er afgrænset til Contact-sidens klasser.
+   ========================================================== */
+
+@font-face {
+    font-family: "Inter";
+    /* Registrerer den skrifttype, Figma bruger til teksten i desktopfelterne. */
+
+    src: url("../assets/fonts/inter-variable.ttf") format("truetype");
+    /* Henter fonten lokalt fra projektet; den tilhørende OFL-licens ligger i samme mappe. */
+
+    font-style: normal;
+    /* Bruger fontens almindelige, ikke-kursive stil. */
+
+    font-weight: 400;
+    /* Anvender Inter Regular som i de to desktopfelter. */
+
+    font-display: swap;
+    /* Lader tekst vises under indlæsning af den lokale font. */
+}
+/* Inter anvendes kun på Contact-sidens desktopfelter; de tidligere sider beholder Anton. */
+
+.contact-page {
+    background-image: url("../assets/images/contact-glitch-mobile.png");
+    /* Bruger Contact-designets originale mobile glitch-baggrund. */
+}
+/* Mobilens øvrige grundregler genbruges fra de fælles sider. */
+
+.contact-main {
+    padding-top: 1.25rem;
+    /* Giver 20 px efter den 100 px høje mobilheader, så titlen begynder ved 120 px. */
+}
+/* Contact har sin egen aflæste topafstand. */
+
+.contact-page .semester-title {
+    font-size: 2.75rem;
+    /* Følger mobiloverskriftens 44 px og fælles linjeafstand på 66 px. */
+
+    margin-bottom: 1.1875rem;
+    /* Giver 19 px mellem titelboksen og e-mailfeltet. */
+}
+/* Mobiloverskriften står over formularlayoutet. */
+
+.contact-form {
+    display: flex;
+    /* Bruger Flexbox til at stille de to felter og knappen under hinanden. */
+
+    flex-direction: column;
+    /* Bevarer rækkefølgen e-mail, besked og Send. */
+
+    min-width: 0;
+    /* Fjerner fieldset-elementets normale minimumsbredde, så det kan følge små skærme. */
+
+    margin: 0;
+    /* Fjerner browserens standardmargener omkring feltgruppen. */
+
+    padding: 0;
+    /* Fjerner fieldset-elementets standardindrykning. */
+
+    border: 0;
+    /* Fjerner fieldset-standardkanten, som ikke indgår i Figma. */
+}
+/* Feltgruppen har en skjult legend, mens de synlige labels følger Figma. */
+
+.contact-field {
+    --field-shadow-distance: 0.3125rem;
+    /* Gemmer mobilens 5 px forskydning mellem de originale feltflader. */
+
+    position: relative;
+    /* Gør feltgruppen til reference for de dekorative SVG-baggrunde. */
+
+    isolation: isolate;
+    /* Holder feltets dekorative lag bag dets egne tekster. */
+
+    padding: 0.5625rem 1.5rem 0 1.25rem;
+    /* Følger labelens top på 9 px, venstremargen på 20 px og tekstbredden på 306 px ved mobilbredden 390 px. */
+
+    color: var(--color-background);
+    /* Bruger designets mørke tekst på de lyse felter. */
+}
+/* Hvert felt samler sin label, sit indtastningsfelt og to dekorative baggrundslag. */
+
+.contact-field::before, .contact-field::after {
+    content: "";
+    /* Opretter dekorative lag til den originale skygge og feltflade. */
+
+    position: absolute;
+    /* Placerer SVG-formerne efter deres aflæste grænser. */
+
+    background-size: 100% 100%;
+    /* Lader de dekorative feltformer følge feltets responsive mål. */
+
+    background-repeat: no-repeat;
+    /* Viser hver original form én gang. */
+
+    pointer-events: none;
+    /* Lader klik på feltets tekstområde nå label og indtastningsfelt. */
+
+    z-index: -1;
+    /* Holder formerne bag label og indtastning i feltets egen lagrækkefølge. */
+}
+/* Baggrundsformerne indeholder ingen tekst; felterne er almindelig HTML. */
+
+.contact-field::before {
+    inset: var(--field-shadow-distance) 0 0 var(--field-shadow-distance);
+    /* Forskubber den originale pink skygge mod højre og ned. */
+
+    background-image: var(--field-shadow);
+    /* Henter den aktuelle felttypes originale skyggefil. */
+}
+/* Feltets pink baggrundsskygge. */
+
+.contact-field::after {
+    inset: 0 var(--field-shadow-distance) var(--field-shadow-distance) 0;
+    /* Reserverer plads til skyggen under og til højre for den lyse flade. */
+
+    background-image: var(--field-face);
+    /* Henter den aktuelle felttypes originale lyse form. */
+}
+/* Feltets lyse forreste flade. */
+
+.contact-field--email {
+    --field-shadow: url("../assets/images/contact-email-mobile-shadow.svg");
+    /* Bruger den originale pink skygge fra mobilens e-mailfelt. */
+
+    --field-face: url("../assets/images/contact-email-mobile-face.svg");
+    /* Bruger den originale lyse e-mailflade fra Figma. */
+
+    height: 5.5625rem;
+    /* Følger det mobile e-mailområdes højde på 89 px. */
+}
+/* Det mobile e-mailfelt har sin egen form og højde. */
+
+.contact-field--message {
+    --field-shadow: url("../assets/images/contact-message-mobile-shadow.svg");
+    /* Bruger beskedfeltets originale mobile skygge. */
+
+    --field-face: url("../assets/images/contact-message-mobile-face.svg");
+    /* Bruger beskedfeltets originale mobile flade. */
+
+    height: 13.4375rem;
+    /* Følger beskedområdets samlede mobile højde på 215 px. */
+
+    margin-top: 1.625rem;
+    /* Giver Figma-afstanden på 26 px efter e-mailfeltet. */
+}
+/* Det mobile beskedfelt giver plads til flere tekstlinjer. */
+
+.contact-field label {
+    display: block;
+    /* Giver hver label sin egen linje over indtastningen. */
+
+    font-size: 1.3125rem;
+    /* Følger mobilens labelstørrelse på 21 px. */
+
+    line-height: 1.5;
+    /* Giver en labelboks på 31,5 px som i Figma. */
+}
+/* Labels er knyttet til felterne med for og id og bruger Anton. */
+
+.contact-field input, .contact-field textarea {
+    display: block;
+    /* Lader indtastningen følge efter labelen i almindeligt flow. */
+
+    width: 100%;
+    /* Udfylder feltets indvendige tekstområde. */
+
+    min-width: 0;
+    /* Tillader indtastningen at følge feltet på smalle skærme. */
+
+    margin-top: 0.21875rem;
+    /* Giver 3,5 px efter labelboksen, så pladsholderen begynder 44 px fra feltets top. */
+
+    padding: 0;
+    /* Fjerner browserens ekstra indvendige afstande. */
+
+    border: 0;
+    /* Fjerner browserens standardkant, fordi Figma-fladen ligger bag feltet. */
+
+    border-radius: 0;
+    /* Forhindrer browseren i at tilføje afrundede hjørner. */
+
+    font: inherit;
+    /* Bruger lokal Anton på mobil ligesom Figma. */
+
+    font-size: 1rem;
+    /* Følger mobilens tekststørrelse på 16 px. */
+
+    line-height: 1.5;
+    /* Giver 24 px mellem de mobile tekstlinjer. */
+
+    color: var(--color-background);
+    /* Bruger designets mørke farve til indtastet tekst. */
+
+    background: none;
+    /* Lader den originale lyse SVG-form være synlig bag teksten. */
+}
+/* Felterne kan udfyldes med mus og tastatur uden en afsendelsesfunktion. */
+
+.contact-field input {
+    height: 1.5rem;
+    /* Følger den mobile e-mailteksts 24 px høje linje. */
+}
+/* E-mailfeltet er en almindelig enkeltlinjeindtastning. */
+
+.contact-field textarea {
+    height: 9.4375rem;
+    /* Giver 151 px skriveplads inden for den originale mobile feltform. */
+
+    resize: none;
+    /* Holder textarea inden for den skrå feltform, så en manuel udvidelse ikke dækker knappen. */
+
+    overflow: auto;
+    /* Gør længere beskeder tilgængelige ved at scrolle inde i skriveområdet. */
+}
+/* Beskedfeltets indhold kan være længere end den synlige boks. */
+
+.contact-field input::placeholder, .contact-field textarea::placeholder {
+    color: var(--color-background);
+    /* Bruger samme mørke grundfarve som pladsholderne i Figma. */
+
+    opacity: 0.65;
+    /* Følger Figma-pladsholdernes gennemsigtighed på 65 procent. */
+}
+/* Pladsholderne er eksempler; de synlige labels identificerer altid felterne. */
+
+.contact-field input:focus-visible, .contact-field textarea:focus-visible {
+    outline: 2px solid var(--color-background);
+    /* Giver en tydelig mørk fokusmarkering mod den lyse feltflade ved tastaturbetjening. */
+
+    outline-offset: 3px;
+    /* Holder fokusmarkeringen adskilt fra tekstens indtastningsområde. */
+}
+/* Felterne får synligt tastaturfokus uden at ændre deres normale udseende. */
+
+.contact-send {
+    --button-face: url("../assets/images/contact-send-mobile-face.svg");
+    /* Bruger Send-knappens originale lyse mobilflade. */
+
+    --button-shadow: url("../assets/images/contact-send-mobile-shadow.svg");
+    /* Bruger Send-knappens originale pink mobilskygge. */
+
+    --label-inset: 16.17647% 6.85714% 26.47059% 5.14286%;
+    /* Følger den mobile Send-teksts aflæste placering i knapområdet. */
+
+    --label-angle: 0deg;
+    /* Mobilens Send-tekst har ingen rotation. */
+
+    position: relative;
+    /* Gør knappen til reference for dens originale flader og tekst. */
+
+    display: block;
+    /* Viser knappen på mobil, selv om desktopklassen først får generelle regler ved breakpointet. */
+
+    align-self: flex-end;
+    /* Placerer Send-knappen mod formularens højre kant som i Figma. */
+
+    width: 15.625rem;
+    /* Følger Send-knappens mobile bredde på 250 px. */
+
+    max-width: 100%;
+    /* Forhindrer knappen i at blive bredere end formularen. */
+
+    height: 3.035714rem;
+    /* Følger mobilknappens højde på cirka 48,571 px. */
+
+    margin-top: 1.875rem;
+    /* Giver 30 px mellem beskedfelt og Send-knap. */
+
+    font-size: 1.160714rem;
+    /* Følger den aflæste mobile Send-tekst på cirka 18,571 px. */
+
+    color: var(--color-background);
+    /* Bruger mørk Send-tekst på den lyse flade. */
+}
+/* Send er en almindelig type button og har ingen afsendelseshandling. */
+
+.contact-send .button-base {
+    position: absolute;
+    /* Placeringen af det fælles knaplag bruges også på mobil. */
+
+    inset: 0;
+    /* Lader knaplaget fylde Send-knappens område. */
+
+    pointer-events: none;
+    /* Lader selve button-elementet modtage trykket. */
+}
+/* Send genbruger den fælles knapstruktur med egne originale flader. */
+
+.contact-send .button-base::before, .contact-send .button-base::after {
+    content: "";
+    /* Opretter de to dekorative knapflader på mobil. */
+
+    position: absolute;
+    /* Placerer skygge og flade efter deres aflæste mål. */
+
+    background-size: 100% 100%;
+    /* Lader formerne følge knapområdets responsive mål. */
+
+    background-repeat: no-repeat;
+    /* Viser hver original knapform én gang. */
+}
+/* Knapbaggrundene indeholder ingen tekst. */
+
+.contact-send .button-base::before {
+    inset: 8.82353% 0 0 1.714286%;
+    /* Følger mobilskyggens forskydning på cirka 4,286 px. */
+
+    background-image: var(--button-shadow);
+    /* Bruger Send-knappens aktuelle originale skygge. */
+}
+/* Mobilknappens pink skygge. */
+
+.contact-send .button-base::after {
+    inset: 0 1.714286% 8.82353% 0;
+    /* Følger den lyse mobilflades bredde og højde. */
+
+    background-image: var(--button-face);
+    /* Bruger Send-knappens aktuelle originale forreste flade. */
+}
+/* Mobilknappens lyse form. */
+
+.contact-send .button-label {
+    position: absolute;
+    /* Placerer Send-teksten efter Figma-etikettens grænser. */
+
+    inset: var(--label-inset);
+    /* Bruger den aflæste tekstplacering for den aktuelle skærmstørrelse. */
+
+    display: flex;
+    /* Bruger Flexbox til at centrere Send-teksten i tekstboksen. */
+
+    align-items: center;
+    /* Centrerer teksten lodret. */
+
+    justify-content: center;
+    /* Centrerer teksten vandret. */
+
+    transform: rotate(var(--label-angle));
+    /* Følger mobilens lige tekst og desktopversionens hældning. */
+
+    z-index: 1;
+    /* Holder teksten foran knapfladen. */
+}
+/* Send er almindelig HTML-tekst og kan læses af skærmlæsere. */
+
+.contact-send .button-glitch {
+    display: none;
+    /* Desktopudsnittene indgår ikke i den mobile knaps tryktilstand. */
+}
+/* Mobilen bruger Figma-komponentens særskilte trykfarver. */
+
+.contact-send:active {
+    --button-face: url("../assets/images/contact-send-mobile-pressed-face.svg");
+    /* Viser Figma-komponentens originale gule flade, mens knappen trykkes ned. */
+
+    --button-shadow: url("../assets/images/contact-send-mobile-pressed-shadow.svg");
+    /* Viser den originale pink skygge fra tryktilstanden. */
+}
+/* Den mobile tryktilstand kræver kun CSS. */
+
+.contact-page .semester-footer {
+    margin-top: 7.526785rem;
+    /* Følger mobilens cirka 120,429 px fra Send-knappens bund til footerens begyndelse. */
+}
+/* Ved mobilens Figma-højde begynder footeren ved 734 px. */
+
+/* ==========================================================
+   14. Contact – desktop fra det fælles breakpoint på 1100 px
+   ========================================================== */
+
+@media (min-width: 1100px) {
+
+    .contact-page {
+        background-image: none;
+        /* Desktopformularen ligger på Figma-designets ensfarvede grå baggrund. */
+    }
+    /* Kun header og footer viser desktopbaggrundens mønster. */
+
+    .contact-page .site-header, .contact-page .semester-footer {
+        background-image: url("../assets/images/contact-glitch-desktop.png");
+        /* Bruger Contact-designets originale desktopbaggrund i de fælles header- og footerudsnit. */
+    }
+    /* Baggrundens top og bund placeres med de allerede eksisterende regler. */
+
+    .contact-page .semester-home {
+        left: calc(100% - 36.75rem);
+        /* Følger Home-placeringen ved 852 px på en 1440 px skærm og flytter knappen med det åbne panel i smallere desktopvinduer. */
+    }
+    /* Home-knappen bevarer plads foran menuens lyse form. */
+
+    .contact-main {
+        padding: 0;
+        /* Fjerner mobilens indvendige margener, så desktopfelterne kan placeres efter deres egne mål. */
+    }
+    /* Desktopformularen får sit eget afgrænsede område. */
+
+    .contact-page .semester-title {
+        top: 1.90625rem;
+        /* Følger desktoptekstboksens top ved 30,5 px. */
+
+        left: 1.3125rem;
+        /* Følger Contact-titlens venstreplacering på 21 px. */
+
+        font-size: 6rem;
+        /* Følger Figma-overskriftens 96 px. */
+
+        margin: 0;
+        /* Fjerner mobilens afstand under titlen, som nu står i headeren. */
+    }
+    /* Sidens ene h1 gengiver desktopheaderens Contact-titel. */
+
+    .contact-mobile-period {
+        display: none;
+        /* Punktummet efter CONTACT indgår kun i mobilversionen. */
+    }
+    /* Desktopoverskriften står som Contact. */
+
+    .contact-form {
+        width: calc(100% - 27.5625rem);
+        /* Reserverer 441 px til den fast åbne desktopmenu. */
+
+        max-width: 62.4375rem;
+        /* Bevarer Figma-formularområdets bredde på 999 px i større vinduer. */
+
+        padding-top: 5.4375rem;
+        /* Giver 87 px efter headerens bund, så e-mailfeltet begynder ved 264 px. */
+    }
+    /* Felterne følger et lodret Flexbox-flow i området ved siden af menuen. */
+
+    .contact-field {
+        --field-shadow-distance: 0.4375rem;
+        /* Desktopfelterne har en aflæst pink forskydning på 7 px. */
+    }
+    /* De samme dekorative lag får deres originale desktopafstand. */
+
+    .contact-field--email {
+        --field-shadow: url("../assets/images/contact-email-desktop-shadow.svg");
+        /* Bruger desktop-e-mailfeltets originale skygge. */
+
+        --field-face: url("../assets/images/contact-email-desktop-face.svg");
+        /* Bruger desktop-e-mailfeltets originale lyse form. */
+
+        width: 21.25rem;
+        /* Følger det samlede e-mailområdes bredde på 340 px. */
+
+        height: 6.6875rem;
+        /* Følger e-mailområdets højde på 107 px. */
+
+        margin-left: 1.375rem;
+        /* Følger feltets venstreplacering på 22 px. */
+
+        padding: 0.8125rem 2.9375rem 0;
+        /* Følger labelens top på 13 px og indrykning på 47 px i feltet. */
+    }
+    /* Desktop-e-mailfeltet bevarer Figma-designets form og tekstplacering. */
+
+    .contact-field--message {
+        --field-shadow: url("../assets/images/contact-message-desktop-shadow.svg");
+        /* Bruger desktopbeskedfeltets originale pink skygge. */
+
+        --field-face: url("../assets/images/contact-message-desktop-face.svg");
+        /* Bruger desktopbeskedfeltets originale lyse form. */
+
+        width: min(43.5625rem, calc(100% - 10rem));
+        /* Følger Figma-bredden 697 px og gør feltet smallere, når pladsen foran menuen bliver mindre. */
+
+        height: 20.1875rem;
+        /* Følger beskedområdets samlede desktophøjde på 323 px. */
+
+        margin-top: 1.8125rem;
+        /* Giver 29 px efter e-mailfeltets bund. */
+
+        margin-left: 8.625rem;
+        /* Følger beskedfeltets indrykning på 138 px. */
+
+        padding: 2.4375rem 5.3125rem 0 4.0625rem;
+        /* Følger labelens top på 39 px og venstreplacering på 65 px samt et sikkert tekstområde inden for den skrå højrekant. */
+    }
+    /* Beskedfeltet forskydes mod højre som i desktopdesignet. */
+
+    .contact-field label {
+        font-size: 1.5rem;
+        /* Følger desktoplabelens 24 px i Anton. */
+
+        line-height: 1.5;
+        /* Følger labelens 36 px høje tekstboks. */
+    }
+    /* Desktoplabels bruger fortsat Anton. */
+
+    .contact-field input, .contact-field textarea {
+        margin-top: 0;
+        /* Lader tekstfeltet begynde direkte efter desktoplabelens 36 px høje boks. */
+
+        font-family: "Inter", sans-serif;
+        /* Bruger den lokale Inter-font, som fremgår af Figma for desktopfelternes tekst. */
+
+        font-size: 1.125rem;
+        /* Følger den aflæste desktoptekst på 18 px. */
+
+        line-height: 1.375rem;
+        /* Følger pladsholderens aflæste linjehøjde på 22 px. */
+    }
+    /* Inter er afgrænset til disse to desktopindtastninger. */
+
+    .contact-field input {
+        height: 1.375rem;
+        /* Følger e-mailtekstens 22 px høje desktoplinje. */
+    }
+    /* E-mailinputtet følger Figma-pladsholderens tekstboks. */
+
+    .contact-field textarea {
+        height: 7.125rem;
+        /* Giver 114 px skriveplads i et rektangel, der holder sig inden for feltets skrå venstrekant; længere beskeder kan scrolles. */
+    }
+    /* Det synlige skriveområde ligger helt inden for den originale feltform. */
+
+    .contact-send {
+        --button-face: url("../assets/images/contact-send-desktop-face.svg");
+        /* Bruger Send-knappens originale lyse desktopflade. */
+
+        --button-shadow: url("../assets/images/contact-send-desktop-shadow.svg");
+        /* Bruger den originale pink desktopskygge. */
+
+        --button-hover-face: url("../assets/images/contact-send-desktop-hover-face.svg");
+        /* Bruger den originale gule hoverflade. */
+
+        --button-hover-shadow: url("../assets/images/contact-send-desktop-shadow.svg");
+        /* Figma bruger samme pink skygge i normal- og hovertilstand. */
+
+        --label-inset: 8.89% 5.72% 9.06% 1.9%;
+        /* Følger desktop-Send-tekstens aflæste område. */
+
+        --label-angle: 3deg;
+        /* Følger Send-tekstens hældning på desktop. */
+
+        width: 15.625rem;
+        /* Bevarer Figma-knappens desktopbredde på 250 px. */
+
+        height: 5.625rem;
+        /* Følger desktopknappens 90 px høje område. */
+
+        margin: 1.625rem 3.9375rem 0 0;
+        /* Giver 26 px efter beskedfeltet og 63 px til højre, så knappen står ved 686 px i Figma-bredden. */
+
+        font-size: 1.5625rem;
+        /* Følger desktop-Send-tekstens 25 px. */
+    }
+    /* Send genbruger den fælles knapanimation med sine egne originale former. */
+
+    .contact-send .button-base::after {
+        inset: 8.89% 5.6% 22.22% 3.2%;
+        /* Følger desktopfladens originale placering og erstatter mobilens andre proportioner. */
+    }
+    /* Desktopknappens forreste flade. */
+
+    .contact-send .button-glitch {
+        display: block;
+        /* Gør de fælles dekorative glitch-lag tilgængelige for desktopanimationen. */
+    }
+    /* Den fælles CSS skifter mellem normaltilstand og to glitch-billeder over 180 ms. */
+
+    .contact-send .button-base::before {
+        inset: 13.33% 4.4% 17.78% 4.4%;
+        /* Følger Send-skyggens egen aflæste startplacering. */
+    }
+    /* Send-knappens skygge afviger lidt fra de øvrige knappers. */
+
+    .contact-send:hover .button-base::before, .contact-send:focus-visible .button-base::before {
+        inset: 17.78% 2.4% 13.33% 6.4%;
+        /* Følger Send-skyggens egen hover-placering. */
+    }
+    /* Send-knappens originale hover-skyggeplacering. */
+
+    .contact-send .button-glitch--one .button-slice--1 {
+        inset: 8.89% -2% 68.89% 5.2%;
+        /* Følger udsnittets placering i Send-knappens Figma-variant. */
+    }
+    /* Send-effektens aflæste udsnit. */
+
+    .contact-send .button-glitch--one .button-slice--1::before {
+        inset: 40% 2.48% -250% 3.31%;
+        /* Følger den originale skygges beskæring i udsnittet. */
+
+        background-image: url("../assets/images/contact-send-desktop-shadow.svg");
+        /* Bruger netop denne Send-variants originale skyggestykke. */
+    }
+    /* Den originale skygge i Send-effektens udsnit. */
+
+    .contact-send .button-glitch--one .button-slice--1::after {
+        inset: 0 5.79% -210% 0;
+        /* Følger den originale flades beskæring i udsnittet. */
+
+        background-image: url("../assets/images/contact-send-desktop-hover-face.svg");
+        /* Bruger netop denne Send-variants originale fladestykke. */
+    }
+    /* Den originale flade i Send-effektens udsnit. */
+
+    .contact-send .button-glitch--one .button-slice--1 .button-label {
+        inset: 0 5.91% -269.24% -1.34%;
+        /* Følger den aflæste tekstplacering i Send-udsnittet. */
+    }
+    /* Send-tekstens placering under glitch-effekten. */
+
+    .contact-send .button-glitch--one .button-slice--2 {
+        inset: 32.22% 2.8% 46.67% 0.4%;
+        /* Følger udsnittets placering i Send-knappens Figma-variant. */
+    }
+    /* Send-effektens aflæste udsnit. */
+
+    .contact-send .button-glitch--one .button-slice--2::before {
+        inset: -63.16% 2.48% -163.16% 3.31%;
+        /* Følger den originale skygges beskæring i udsnittet. */
+
+        background-image: url("../assets/images/contact-send-desktop-shadow.svg");
+        /* Bruger netop denne Send-variants originale skyggestykke. */
+    }
+    /* Den originale skygge i Send-effektens udsnit. */
+
+    .contact-send .button-glitch--one .button-slice--2::after {
+        inset: -105.26% 5.79% -121.05% 0;
+        /* Følger den originale flades beskæring i udsnittet. */
+
+        background-image: url("../assets/images/contact-send-desktop-hover-face.svg");
+        /* Bruger netop denne Send-variants originale fladestykke. */
+    }
+    /* Den originale flade i Send-effektens udsnit. */
+
+    .contact-send .button-glitch--one .button-slice--2 .button-label {
+        inset: -105.26% 5.91% -183.41% -1.34%;
+        /* Følger den aflæste tekstplacering i Send-udsnittet. */
+    }
+    /* Send-tekstens placering under glitch-effekten. */
+
+    .contact-send .button-glitch--one .button-slice--3 {
+        inset: 54.44% -1.6% 11.11% 4.8%;
+        /* Følger udsnittets placering i Send-knappens Figma-variant. */
+    }
+    /* Send-effektens aflæste udsnit. */
+
+    .contact-send .button-glitch--one .button-slice--3::before {
+        inset: -100% 2.48% 0 3.31%;
+        /* Følger den originale skygges beskæring i udsnittet. */
+
+        background-image: url("../assets/images/contact-send-desktop-shadow.svg");
+        /* Bruger netop denne Send-variants originale skyggestykke. */
+    }
+    /* Den originale skygge i Send-effektens udsnit. */
+
+    .contact-send .button-glitch--one .button-slice--3::after {
+        inset: -125.81% 5.79% 25.81% 0;
+        /* Følger den originale flades beskæring i udsnittet. */
+
+        background-image: url("../assets/images/contact-send-desktop-hover-face.svg");
+        /* Bruger netop denne Send-variants originale fladestykke. */
+    }
+    /* Den originale flade i Send-effektens udsnit. */
+
+    .contact-send .button-glitch--one .button-slice--3 .button-label {
+        inset: -125.81% 5.91% -12.41% -1.34%;
+        /* Følger den aflæste tekstplacering i Send-udsnittet. */
+    }
+    /* Send-tekstens placering under glitch-effekten. */
+
+    .contact-send .button-glitch--two .button-slice--1 {
+        inset: 8.89% 2% 75.56% 1.2%;
+        /* Følger udsnittets placering i Send-knappens Figma-variant. */
+    }
+    /* Send-effektens aflæste udsnit. */
+
+    .contact-send .button-glitch--two .button-slice--1::before {
+        inset: 57.14% 2.48% -400% 3.31%;
+        /* Følger den originale skygges beskæring i udsnittet. */
+
+        background-image: url("../assets/images/contact-send-desktop-shadow.svg");
+        /* Bruger netop denne Send-variants originale skyggestykke. */
+    }
+    /* Den originale skygge i Send-effektens udsnit. */
+
+    .contact-send .button-glitch--two .button-slice--1::after {
+        inset: 0 5.79% -342.86% 0;
+        /* Følger den originale flades beskæring i udsnittet. */
+
+        background-image: url("../assets/images/contact-send-desktop-hover-face.svg");
+        /* Bruger netop denne Send-variants originale fladestykke. */
+    }
+    /* Den originale flade i Send-effektens udsnit. */
+
+    .contact-send .button-glitch--two .button-slice--1 .button-label {
+        inset: 0 5.91% -427.48% -1.34%;
+        /* Følger den aflæste tekstplacering i Send-udsnittet. */
+    }
+    /* Send-tekstens placering under glitch-effekten. */
+
+    .contact-send .button-glitch--two .button-slice--2 {
+        inset: 25.56% -2.8% 42.22% 6%;
+        /* Følger udsnittets placering i Send-knappens Figma-variant. */
+    }
+    /* Send-effektens aflæste udsnit. */
+
+    .contact-send .button-glitch--two .button-slice--2::before {
+        inset: -20.69% 2.48% -93.1% 3.31%;
+        /* Følger den originale skygges beskæring i udsnittet. */
+
+        background-image: url("../assets/images/contact-send-desktop-shadow.svg");
+        /* Bruger netop denne Send-variants originale skyggestykke. */
+    }
+    /* Den originale skygge i Send-effektens udsnit. */
+
+    .contact-send .button-glitch--two .button-slice--2::after {
+        inset: -48.28% 5.79% -65.52% 0;
+        /* Følger den originale flades beskæring i udsnittet. */
+
+        background-image: url("../assets/images/contact-send-desktop-hover-face.svg");
+        /* Bruger netop denne Send-variants originale fladestykke. */
+    }
+    /* Den originale flade i Send-effektens udsnit. */
+
+    .contact-send .button-glitch--two .button-slice--2 .button-label {
+        inset: -48.28% 5.91% -106.37% -1.34%;
+        /* Følger den aflæste tekstplacering i Send-udsnittet. */
+    }
+    /* Send-tekstens placering under glitch-effekten. */
+
+    .contact-send .button-glitch--two .button-slice--3 {
+        inset: 58.89% 1.2% 11.11% 2%;
+        /* Følger udsnittets placering i Send-knappens Figma-variant. */
+    }
+    /* Send-effektens aflæste udsnit. */
+
+    .contact-send .button-glitch--two .button-slice--3::before {
+        inset: -129.63% 2.48% 0 3.31%;
+        /* Følger den originale skygges beskæring i udsnittet. */
+
+        background-image: url("../assets/images/contact-send-desktop-shadow.svg");
+        /* Bruger netop denne Send-variants originale skyggestykke. */
+    }
+    /* Den originale skygge i Send-effektens udsnit. */
+
+    .contact-send .button-glitch--two .button-slice--3::after {
+        inset: -159.26% 5.79% 29.63% 0;
+        /* Følger den originale flades beskæring i udsnittet. */
+
+        background-image: url("../assets/images/contact-send-desktop-hover-face.svg");
+        /* Bruger netop denne Send-variants originale fladestykke. */
+    }
+    /* Den originale flade i Send-effektens udsnit. */
+
+    .contact-send .button-glitch--two .button-slice--3 .button-label {
+        inset: -159.26% 5.91% -14.25% -1.34%;
+        /* Følger den aflæste tekstplacering i Send-udsnittet. */
+    }
+    /* Send-tekstens placering under glitch-effekten. */
+
+    .contact-send:active {
+        --button-face: url("../assets/images/contact-send-desktop-hover-face.svg");
+        /* Desktop bruger sin egen originale gule Send-flade ved tryk. */
+
+        --button-shadow: url("../assets/images/contact-send-desktop-shadow.svg");
+        /* Bevarer desktopformens originale pink skygge under tryk. */
+    }
+    /* Mobilens særskilte formfiler bruges ikke på desktop. */
+
+    .contact-page .semester-footer {
+        margin-top: 2.75rem;
+        /* Følger desktopafstanden på 44 px efter Send-knappens område. */
+    }
+    /* Ved Figma-højden begynder desktopfooteren ved 883 px. */
+
+    .contact-page .contact-navigation {
+        position: fixed;
+        /* Lader navigationen blive stående langs vinduets højre kant. */
+
+        top: 0;
+        /* Følger panelets øverste placering i Contact-designet. */
+
+        bottom: auto;
+        /* Forhindrer den fælles bundregel i at strække panelet til hele dokumentets højde. */
+
+        height: min(100vh, 64rem);
+        /* Følger panelets originale højde på 1024 px og tilpasser det til lavere vinduer. */
+
+        z-index: 10;
+        /* Holder navigation og links foran de dekorative lag. */
+
+        transition: none;
+        /* Det fast åbne panel har ingen glidebevægelse. */
+    }
+    /* Contact-menuen har ingen lukkeknap eller timer; den fælles tilpasning til lave vinduer genbruges. */
+
+}
+/* Alle desktoptilføjelser er afgrænset til Contact-sidens egne klasser. */
+
