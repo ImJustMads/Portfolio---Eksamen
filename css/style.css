@@ -4269,3 +4269,141 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 
 
+/* ==========================================================
+   10. Personal Projects – afgrænsede tillæg til projektlayoutet
+   semester-klasserne genbruges uden at ændre deres regler.
+   ========================================================== */
+
+.personal-page {
+    background-image: url("../assets/images/personal-glitch-mobile.png");
+    /* Bruger den originale mobilbaggrund til Personal Projects. */
+}
+/* Siden genbruger projektlayoutets øvrige mobile grundregler. */
+
+.personal-page .semester-title {
+    font-size: clamp(2rem, 10.25641vw, 2.5rem);
+    /* Følger Figma-størrelsen 40 px ved 390 px og gør den lange titel mindre på smallere mobilskærme. */
+}
+/* Sidens hovedoverskrift holdes inden for mobilens sidemargener. */
+
+.personal-project--print .semester-project-media {
+    aspect-ratio: 345 / 197;
+    /* Følger 3D-billedets 345 × 197 px store mobilområde. */
+
+    margin-left: -1px;
+    /* Følger billedets aflæste venstreplacering på 19 px mod sidens øvrige 20 px. */
+
+    box-shadow: 6px 5px 0 var(--color-pink);
+    /* Bevarer den pink skygges placering ved 25 px, når selve billedet begynder ved 19 px. */
+}
+/* 3D-billedets mobile format og forskydning følger Figma. */
+
+.personal-project--tauren .semester-project-media {
+    aspect-ratio: 345 / 145;
+    /* Følger TaurenFisher-billedets brede mobilformat på 345 × 145 px. */
+}
+/* TaurenFisher har sit eget billedformat i mobilversionen. */
+
+/* ==========================================================
+   11. Personal Projects – desktop fra 1100 px
+   ========================================================== */
+
+@media (min-width: 1100px) {
+
+    .personal-page {
+        background-image: none;
+        /* Desktop bruger den fælles grå projektbaggrund mellem header og footer. */
+    }
+    /* Mobilmønstret ligger ikke bag desktopprojekternes ensfarvede område. */
+
+    .personal-page .site-header {
+        background-image: url("../assets/images/personal-glitch-desktop.png");
+        /* Bruger den øverste del af sidens egen originale desktopbaggrund. */
+    }
+    /* Personal Projects har sit eget headerudsnit af glitch-mønstret. */
+
+    .personal-page .semester-title {
+        top: 2.15625rem;
+        /* Følger titelboksens aflæste top på 34,5 px. */
+
+        font-size: clamp(4.5rem, 6.666667vw, 6rem);
+        /* Bruger Figma-størrelsen 96 px ved 1440 px og gør plads mellem titel og Home-knap ved smallere desktopbredder. */
+    }
+    /* Den lange desktoptitel tilpasses den tilgængelige headerbredde. */
+
+    .personal-page .semester-projects {
+        gap: 3.875rem;
+        /* Følger de 62 px mellem de to desktopprojekter. */
+
+        padding: 1.5rem 1.1875rem 0 1.3125rem;
+        /* Giver 24 px under headeren og de aflæste margener på 21 px til venstre og 19 px til højre. */
+    }
+    /* Desktopoversigten placerer projekterne som i Figma. */
+
+    .personal-page .semester-project {
+        gap: 1.25rem;
+        /* Giver Figma-afstanden på 20 px mellem billede og tekst. */
+
+        min-height: 0;
+        /* Lader hvert projekt følge sit eget billedformat frem for semestersidens 731 px sektioner. */
+
+        padding: 0;
+        /* Oversigtens padding styrer afstanden til sidens kanter. */
+    }
+    /* Projektartiklerne genbruger Flexbox-fordelingen mellem billede og tekst. */
+
+    .personal-page .semester-project-media {
+        margin-left: 0;
+        /* Desktop bruger oversigtens 21 px margen uden mobilens lille billedforskydning. */
+
+        box-shadow: none;
+        /* De pink billedskygger hører til mobilversionen. */
+    }
+    /* Desktopbillederne følger deres egne aflæste områder. */
+
+    .personal-page .personal-project--print .semester-project-media {
+        aspect-ratio: 926 / 528;
+        /* Bevarer 3D-billedets aflæste desktopformat. */
+
+        margin-top: 0.75rem;
+        /* Placerer billedet 12 px under projektoverskriftens begyndelse som i Figma. */
+    }
+    /* 3D-billedets desktopplacering og proportioner. */
+
+    .personal-page .personal-project--tauren .semester-project-media {
+        aspect-ratio: 926 / 389;
+        /* Bevarer TaurenFisher-billedets aflæste desktopformat. */
+
+        margin-top: 0.6875rem;
+        /* Placerer billedet 11 px under projektoverskriftens begyndelse. */
+    }
+    /* TaurenFisher-billedets desktopplacering og proportioner. */
+
+    .personal-page .personal-project--print .semester-project-title {
+        line-height: 1.234375;
+        /* Giver titelboksens 79 px højde ved Figma-størrelsen 64 px. */
+    }
+    /* 3D Print-beskrivelsen følger direkte efter overskriftens aflæste højde. */
+
+    .personal-page .personal-project--tauren .semester-project-title {
+        line-height: 1.21875;
+        /* Giver titelboksens 78 px højde ved Figma-størrelsen 64 px. */
+    }
+    /* TaurenFisher-beskrivelsen følger direkte efter overskriftens aflæste højde. */
+
+    .personal-page .semester-footer {
+        margin-top: 3.875rem;
+        /* Følger de 62 px mellem sidste projekt og desktopfooteren. */
+
+        background-image: url("../assets/images/personal-glitch-desktop.png");
+        /* Bruger sidens originale footerudsnit, som placeres ved bunden af den fælles footerregel. */
+    }
+    /* Footeren følger Personal Projects-designets egen placering og baggrund. */
+
+}
+/* Alle desktoptilpasninger ovenfor er afgrænset med personal-page eller sidens egne projektklasser. */
+
+
+
+
+
