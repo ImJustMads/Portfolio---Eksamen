@@ -1,0 +1,3255 @@
+/* ==========================================================
+   1. Font, designværdier og fælles grundregler
+   Mobilversionen er udgangspunktet. Desktop står nederst.
+   ========================================================== */
+
+@font-face {
+    font-family: "Anton";
+    /* Giver den lokale skrifttype navnet Anton. */
+
+    src: url("../assets/fonts/anton-regular.ttf") format("truetype");
+    /* Henter den originale Anton-font fra projektets egen fontmappe. */
+
+    font-style: normal;
+    /* Bruger fontens almindelige, ikke-kursive stil. */
+
+    font-weight: 400;
+    /* Anton Regular har denne skriftvægt i Figma. */
+
+    font-display: swap;
+    /* Viser tekst, mens fonten indlæses; den lokale fil reducerer ventetiden. */
+}
+/* Registrerer den lokale Anton-font. Fontens licens ligger ved siden af fontfilen. */
+
+:root {
+    --color-background: #292929;
+    /* Gemmer designets mørkegrå baggrundsfarve til genbrug med var(). */
+
+    --color-light: #ede3d2;
+    /* Gemmer designets lyse tekst- og panelfarve. */
+
+    --color-pink: #d90076;
+    /* Gemmer designets pink accentfarve. */
+
+    --color-yellow: #f5ed36;
+    /* Den gule farve bruges i Figma-animationernes glitch-tilstande. */
+
+    --color-button: #444448;
+    /* Gemmer den grå knapfarve fra Figma. */
+
+    --mobile-gutter: 1.25rem;
+    /* 20 px ved browserens normale grundstørrelse; bruges som mobilens sidemargen. */
+}
+/* CSS-variabler samler gennemgående designværdier, så de kan genbruges. */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    /* Lader padding og kanter indgå i elementets angivne bredde og højde. */
+}
+/* Gør det lettere at styre størrelser uden uventet overløb. */
+
+body, h1, p, ul {
+    margin: 0;
+    /* Fjerner browserens standardmargener, så afstandene styres efter Figma. */
+}
+/* Nulstiller kun margener på de elementer, der bruges her. */
+
+ul {
+    padding: 0;
+    /* Fjerner browserens standardindrykning på navigationslister. */
+
+    list-style: none;
+    /* Fjerner punkttegn fra menuerne og listen med sociale links. */
+}
+/* Bevarer listernes semantik og fjerner deres almindelige listeudseende. */
+
+body {
+    font-family: "Anton", sans-serif;
+    /* Bruger lokal Anton. Den generiske reserve bruges kun, hvis fontfilen ikke kan indlæses. */
+
+    font-weight: 400;
+    /* Undgår at browseren kunstigt gør Anton fed. */
+
+    line-height: 1.5;
+    /* Følger Figma-teksternes normale linjebokse, eksempelvis 66 px ved 44 px tekst. */
+
+    color: var(--color-light);
+    /* Bruger designets lyse farve som almindelig tekstfarve. */
+
+    background-color: var(--color-background);
+    /* Dækker området under de dekorative baggrundsbilleder. */
+}
+/* Fælles typografi og grundfarver for hjemmesiden. */
+
+a {
+    color: inherit;
+    /* Lader links arve tekstfarven fra det område, de står i. */
+
+    text-decoration: none;
+    /* Fjerner standardunderstregning, som ikke indgår i Figma-navigationen. */
+}
+/* Giver links det aftalte design uden at ændre deres linkfunktion. */
+
+button, summary {
+    font: inherit;
+    /* Lader knapper og summary bruge Anton og den omgivende tekststørrelse. */
+
+    color: inherit;
+    /* Bevarer områdets tekstfarve på interaktive elementer. */
+
+    cursor: pointer;
+    /* Viser at elementerne kan aktiveres. */
+}
+/* Samler de interaktive elementers grundtypografi. */
+
+button {
+    padding: 0;
+    /* Fjerner browserens indvendige knapafstand. */
+
+    border: 0;
+    /* Fjerner browserens standardkant på knapper. */
+
+    background: none;
+    /* Lader Figma-layoutet være synligt omkring typografiknappen. */
+}
+/* Nulstiller browserens standardudseende på button. */
+
+summary {
+    list-style: none;
+    /* Fjerner details-elementets almindelige trekantsmarkør. */
+}
+/* Summary bevarer sin indbyggede tastatur- og åbn/luk-funktion. */
+
+summary::-webkit-details-marker {
+    display: none;
+    /* Fjerner også standardmarkøren i browsere, der bruger denne pseudoklasse. */
+}
+/* Sikrer at Figma-menuens egne symboler vises. */
+
+a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 3px solid var(--color-yellow);
+    /* Giver en tydelig fokusmarkering ved tastaturbetjening. */
+
+    outline-offset: 4px;
+    /* Lægger fokusmarkeringen uden for elementet, så indholdet stadig kan læses. */
+}
+/* Fokusmarkeringen er et tilgængelighedstillæg og vises ved tastaturfokus. */
+
+.visually-hidden {
+    position: absolute;
+    /* Tager hjælpeteksten ud af det synlige layout. */
+
+    width: 1px;
+    /* Begrænser den visuelle bredde, mens teksten stadig findes i dokumentet. */
+
+    height: 1px;
+    /* Begrænser den visuelle højde uden at bruge display: none. */
+
+    padding: 0;
+    /* Undgår synlig indvendig afstand. */
+
+    overflow: hidden;
+    /* Skjuler tekst, der rækker uden for den lille boks. */
+
+    clip-path: inset(50%);
+    /* Klipper den lille boks væk visuelt. */
+
+    white-space: nowrap;
+    /* Holder hjælpeteksten på én linje. */
+
+    border: 0;
+    /* Undgår en synlig kant omkring hjælpeteksten. */
+}
+/* Skjuler hjælpetekst visuelt og bevarer den for skærmlæsere. */
+
+/* ==========================================================
+   2. Forsidens baggrund og navn på mobil
+   ========================================================== */
+
+.home-page {
+    position: relative;
+    /* Gør siden til reference for desktopnavigationens placering. */
+
+    display: flex;
+    /* Bruger Flexbox til at fordele sidens lodrette plads. */
+
+    flex-direction: column;
+    /* Placerer header og hovedindhold under hinanden. */
+
+    min-height: 100vh;
+    /* Lader baggrunden mindst dække hele vinduets højde. */
+
+    background-image: url("../assets/images/glitch-mobile.png");
+    /* Bruger kun Figma-baggrunden som billede; indholdet er almindelig HTML. */
+
+    background-size: 100% auto;
+    /* Tilpasser mønstret til bredden og bevarer billedets proportioner. */
+
+    background-repeat: repeat-y;
+    /* Fortsætter baggrunden på lave skærme, hvor siden kan scrolles. */
+
+    background-position: center top;
+    /* Lader mønstret begynde ved sidens øverste kant. */
+}
+/* Forsidens mobile grundlayout og originale glitch-baggrund. */
+
+.site-header {
+    position: relative;
+    /* Gør headeren til reference for navnets placering. */
+
+    z-index: 5;
+    /* Holder navnet synligt over det åbne mobilmenulag. */
+
+    flex-shrink: 0;
+    /* Forhindrer Flexbox i at gøre headeren lavere. */
+
+    height: 6.25rem;
+    /* Svarer til Figma-headerens 100 px. */
+
+    pointer-events: none;
+    /* Lader tryk i headerens tomme område gå videre til menuen nedenunder. */
+}
+/* Headerens faste højde og placering over mobilmenuen. */
+
+.brand {
+    position: absolute;
+    /* Placerer navnet præcist i headeren uden ekstra layoutwrappers. */
+
+    top: 0.625rem;
+    /* Placerer navnets tekstboks 10 px fra toppen. */
+
+    left: var(--mobile-gutter);
+    /* Bruger mobilens 20 px venstremargen. */
+
+    display: flex;
+    /* Bruger Flexbox til at stable navn og Portfolio-tekst. */
+
+    flex-direction: column;
+    /* Placerer Portfolio under navnet. */
+
+    text-transform: uppercase;
+    /* Viser navnet og Portfolio med versaler som i mobilversionen. */
+
+    pointer-events: auto;
+    /* Gør selve navnelinket klikbart, selv om headerens tomme område ikke opfanger tryk. */
+}
+/* Navnelinkets mobile placering og tekstretning. */
+
+.brand-name {
+    display: flex;
+    /* Gør det muligt at ændre navnets retning på desktop. */
+
+    flex-direction: column;
+    /* Placerer de to navnelinjer under hinanden på mobil. */
+}
+/* Navnets to dele følger mobilens linjeskift. */
+
+.brand-first-name {
+    height: 1.875rem;
+    /* Lader næste navnelinje begynde 30 px længere nede som i Figma. */
+
+    font-size: 1.5625rem;
+    /* Svarer til 25 px på første navnelinje. */
+}
+/* Første navnelinje på mobil. */
+
+.brand-last-name {
+    height: 1.5rem;
+    /* Lader Portfolio begynde 24 px under anden navnelinjes begyndelse. */
+
+    font-size: 1.1875rem;
+    /* Svarer til 19 px på anden navnelinje. */
+}
+/* Anden navnelinje på mobil. */
+
+.brand-portfolio {
+    font-size: 1.1875rem;
+    /* Svarer til Figma-designets 19 px. */
+
+    color: var(--color-pink);
+    /* Bevarer designets pink Portfolio-tekst. Kontrastproblemet er gjort opmærksom på i gennemgangen. */
+}
+/* Portfolio-teksten følger mobilens farve og størrelse. */
+
+/* ==========================================================
+   3. Mobilmenu og Projects-undermenu uden JavaScript
+   ========================================================== */
+
+.mobile-navigation {
+    position: relative;
+    /* Bevarer details-elementet som et selvstændigt navigationsområde. */
+
+    z-index: 4;
+    /* Lægger den åbne menu over hovedindholdet. */
+}
+/* Mobilnavigationens lagrækkefølge. */
+
+.menu-toggle {
+    position: absolute;
+    /* Placerer menuknappen i headerens område, selv om details står efter header i HTML. */
+
+    top: -5.1875rem;
+    /* 100 px header minus 17 px topafstand giver -83 px. */
+
+    right: var(--mobile-gutter);
+    /* Holder knappen 20 px fra højre kant. */
+
+    width: 3.625rem;
+    /* Svarer til knappens 58 px bredde. */
+
+    height: 3.625rem;
+    /* Svarer til knappens 58 px højde. */
+
+    background-image: url("../assets/icons/menu-face.svg"), url("../assets/icons/menu-shadow.svg");
+    /* Bruger de to originale Figma-former til knappens flade og pink skygge. */
+
+    background-size: 3.3125rem 3.3125rem;
+    /* Bevarer de to formers oprindelige størrelse på 53 × 53 px. */
+
+    background-position: left top, right bottom;
+    /* Forskyder skyggen 5 px mod højre og ned. */
+
+    background-repeat: no-repeat;
+    /* Viser hver form én gang. */
+
+    z-index: 6;
+    /* Holder knappen over det åbne menulag. */
+}
+/* Hamburgerknappens størrelse og originale knapformer. */
+
+.menu-lines, .menu-lines::before, .menu-lines::after {
+    position: absolute;
+    /* Gør det muligt at placere de tre vandrette streger præcist. */
+
+    width: 1.6875rem;
+    /* Svarer til stregernes 27 px bredde. */
+
+    height: 0.1875rem;
+    /* Svarer til stregernes 3 px højde. */
+
+    background-color: var(--color-background);
+    /* Bruger Figma-stregernes mørkegrå farve. */
+}
+/* De tre streger i den lukkede menuknap. */
+
+.menu-lines {
+    top: 0.875rem;
+    /* Placerer første streg 14 px fra knappens top. */
+
+    left: 0.8125rem;
+    /* Placerer stregerne 13 px fra knappens venstre kant. */
+}
+/* Første hamburgerstregs placering. */
+
+.menu-lines::before, .menu-lines::after {
+    content: "";
+    /* Opretter de to øvrige dekorative streger med CSS. */
+
+    left: 0;
+    /* Lader stregerne begynde samme sted som den første streg. */
+}
+/* Fælles egenskaber for de to ekstra streger. */
+
+.menu-lines::before {
+    top: 0.6875rem;
+    /* Placerer anden streg 11 px under den første. */
+}
+/* Anden hamburgerstreg. */
+
+.menu-lines::after {
+    top: 1.375rem;
+    /* Placerer tredje streg 22 px under den første. */
+}
+/* Tredje hamburgerstreg. */
+
+.menu-close {
+    display: none;
+    /* Skjuler krydset, mens menuen er lukket. */
+
+    position: absolute;
+    /* Placerer krydset i den samme knap som hamburgerikonet. */
+
+    top: 0;
+    /* Følger Figma-krydsets topplacering. */
+
+    left: 0.75rem;
+    /* Placerer krydset 12 px fra venstre kant. */
+
+    font-size: 2.3125rem;
+    /* Svarer til Figma-krydsets 37 px. */
+
+    color: var(--color-background);
+    /* Bruger det mørkegrå kryds fra designet. */
+}
+/* Krydset vises i stedet for hamburgerstreger, når menuen er åben. */
+
+.mobile-navigation[open] .menu-lines {
+    display: none;
+    /* Fjerner hamburgerstregerne i den åbne tilstand. */
+}
+/* Den åbne menu bruger kryds i stedet for streger. */
+
+.mobile-navigation[open] .menu-close {
+    display: block;
+    /* Viser lukkekrydset i den åbne menu. */
+}
+/* Krydset bliver synligt, når details har attributten open. */
+
+.mobile-navigation[open] .menu-toggle {
+    position: fixed;
+    /* Holder lukkeknappen tilgængelig, mens et langt menulag scrolles. */
+
+    top: 1.0625rem;
+    /* Bevarer designets 17 px topafstand. */
+}
+/* Lukkeknappen bliver i vinduets øverste hjørne. */
+
+.mobile-menu {
+    position: fixed;
+    /* Lader menulaget dække vinduet. */
+
+    inset: 0;
+    /* Placerer laget ved alle fire vindueskanter. */
+
+    overflow-y: auto;
+    /* Gør hele menuen tilgængelig på lave skærme. */
+
+    padding: 8.375rem var(--mobile-gutter) 2rem;
+    /* Starter menuens links ved 134 px og bruger 20 px sidemargener. */
+
+    background-color: var(--color-background);
+    /* Bevarer designets mørke baggrund i menulaget. */
+
+    background-image: url("../assets/images/glitch-mobile.png");
+    /* Bruger det originale mobile baggrundsmønster. */
+
+    background-size: 100% auto;
+    /* Bevarer baggrundsbilledets proportioner ved andre mobilbredder. */
+}
+/* Mobilmenuens dækkende og scrollbarbare baggrund. */
+
+.mobile-menu-list {
+    display: flex;
+    /* Bruger Flexbox til menupunkternes rækkefølge. */
+
+    flex-direction: column;
+    /* Placerer menupunkterne lodret. */
+
+    gap: 0.9375rem;
+    /* Svarer til Figma-menuens 15 px mellem hovedpunkterne. */
+}
+/* Hovedpunkternes mobile liste. */
+
+.mobile-link {
+    position: relative;
+    /* Gør linket til reference for formflader og pil. */
+
+    display: flex;
+    /* Bruger Flexbox til at centrere linkteksten. */
+
+    align-items: center;
+    /* Centrerer teksten lodret. */
+
+    justify-content: center;
+    /* Centrerer teksten vandret. */
+
+    height: 4.25rem;
+    /* Svarer til hovedpunkternes 68 px højde. */
+
+    padding: 0 1rem 0.375rem 0.375rem;
+    /* Tager højde for skyggen under og til højre for knapfladen. */
+
+    font-size: 1.6875rem;
+    /* Svarer til menuens 27 px tekst. */
+
+    isolation: isolate;
+    /* Holder knapfladens negative lagrækkefølge inden for linket. */
+}
+/* Fælles mobilklasse til links og Projects-summary. */
+
+.mobile-link::before, .mobile-link::after {
+    content: "";
+    /* Opretter dekorative flader uden at tilføje overflødige HTML-elementer. */
+
+    position: absolute;
+    /* Placerer fladerne bag linkets tekst. */
+
+    width: calc(100% - 0.375rem);
+    /* Reserverer 6 px til den forskudte skygge. */
+
+    height: calc(100% - 0.375rem);
+    /* Holder hele fladen og skyggen inden for linkets højde. */
+
+    background-size: 100% 100%;
+    /* Tilpasser Figma-formerne til det aktuelle linkområde. */
+
+    background-repeat: no-repeat;
+    /* Viser hver original knapform én gang. */
+
+    z-index: -1;
+    /* Lægger dekorationerne bag den læsbare linktekst. */
+}
+/* Dekorative mobilknapflader følger linkets responsive størrelse. */
+
+.mobile-link::before {
+    top: 0.375rem;
+    /* Forskyder skyggen 6 px ned. */
+
+    left: 0.375rem;
+    /* Forskyder skyggen 6 px mod højre. */
+
+    background-image: url("../assets/images/mobile-link-shadow.svg");
+    /* Bruger den originale skygge fra Figma. */
+}
+/* Mobilknappens skygge. */
+
+.mobile-link::after {
+    top: 0;
+    /* Lader knapfladen begynde øverst i linket. */
+
+    left: 0;
+    /* Lader knapfladen begynde ved linkets venstre kant. */
+
+    background-image: url("../assets/images/mobile-link-face.svg");
+    /* Bruger den originale grå knapflade fra Figma. */
+}
+/* Mobilknappens forreste flade. */
+
+.projects-arrow {
+    position: absolute;
+    /* Placerer pilen uafhængigt af den centrerede tekst. */
+
+    top: 1.125rem;
+    /* Følger pilens 18 px topafstand fra Projects-områdets begyndelse. */
+
+    right: 2rem;
+    /* Placerer pilen ved højre side som i Figma. */
+
+    font-size: 1.375rem;
+    /* Giver pilen den aflæste størrelse på 22 px. */
+}
+/* Den dekorative pil ved Projects. */
+
+.projects-arrow::after {
+    content: "▾";
+    /* Viser pilen nedad, når Projects er lukket. */
+}
+/* Lukket Projects-markør. */
+
+.mobile-projects[open] .projects-arrow::after {
+    content: "▴";
+    /* Vender pilen opad i den åbne Projects-undermenu. */
+}
+/* Åben Projects-markør. */
+
+.mobile-submenu {
+    display: flex;
+    /* Bruger Flexbox til de to projektlinks. */
+
+    flex-direction: column;
+    /* Placerer dem under hinanden. */
+
+    gap: 0.625rem;
+    /* Svarer til 10 px mellem projektlinks. */
+
+    margin: 0.9375rem 1.25rem 0;
+    /* Giver 15 px over undermenuen og 20 px ekstra indrykning i hver side. */
+}
+/* Mobilens indrykkede Projects-undermenu. */
+
+.mobile-submenu .mobile-link {
+    height: 3rem;
+    /* Følger projektlinksområdernes 48 px højde. */
+
+    font-size: 1.375rem;
+    /* Svarer til Figma-undermenuens 22 px tekst. */
+}
+/* Projektlinks er mindre end hovedmenuens links. */
+
+.menu-label {
+    margin-top: 2.4375rem;
+    /* Placerer NAVIGATION 39 px under det sidste menupunkt. */
+
+    font-size: 1rem;
+    /* Svarer til Figma-etikettens 16 px. */
+}
+/* Etiketten over de sociale mobilikoner. */
+
+.mobile-navigation[open] ~ .home-main {
+    visibility: hidden;
+    /* Skjuler overskriften bag den åbne menu og fjerner dens knap fra tastaturrækkefølgen. */
+}
+/* Undgår at tastaturbrugere lander på indholdet bag mobilmenuen. */
+
+.desktop-navigation {
+    display: none;
+/* Desktopnavigationen vises først i den godkendte media query. */
+}
+/* Mobilvisningen bruger kun mobilmenuen. */
+.mobile-navigation:not([open]) > .mobile-menu,
+.mobile-projects:not([open]) > .mobile-submenu,
+.desktop-projects:not([open]) > .desktop-submenu {
+    display: none;
+    /* Holder menuindhold skjult og uden for tastaturrækkefølgen, indtil det tilhørende details åbnes. */
+}
+/* Lukkede menuer er skjult uanset browserens indbyggede details-styling. */
+
+.mobile-projects[open] {
+    margin-bottom: -0.3125rem;
+    /* Giver 10 px efter den åbne undermenu, så About Me begynder ved 416 px som i Figma. */
+}
+/* Den åbne mobilundermenu har 5 px mindre afstand til næste hovedpunkt. */
+
+
+
+/* ==========================================================
+   4. Forsidens typografi og glitch-animation
+   ========================================================== */
+
+.home-main {
+    position: relative;
+    /* Giver typografiens fire positioner et fælles referenceområde. */
+
+    flex: 1;
+    /* Lader hovedområdet fylde den ledige højde i sidens Flexbox. */
+
+    min-height: 43.75rem;
+    /* Bevarer Figma-typografiens 700 px høje mobile bevægelsesområde. */
+
+    margin-top: 0.3125rem;
+    /* Lægger 5 px mellem headeren og typografiens område. */
+}
+/* Hovedområdet begynder 105 px fra toppen på mobil. */
+
+.hero-title {
+    font-size: inherit;
+    /* Undgår browserens standardstørrelse på h1. */
+
+    font-weight: 400;
+    /* Bevarer Anton Regular i overskriften. */
+}
+/* Overskriftens typografi styres af den indre knap. */
+
+.hero-trigger {
+    --position-x: 1.25rem;
+    /* Startpositionen er 20 px fra venstre som i Figma. */
+
+    --position-y: 14.375rem;
+    /* Startpositionen er 230 px fra hovedområdets top. */
+
+    --primary-color: var(--color-light);
+    /* Første del af teksten er lys i startpositionen. */
+
+    --secondary-color: var(--color-pink);
+    /* Anden del af teksten er pink i startpositionen. */
+
+    --tone-a: var(--color-light);
+    /* Første af animationens tre skiftende bogstavfarver. */
+
+    --tone-b: var(--color-pink);
+    /* Anden af animationens tre skiftende bogstavfarver. */
+
+    --tone-c: var(--color-yellow);
+    /* Tredje af animationens tre skiftende bogstavfarver. */
+
+    position: absolute;
+    /* De fire aflæste positioner kræver fri placering i hovedområdet. */
+
+    left: var(--position-x);
+    /* Bruger den aktuelle positions vandrette afstand. */
+
+    top: var(--position-y);
+    /* Bruger den aktuelle positions lodrette afstand. */
+
+    width: 7.386364em;
+    /* 325 px ved 44 px tekst; em lader boksen følge mindre mobilbredder. */
+
+    height: 4.318182em;
+    /* 190 px ved 44 px tekst, som i Figma. */
+
+    font-size: min(11.282051vw, 2.75rem);
+    /* Bruger 44 px ved 390 px og bredere; reducerer teksten proportionalt på smallere mobilskærme. */
+
+    line-height: 1.5;
+    /* Bevarer Figma-bogstavernes 66 px linjeboks ved 44 px tekst. */
+
+    text-align: left;
+    /* Bevarer bogstavernes venstrevendte udgangspunkt. */
+}
+/* Den interaktive hovedtekst har fastlagte Figma-positioner og skalerbare bogstaver. */
+
+.hero-trigger[data-position="2"] {
+    --position-x: 2.75rem;
+    /* Vandret placering aflæst fra denne position i Figma. */
+
+    --position-y: 28.4375rem;
+    /* Lodret placering aflæst fra denne position i Figma. */
+
+    --primary-color: #d90076;
+    /* Første tekstfarve i denne Figma-position. */
+
+    --secondary-color: #f5ed36;
+    /* Anden tekstfarve i denne Figma-position. */
+
+    --tone-a: var(--color-pink);
+    /* Første glitch-farve i positionens farverækkefølge. */
+
+    --tone-b: var(--color-yellow);
+    /* Anden glitch-farve i positionens farverækkefølge. */
+
+    --tone-c: var(--color-light);
+    /* Tredje glitch-farve i positionens farverækkefølge. */
+}
+/* Typografiens position 2 og de tilhørende farver fra Figma. */
+
+.hero-trigger[data-position="3"] {
+    --position-x: 1.25rem;
+    /* Vandret placering aflæst fra denne position i Figma. */
+
+    --position-y: 4.6875rem;
+    /* Lodret placering aflæst fra denne position i Figma. */
+
+    --primary-color: #f5ed36;
+    /* Første tekstfarve i denne Figma-position. */
+
+    --secondary-color: #ede3d2;
+    /* Anden tekstfarve i denne Figma-position. */
+
+    --tone-a: var(--color-yellow);
+    /* Første glitch-farve i positionens farverækkefølge. */
+
+    --tone-b: var(--color-light);
+    /* Anden glitch-farve i positionens farverækkefølge. */
+
+    --tone-c: var(--color-pink);
+    /* Tredje glitch-farve i positionens farverækkefølge. */
+}
+/* Typografiens position 3 og de tilhørende farver fra Figma. */
+
+.hero-trigger[data-position="4"] {
+    --position-x: 2.1875rem;
+    /* Vandret placering aflæst fra denne position i Figma. */
+
+    --position-y: 19.6875rem;
+    /* Lodret placering aflæst fra denne position i Figma. */
+
+    --primary-color: #ede3d2;
+    /* Første tekstfarve i denne Figma-position. */
+
+    --secondary-color: #f5ed36;
+    /* Anden tekstfarve i denne Figma-position. */
+
+    --tone-a: var(--color-light);
+    /* Første glitch-farve i positionens farverækkefølge. */
+
+    --tone-b: var(--color-pink);
+    /* Anden glitch-farve i positionens farverækkefølge. */
+
+    --tone-c: var(--color-yellow);
+    /* Tredje glitch-farve i positionens farverækkefølge. */
+}
+/* Typografiens position 4 og de tilhørende farver fra Figma. */
+
+.hero-letter {
+    position: absolute;
+    /* Lader hvert bogstav følge sin præcise placering og bevægelse i Figma. */
+
+    left: var(--letter-x);
+    /* Bruger bogstavets vandrette koordinat. */
+
+    top: var(--letter-y);
+    /* Bruger bogstavets lodrette koordinat. */
+
+    color: var(--primary-color);
+    /* Bruger første tekstfarve, medmindre bogstavet tilhører anden tekst. */
+
+    transform-origin: 0 0;
+    /* Lader rotation tage udgangspunkt i bogstavets øverste venstre hjørne ligesom Figma. */
+
+    transition: transform 220ms ease-out, opacity 220ms ease-out, color 220ms ease-out;
+    /* Samler bogstaverne over de aflæste 220 ms i slutningen af forløbet. */
+}
+/* Grundreglerne genbruges af alle 36 bogstaver. */
+
+.hero-letter:nth-child(n + 20) {
+    color: var(--secondary-color);
+    /* Bogstav 20–36 udgør CREATIVE THINKING. og bruger den anden tekstfarve. */
+}
+/* Den nederste del af hovedteksten får sin egen farve. */
+
+.hero-letter:nth-child(3n + 1) {
+    --phase-color: var(--tone-a);
+    /* Fordeler glitch-farverne over bogstaverne efter Figma-rækkefølgen. */
+}
+/* Hvert tredje bogstav bruger samme farve i glitch-faserne. */
+
+.hero-letter:nth-child(3n + 2) {
+    --phase-color: var(--tone-b);
+    /* Fordeler glitch-farverne over bogstaverne efter Figma-rækkefølgen. */
+}
+/* Hvert tredje bogstav bruger samme farve i glitch-faserne. */
+
+.hero-letter:nth-child(3n + 3) {
+    --phase-color: var(--tone-c);
+    /* Fordeler glitch-farverne over bogstaverne efter Figma-rækkefølgen. */
+}
+/* Hvert tredje bogstav bruger samme farve i glitch-faserne. */
+
+.hero-trigger[data-phase="tear"] .hero-letter {
+    transform: translate(var(--shift-x), var(--shift-y));
+    /* Forskyder hvert bogstav med de aflæste afstande. */
+
+    opacity: var(--tear-opacity, 1);
+    /* De særligt markerede bogstaver dæmpes til 45 procent. */
+
+    color: var(--phase-color);
+    /* Skifter til positionens aflæste glitch-farver. */
+
+    transition-duration: 70ms;
+    /* Følger overgangen til Tear i Figma. */
+}
+/* Første fase spreder bogstaverne. */
+
+.hero-trigger[data-phase="gone"] .hero-letter {
+    transform: translate(calc(2 * var(--shift-x)), calc(2 * var(--shift-y))) rotate(var(--gone-angle, 0deg));
+    /* Figma fordobler Tear-forskydningen og roterer udvalgte desktopbogstaver. */
+
+    opacity: 0;
+    /* Lader bogstaverne forsvinde som i Gone-tilstanden. */
+
+    color: var(--phase-color);
+    /* Bevarer glitch-farven under udtoningen. */
+
+    transition-duration: 140ms;
+    /* Følger Figma-overgangen til Gone. */
+}
+/* Anden fase flytter bogstaverne videre og toner dem ud. */
+
+.hero-trigger[data-phase="rebuild"] .hero-letter {
+    transform: translate(calc(-1 * var(--shift-x)), var(--shift-y));
+    /* Figma spejler den vandrette forskydning, før bogstaverne samles igen. */
+
+    opacity: 0.18;
+    /* Bruger Rebuild-tilstandens 18 procent synlighed. */
+
+    color: var(--phase-color);
+    /* Bruger den nye positions glitch-farver under genopbygningen. */
+
+    transition: none;
+    /* Skiftet fra Gone til Rebuild er øjeblikkeligt i Figma. */
+}
+/* Tredje fase forbereder genopbygningen i næste position. */
+
+/* De følgende koordinater er aflæst fra Figma. Fælles animationer ovenfor
+   genbruger tallene, så hvert bogstav ikke behøver egne animationer. */
+
+.hero-letter--1 {
+    --letter-x: 0em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 0em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: -0.5em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: -0.20454545em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+
+    --tear-opacity: 0.45;
+    /* Dette bogstav har reduceret synlighed i Tear-fasen. */
+}
+/* Koordinater for bogstav 1 (V) på mobil. */
+
+.hero-letter--2 {
+    --letter-x: 0.46818182em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 0em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: 0.34090909em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: 0.18181818em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 2 (I) på mobil. */
+
+.hero-letter--3 {
+    --letter-x: 0.68636364em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 0em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: 0.15909091em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: 0.13636364em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 3 (S) på mobil. */
+
+.hero-letter--4 {
+    --letter-x: 1.15454545em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 0em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: -0.02272727em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: 0.09090909em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 4 (U) på mobil. */
+
+.hero-letter--5 {
+    --letter-x: 1.62272727em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 0em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: -0.20454545em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: 0.04545455em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 5 (A) på mobil. */
+
+.hero-letter--6 {
+    --letter-x: 2.11363636em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 0em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: -0.38636364em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: 0em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+
+    --tear-opacity: 0.45;
+    /* Dette bogstav har reduceret synlighed i Tear-fasen. */
+}
+/* Koordinater for bogstav 6 (L) på mobil. */
+
+.hero-letter--7 {
+    --letter-x: 0em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 1em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: -0.06818182em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: 0.04545455em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+
+    --tear-opacity: 0.45;
+    /* Dette bogstav har reduceret synlighed i Tear-fasen. */
+}
+/* Koordinater for bogstav 7 (S) på mobil. */
+
+.hero-letter--8 {
+    --letter-x: 0.46818182em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 1em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: -0.25em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: 0em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 8 (T) på mobil. */
+
+.hero-letter--9 {
+    --letter-x: 0.86818182em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 1em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: -0.43181818em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: -0.04545455em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 9 (O) på mobil. */
+
+.hero-letter--10 {
+    --letter-x: 1.35909091em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 1em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: 0.40909091em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: -0.09090909em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 10 (R) på mobil. */
+
+.hero-letter--11 {
+    --letter-x: 1.82727273em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 1em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: 0.22727273em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: -0.13636364em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 11 (Y) på mobil. */
+
+.hero-letter--12 {
+    --letter-x: 2.27272727em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 1em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: 0.04545455em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: -0.18181818em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+
+    --tear-opacity: 0.45;
+    /* Dette bogstav har reduceret synlighed i Tear-fasen. */
+}
+/* Koordinater for bogstav 12 (T) på mobil. */
+
+.hero-letter--13 {
+    --letter-x: 2.67272727em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 1em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: -0.13636364em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: 0.20454545em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 13 (E) på mobil. */
+
+.hero-letter--14 {
+    --letter-x: 3.09545455em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 1em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: -0.31818182em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: 0.15909091em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 14 (L) på mobil. */
+
+.hero-letter--15 {
+    --letter-x: 3.49545455em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 1em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: -0.5em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: 0.11363636em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 15 (L) på mobil. */
+
+.hero-letter--16 {
+    --letter-x: 3.89545455em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 1em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: 0.34090909em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: 0.06818182em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 16 (I) på mobil. */
+
+.hero-letter--17 {
+    --letter-x: 4.11363636em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 1em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: 0.15909091em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: 0.02272727em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+
+    --tear-opacity: 0.45;
+    /* Dette bogstav har reduceret synlighed i Tear-fasen. */
+}
+/* Koordinater for bogstav 17 (N) på mobil. */
+
+.hero-letter--18 {
+    --letter-x: 4.60454545em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 1em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: -0.02272727em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: -0.02272727em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 18 (G) på mobil. */
+
+.hero-letter--19 {
+    --letter-x: 5.09545455em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 1em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: -0.20454545em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: -0.06818182em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 19 (.) på mobil. */
+
+.hero-letter--20 {
+    --letter-x: 0.34090909em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 2em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: 0.36363636em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: -0.13636364em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+
+    --tear-opacity: 0.45;
+    /* Dette bogstav har reduceret synlighed i Tear-fasen. */
+}
+/* Koordinater for bogstav 20 (C) på mobil. */
+
+.hero-letter--21 {
+    --letter-x: 0.80909091em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 2em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: 0.18181818em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: -0.18181818em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 21 (R) på mobil. */
+
+.hero-letter--22 {
+    --letter-x: 1.27727273em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 2em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: 0em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: 0.20454545em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 22 (E) på mobil. */
+
+.hero-letter--23 {
+    --letter-x: 1.7em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 2em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: -0.18181818em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: 0.15909091em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 23 (A) på mobil. */
+
+.hero-letter--24 {
+    --letter-x: 2.19090909em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 2em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: -0.36363636em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: 0.11363636em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 24 (T) på mobil. */
+
+.hero-letter--25 {
+    --letter-x: 2.59090909em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 2em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: 0.47727273em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: 0.06818182em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+
+    --tear-opacity: 0.45;
+    /* Dette bogstav har reduceret synlighed i Tear-fasen. */
+}
+/* Koordinater for bogstav 25 (I) på mobil. */
+
+.hero-letter--26 {
+    --letter-x: 2.80909091em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 2em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: 0.29545455em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: 0.02272727em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 26 (V) på mobil. */
+
+.hero-letter--27 {
+    --letter-x: 3.27727273em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 2em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: 0.11363636em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: -0.02272727em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 27 (E) på mobil. */
+
+.hero-letter--28 {
+    --letter-x: 0.34090909em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 3em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: -0.22727273em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: 0.11363636em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+
+    --tear-opacity: 0.45;
+    /* Dette bogstav har reduceret synlighed i Tear-fasen. */
+}
+/* Koordinater for bogstav 28 (T) på mobil. */
+
+.hero-letter--29 {
+    --letter-x: 0.74090909em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 3em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: -0.40909091em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: 0.06818182em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 29 (H) på mobil. */
+
+.hero-letter--30 {
+    --letter-x: 1.23181818em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 3em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: 0.43181818em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: 0.02272727em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 30 (I) på mobil. */
+
+.hero-letter--31 {
+    --letter-x: 1.45em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 3em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: 0.25em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: -0.02272727em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 31 (N) på mobil. */
+
+.hero-letter--32 {
+    --letter-x: 1.94090909em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 3em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: 0.06818182em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: -0.06818182em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 32 (K) på mobil. */
+
+.hero-letter--33 {
+    --letter-x: 2.40909091em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 3em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: -0.11363636em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: -0.11363636em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+
+    --tear-opacity: 0.45;
+    /* Dette bogstav har reduceret synlighed i Tear-fasen. */
+}
+/* Koordinater for bogstav 33 (I) på mobil. */
+
+.hero-letter--34 {
+    --letter-x: 2.62727273em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 3em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: -0.29545455em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: -0.15909091em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 34 (N) på mobil. */
+
+.hero-letter--35 {
+    --letter-x: 3.11818182em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 3em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: -0.47727273em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: -0.20454545em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 35 (G) på mobil. */
+
+.hero-letter--36 {
+    --letter-x: 3.60909091em;
+    /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+    --letter-y: 3em;
+    /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+    --shift-x: 0.36363636em;
+    /* Vandret Tear-forskydning aflæst i Figma. */
+
+    --shift-y: 0.18181818em;
+    /* Lodret Tear-forskydning aflæst i Figma. */
+}
+/* Koordinater for bogstav 36 (.) på mobil. */
+
+/* ==========================================================
+   5. Sociale links og de originale ikonanimationer
+   ========================================================== */
+
+.social-links {
+    display: flex;
+    /* Bruger Flexbox til at stille de sociale links ved siden af hinanden. */
+
+    gap: 0.875rem;
+    /* Svarer til mobilens 14 px mellem de 56 px brede links. */
+}
+/* Genanvendelig liste til de sociale links. */
+
+.social-links--mobile {
+    margin-top: 1rem;
+    /* Giver 16 px mellem NAVIGATION-etiketten og ikonerne. */
+}
+/* De sociale ikoners afstand i mobilmenuen. */
+
+.social-link {
+    --icon-size: 3.5rem;
+    /* Bevarer mobilikonets oprindelige størrelse på 56 × 56 px. */
+
+    position: relative;
+    /* Giver den dekorative ikonflade et referencepunkt inden for linket. */
+
+    display: block;
+    /* Gør hele ikonets boks til et klikbart link. */
+
+    width: 3.5rem;
+    /* Svarer til Figma-mobilikonets 56 px bredde. */
+
+    height: 3.5rem;
+    /* Svarer til Figma-mobilikonets 56 px højde. */
+
+}
+/* Selve linket bevarer sit klik- og fokusområde, mens ikonet tegnes i et dekorativt lag. */
+
+.social-link::before {
+    content: "";
+    /* Opretter ikonlaget uden at ændre linkets tilgængelige navn. */
+
+    position: absolute;
+    /* Tillader Figma-glitchens lille udstrækning uden for selve linkområdet. */
+
+    top: 0;
+    /* Lader ikonfilen begynde ved linkets øverste kant. */
+
+    left: 0;
+    /* Starttilstanden har ingen ekstra vandret forskydning. */
+
+    width: 100%;
+    /* Bruger den oprindelige ikonbredde i den almindelige tilstand. */
+
+    height: var(--icon-size);
+    /* Bevarer eksportfilens højde, også når mailens klikområde er én pixel højere. */
+
+    background-image: var(--icon-default);
+    /* Viser ikonets originale starttilstand. */
+
+    background-size: 100% 100%;
+    /* Viser den komplette ikonfil i dens aflæste område. */
+
+    background-repeat: no-repeat;
+    /* Forhindrer gentagelse af ikonet. */
+}
+/* Fælles størrelse og visning for de sociale links på mobil. */
+
+.social-link--linkedin {
+    --icon-default: url("../assets/icons/linkedin-mobile-default.png");
+    /* Lokal eksport af ikonets starttilstand. */
+
+    --icon-glitch-one: url("../assets/icons/linkedin-mobile-glitch-1.png");
+    /* Lokal eksport af første glitch-tilstand. */
+
+    --icon-glitch-two: url("../assets/icons/linkedin-mobile-glitch-2.png");
+    /* Lokal eksport af anden glitch-tilstand. */
+
+    --icon-active: url("../assets/icons/linkedin-mobile-active.png");
+    /* Lokal eksport af ikonets aktive tilstand. */
+}
+/* De fire originale mobiltilstande for linkedin. */
+
+.social-link--mail {
+    --icon-default: url("../assets/icons/mail-mobile-default.png");
+    /* Lokal eksport af ikonets starttilstand. */
+
+    --icon-glitch-one: url("../assets/icons/mail-mobile-glitch-1.png");
+    /* Lokal eksport af første glitch-tilstand. */
+
+    --icon-glitch-two: url("../assets/icons/mail-mobile-glitch-2.png");
+    /* Lokal eksport af anden glitch-tilstand. */
+
+    --icon-active: url("../assets/icons/mail-mobile-active.png");
+    /* Lokal eksport af ikonets aktive tilstand. */
+}
+/* De fire originale mobiltilstande for mail. */
+
+.social-link.is-animating::before {
+    animation: social-touch 360ms step-end;
+    /* Viser de aflæste trin i 90, 90 og 180 ms, før JavaScript følger linket. */
+}
+/* Mobilens trykeffekt starter med den godkendte JavaScript-kode. */
+
+@keyframes social-touch {
+    0% {
+        width: calc(100% + 2px);
+        /* Første glitch-eksport er 2 px bredere end komponentens normale område. */
+
+        left: -2px;
+        /* Bevarer eksportens ekstra udstrækning mod venstre uden at forvrænge billedet. */
+
+        background-image: var(--icon-glitch-one);
+        /* Skifter til den originale ikonfil på dette tidspunkt i Figma-forløbet. */
+    }
+    /* Ét trin i den 360 ms lange trykeffekt. */
+
+    25% {
+        width: 100%;
+        /* Anden glitch-fil har ikonets almindelige bredde. */
+
+        left: 0;
+        /* Anden glitch-fil begynder ved den almindelige venstre kant. */
+
+        background-image: var(--icon-glitch-two);
+        /* Skifter til den originale ikonfil på dette tidspunkt i Figma-forløbet. */
+    }
+    /* Ét trin i den 360 ms lange trykeffekt. */
+
+    50% {
+        background-image: var(--icon-active);
+        /* Skifter til den originale ikonfil på dette tidspunkt i Figma-forløbet. */
+    }
+    /* Ét trin i den 360 ms lange trykeffekt. */
+
+    100% {
+        background-image: var(--icon-default);
+        /* Skifter til den originale ikonfil på dette tidspunkt i Figma-forløbet. */
+    }
+    /* Ét trin i den 360 ms lange trykeffekt. */
+
+}
+/* step-end skifter mellem hele billeder uden at blande dem sammen. */
+/* ==========================================================
+   6. Desktop fra 1100 px
+   Breakpointet er godkendt. Mobilreglerne ovenfor er grundlaget.
+   ========================================================== */
+
+@media (min-width: 1100px) {
+
+    .home-page {
+        min-height: max(100vh, 64rem);
+        /* Bevarer plads til designets 1024 px høje desktopkomposition; lave vinduer kan scrolles. */
+
+        background-image: url("../assets/images/glitch-desktop.png");
+        /* Skifter til den originale desktopbaggrund. */
+    }
+    /* Desktopbaggrund og tilstrækkelig højde til hele indholdet. */
+
+    .mobile-navigation {
+        display: none;
+        /* Skjuler mobilmenuen og dens links, når desktopnavigationen overtager. */
+    }
+    /* Kun den relevante navigation er synlig og tastaturtilgængelig. */
+
+    .mobile-navigation[open] ~ .home-main {
+        visibility: visible;
+        /* Viser hovedindholdet, hvis vinduet gøres større, mens mobilmenuen er åben. */
+    }
+    /* Et åbent mobilmenu-element skjuler ikke desktopindholdet. */
+
+    .brand {
+        top: 0.6875rem;
+        /* Følger desktopnavnets topafstand på 11 px. */
+
+        left: 1.8125rem;
+        /* Følger desktopnavnets venstreafstand på 29 px. */
+
+        text-transform: none;
+        /* Desktop bruger store begyndelsesbogstaver frem for mobilens versaler. */
+    }
+    /* Navnets placering og bogstavform på desktop. */
+
+    .brand-name {
+        flex-direction: row;
+        /* Placerer navnets to dele ved siden af hinanden. */
+
+        gap: 0.625rem;
+        /* Giver 10 px mellem navnets to dele. */
+
+        height: 3rem;
+        /* Lader Portfolio begynde 48 px under navnets begyndelse. */
+    }
+    /* Desktopnavnet står på én linje. */
+
+    .brand-first-name, .brand-last-name {
+        height: auto;
+        /* Fjerner mobilens korte linjeområder. */
+
+        font-size: 2.5rem;
+        /* Svarer til desktopnavnets 40 px. */
+    }
+    /* Navnets to dele har samme størrelse på desktop. */
+
+    .brand-last-name {
+        position: relative;
+        /* Muliggør den lille lodrette forskydning i Figma. */
+
+        top: 0.0625rem;
+        /* Anden del af navnet ligger 1 px længere nede i designet. */
+    }
+    /* Desktopnavnets aflæste forskydning. */
+
+    .brand-portfolio {
+        font-size: 2rem;
+        /* Svarer til desktopdesignets 32 px. */
+
+        color: var(--color-light);
+        /* Desktop viser Portfolio i den lyse farve. */
+    }
+    /* Portfolio-teksten på desktop. */
+
+    .home-main {
+        width: calc(100% - 28.4375rem);
+        /* Reserverer 441 px til navigationen og 14 px mellem typografi og panel. */
+
+        min-height: 56.25rem;
+        /* Bevarer Figma-typografiens 900 px høje bevægelsesområde. */
+
+        margin-top: 1.25rem;
+        /* Lader typografiområdet begynde ved 120 px efter headerens 100 px. */
+    }
+    /* Desktoptypografien har sit eget område til venstre for navigationen. */
+
+    .hero-trigger {
+        --position-x: 4.0625rem;
+        /* Startpositionen er 65 px fra venstre. */
+
+        --position-y: 15.625rem;
+        /* Startpositionen er 250 px under typografiområdets begyndelse. */
+
+        left: min(var(--position-x), max(2.25rem, calc(100% - 35rem)));
+        /* Bevarer Figma-positionen ved 1440 px og holder tekst og glitch inden for området ved smallere desktopbredder. */
+
+        width: 8.0625em;
+        /* Svarer til tekstens 516 px brede område ved 64 px skrift. */
+
+        height: 2.75em;
+        /* Svarer til 176 px ved desktopskriftstørrelsen. */
+
+        font-size: 4rem;
+        /* Svarer til desktopdesignets 64 px. */
+    }
+    /* Hovedtekstens desktopstørrelse og responsive afgrænsning. */
+
+    .hero-trigger[data-position="2"] {
+        --position-x: 14.6875rem;
+        /* Vandret position aflæst fra desktopvarianten i Figma. */
+
+        --position-y: 37.5rem;
+        /* Lodret position aflæst fra desktopvarianten i Figma. */
+    }
+    /* Desktopplacering for typografiens position 2. */
+
+    .hero-trigger[data-position="3"] {
+        --position-x: 2.25rem;
+        /* Vandret position aflæst fra desktopvarianten i Figma. */
+
+        --position-y: 4.375rem;
+        /* Lodret position aflæst fra desktopvarianten i Figma. */
+    }
+    /* Desktopplacering for typografiens position 3. */
+
+    .hero-trigger[data-position="4"] {
+        --position-x: 7.5rem;
+        /* Vandret position aflæst fra desktopvarianten i Figma. */
+
+        --position-y: 26.5625rem;
+        /* Lodret position aflæst fra desktopvarianten i Figma. */
+    }
+    /* Desktopplacering for typografiens position 4. */
+
+    .hero-letter--1 {
+        --letter-x: 0em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 0em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: -0.6875em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: -0.203125em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --tear-opacity: 0.45;
+        /* Dette bogstav har reduceret synlighed i Tear-fasen. */
+
+        --gone-angle: 8deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 1 (V) på desktop. */
+
+    .hero-letter--2 {
+        --letter-x: 0.46875em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 0em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: -0.109375em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: 0.0625em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: 0deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 2 (I) på desktop. */
+
+    .hero-letter--3 {
+        --letter-x: 0.6875em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 0em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: 0.46875em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: -0.09375em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: -8deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 3 (S) på desktop. */
+
+    .hero-letter--4 {
+        --letter-x: 1.140625em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 0em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: -0.34375em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: 0.171875em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: 8deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 4 (U) på desktop. */
+
+    .hero-letter--5 {
+        --letter-x: 1.609375em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 0em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: 0.234375em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: 0.015625em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: 0deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 5 (A) på desktop. */
+
+    .hero-letter--6 {
+        --letter-x: 2.09375em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 0em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: -0.578125em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: -0.140625em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --tear-opacity: 0.45;
+        /* Dette bogstav har reduceret synlighed i Tear-fasen. */
+
+        --gone-angle: -8deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 6 (L) på desktop. */
+
+    .hero-letter--7 {
+        --letter-x: 2.75em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 0em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: 0.578125em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: -0.03125em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: 0deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 7 (S) på desktop. */
+
+    .hero-letter--8 {
+        --letter-x: 3.203125em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 0em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: -0.234375em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: -0.1875em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: -8deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 8 (T) på desktop. */
+
+    .hero-letter--9 {
+        --letter-x: 3.59375em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 0em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: 0.34375em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: 0.078125em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: 8deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 9 (O) på desktop. */
+
+    .hero-letter--10 {
+        --letter-x: 4.078125em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 0em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: -0.46875em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: -0.078125em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --tear-opacity: 0.45;
+        /* Dette bogstav har reduceret synlighed i Tear-fasen. */
+
+        --gone-angle: 0deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 10 (R) på desktop. */
+
+    .hero-letter--11 {
+        --letter-x: 4.546875em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 0em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: 0.109375em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: 0.1875em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: -8deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 11 (Y) på desktop. */
+
+    .hero-letter--12 {
+        --letter-x: 4.984375em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 0em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: 0.6875em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: 0.03125em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: 8deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 12 (T) på desktop. */
+
+    .hero-letter--13 {
+        --letter-x: 5.375em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 0em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: -0.125em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: -0.125em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: 0deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 13 (E) på desktop. */
+
+    .hero-letter--14 {
+        --letter-x: 5.78125em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 0em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: 0.453125em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: 0.140625em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: -8deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 14 (L) på desktop. */
+
+    .hero-letter--15 {
+        --letter-x: 6.171875em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 0em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: -0.359375em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: -0.015625em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --tear-opacity: 0.45;
+        /* Dette bogstav har reduceret synlighed i Tear-fasen. */
+
+        --gone-angle: 8deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 15 (L) på desktop. */
+
+    .hero-letter--16 {
+        --letter-x: 6.5625em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 0em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: 0.21875em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: -0.171875em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: 0deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 16 (I) på desktop. */
+
+    .hero-letter--17 {
+        --letter-x: 6.78125em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 0em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: -0.59375em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: 0.09375em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: -8deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 17 (N) på desktop. */
+
+    .hero-letter--18 {
+        --letter-x: 7.265625em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 0em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: -0.015625em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: -0.0625em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: 8deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 18 (G) på desktop. */
+
+    .hero-letter--19 {
+        --letter-x: 7.75em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 0em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: 0.5625em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: 0.203125em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: 0deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 19 (.) på desktop. */
+
+    .hero-letter--20 {
+        --letter-x: 0.625em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 1.25em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: -0.390625em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: -0.03125em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --tear-opacity: 0.45;
+        /* Dette bogstav har reduceret synlighed i Tear-fasen. */
+
+        --gone-angle: 8deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 20 (C) på desktop. */
+
+    .hero-letter--21 {
+        --letter-x: 1.09375em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 1.25em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: 0.1875em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: -0.1875em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: 0deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 21 (R) på desktop. */
+
+    .hero-letter--22 {
+        --letter-x: 1.5625em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 1.25em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: -0.625em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: 0.078125em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: -8deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 22 (E) på desktop. */
+
+    .hero-letter--23 {
+        --letter-x: 1.96875em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 1.25em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: -0.046875em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: -0.078125em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: 8deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 23 (A) på desktop. */
+
+    .hero-letter--24 {
+        --letter-x: 2.453125em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 1.25em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: 0.53125em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: 0.1875em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: 0deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 24 (T) på desktop. */
+
+    .hero-letter--25 {
+        --letter-x: 2.84375em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 1.25em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: -0.28125em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: 0.03125em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --tear-opacity: 0.45;
+        /* Dette bogstav har reduceret synlighed i Tear-fasen. */
+
+        --gone-angle: -8deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 25 (I) på desktop. */
+
+    .hero-letter--26 {
+        --letter-x: 3.0625em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 1.25em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: 0.296875em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: -0.125em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: 8deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 26 (V) på desktop. */
+
+    .hero-letter--27 {
+        --letter-x: 3.53125em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 1.25em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: -0.515625em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: 0.140625em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: 0deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 27 (E) på desktop. */
+
+    .hero-letter--28 {
+        --letter-x: 4.203125em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 1.25em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: 0.640625em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: -0.171875em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: 8deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 28 (T) på desktop. */
+
+    .hero-letter--29 {
+        --letter-x: 4.59375em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 1.25em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: -0.171875em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: 0.09375em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --tear-opacity: 0.45;
+        /* Dette bogstav har reduceret synlighed i Tear-fasen. */
+
+        --gone-angle: 0deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 29 (H) på desktop. */
+
+    .hero-letter--30 {
+        --letter-x: 5.078125em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 1.25em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: 0.40625em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: -0.0625em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: -8deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 30 (I) på desktop. */
+
+    .hero-letter--31 {
+        --letter-x: 5.296875em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 1.25em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: -0.40625em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: 0.203125em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: 8deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 31 (N) på desktop. */
+
+    .hero-letter--32 {
+        --letter-x: 5.78125em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 1.25em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: 0.171875em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: 0.046875em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: 0deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 32 (K) på desktop. */
+
+    .hero-letter--33 {
+        --letter-x: 6.25em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 1.25em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: -0.640625em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: -0.109375em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: -8deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 33 (I) på desktop. */
+
+    .hero-letter--34 {
+        --letter-x: 6.46875em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 1.25em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: -0.0625em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: 0.15625em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --tear-opacity: 0.45;
+        /* Dette bogstav har reduceret synlighed i Tear-fasen. */
+
+        --gone-angle: 8deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 34 (N) på desktop. */
+
+    .hero-letter--35 {
+        --letter-x: 6.953125em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 1.25em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: 0.515625em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: 0em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: 0deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 35 (G) på desktop. */
+
+    .hero-letter--36 {
+        --letter-x: 7.4375em;
+        /* Bogstavets vandrette koordinat fra Figma, omregnet til em. */
+
+        --letter-y: 1.25em;
+        /* Bogstavets lodrette koordinat fra Figma, omregnet til em. */
+
+        --shift-x: -0.296875em;
+        /* Vandret Tear-forskydning aflæst i Figma. */
+
+        --shift-y: -0.15625em;
+        /* Lodret Tear-forskydning aflæst i Figma. */
+
+        --gone-angle: -8deg;
+        /* Figma-rotationen omsættes til CSS' rotationsretning. */
+    }
+    /* Koordinater for bogstav 36 (.) på desktop. */
+
+    .desktop-navigation {
+        position: absolute;
+        /* Placerer navigationen langs sidens højre kant. */
+
+        top: 0.0625rem;
+        /* Følger panelets 1 px topplacering. */
+
+        right: 0;
+        /* Lader panelet møde sidens højre kant. */
+
+        bottom: 0;
+        /* Lader panelet følge hele sidens højde. */
+
+        display: block;
+        /* Viser desktopnavigationen. */
+
+        width: 27.5625rem;
+        /* Svarer til Figma-navigationens 441 px bredde. */
+
+        isolation: isolate;
+        /* Holder panelets baggrundslag inde i navigationens egen lagrækkefølge. */
+    }
+    /* Desktopnavigationens samlede område. */
+
+    .desktop-navigation::before, .desktop-navigation::after {
+        content: "";
+        /* Opretter dekorative lag til den originale takkede kontur og panel. */
+
+        position: absolute;
+        /* Placerer de to originale SVG-former bag navigationen. */
+
+        background-size: 100% 100%;
+        /* Lader formerne følge panelets samlede højde. */
+
+        background-repeat: no-repeat;
+        /* Viser hver SVG-form én gang. */
+
+        z-index: -1;
+        /* Holder formerne bag de interaktive links. */
+
+        pointer-events: none;
+        /* Lader tryk gå videre til navigationens links. */
+    }
+    /* Baggrundsformer fra Figma, adskilt fra den semantiske navigation. */
+
+    .desktop-navigation::before {
+        top: 0.03125rem;
+        /* Følger konturens halve pixels forskydning. */
+
+        left: -0.207875rem;
+        /* Tager højde for SVG-konturens synlige streg uden for selve vektorområdet. */
+
+        width: 9.7958125rem;
+        /* Bruger den eksporterede konturs 156,733 px bredde. */
+
+        height: calc(100% + 0.9px);
+        /* Bevarer konturens aflæste ekstra stregudstrækning. */
+
+        background-image: url("../assets/images/nav-outline.svg");
+        /* Bruger den originale pink kontur. */
+    }
+    /* Panelets takkede pink kontur. */
+
+    .desktop-navigation::after {
+        top: 0;
+        /* Lader den lyse form begynde ved navigationens top. */
+
+        left: 2.5625rem;
+        /* Følger den lyse forms 41 px forskydning. */
+
+        width: 25rem;
+        /* Svarer til den lyse forms 400 px bredde. */
+
+        height: 100%;
+        /* Lader formen følge navigationens højde. */
+
+        background-image: url("../assets/images/nav-panel.svg");
+        /* Bruger den originale lyse panel-SVG. */
+    }
+    /* Panelets lyse hovedform. */
+
+    .desktop-menu-list {
+        display: flex;
+        /* Bruger Flexbox til at stille menupunkterne lodret. */
+
+        flex-direction: column;
+        /* Placerer Projects, About Me og Contact under hinanden. */
+
+        gap: 2.5rem;
+        /* Svarer til Figma-menuens 40 px mellem knapområderne. */
+
+        margin-top: 8.986835rem;
+        /* Følger knaplistens start ved 143,789 px i navigationen. */
+
+        margin-left: 9rem;
+        /* Følger knappositionens 144 px indrykning. */
+
+        width: 17.924782rem;
+        /* Svarer til knapområdernes 286,797 px bredde. */
+    }
+    /* Desktopmenuens placering og lodrette afstande. */
+
+    .desktop-button {
+        position: relative;
+        /* Gør knappen til reference for knapflader og glitch-udsnit. */
+
+        display: block;
+        /* Gør hele knapområdet klikbart. */
+
+        width: 100%;
+        /* Lader knappen følge bredden på sit menupunkt. */
+
+        height: 6.277161rem;
+        /* Svarer til knapområdets 100,435 px højde. */
+
+        font-size: 1.5625rem;
+        /* Følger Figma-knappernes 25 px tekst. */
+
+        white-space: nowrap;
+        /* Bevarer menuetikettens ene linje. */
+
+        --label-angle: 3deg;
+        /* About Me-formen og projektundermenuen hælder 3 grader i Figma. */
+
+        --label-inset: 4.44% 5.72% 13.5% 1.9%;
+        /* Aflæste grænser for About Me-tekstens område. */
+    }
+    /* Genanvendelig desktopklasse til links og Projects-summary. */
+
+    .desktop-button--about {
+        --button-face: url("../assets/images/about-face.svg");
+        /* Den originale knapflade i starttilstanden. */
+
+        --button-shadow: url("../assets/images/about-shadow.svg");
+        /* Den originale skygge i starttilstanden. */
+
+        --button-hover-face: url("../assets/images/about-hover-face.svg");
+        /* Den originale knapflade i hover-tilstanden. */
+
+        --button-hover-shadow: url("../assets/images/about-hover-shadow.svg");
+        /* Den originale skygge i hover-tilstanden. */
+    }
+    /* Originale former og typografi for about-knappen. */
+
+    .desktop-button--contact {
+        --button-face: url("../assets/images/contact-face.svg");
+        /* Den originale knapflade i starttilstanden. */
+
+        --button-shadow: url("../assets/images/contact-shadow.svg");
+        /* Den originale skygge i starttilstanden. */
+
+        --button-hover-face: url("../assets/images/contact-hover-face.svg");
+        /* Den originale knapflade i hover-tilstanden. */
+
+        --button-hover-shadow: url("../assets/images/contact-hover-shadow.svg");
+        /* Den originale skygge i hover-tilstanden. */
+
+        --label-angle: -1deg;
+        /* Contact-teksten hælder 1 grad i Figma. */
+
+        --label-inset: 4.47% 5.18% 22.23% 3.2%;
+        /* Følger Contact-tekstens aflæste område. */
+    }
+    /* Originale former og typografi for contact-knappen. */
+
+    .desktop-button--projects {
+        --button-face: url("../assets/images/projects-face.svg");
+        /* Den originale knapflade i starttilstanden. */
+
+        --button-shadow: url("../assets/images/projects-shadow.svg");
+        /* Den originale skygge i starttilstanden. */
+
+        --button-hover-face: url("../assets/images/projects-hover-face.svg");
+        /* Den originale knapflade i hover-tilstanden. */
+
+        --button-hover-shadow: url("../assets/images/projects-hover-shadow.svg");
+        /* Den originale skygge i hover-tilstanden. */
+
+        --label-angle: -3deg;
+        /* Projects-teksten hælder 3 grader modsat About Me. */
+
+        --label-inset: 4.52% 4.83% 13.43% 2.8%;
+        /* Følger Projects-tekstens aflæste område. */
+    }
+    /* Originale former og typografi for projects-knappen. */
+
+    .button-base, .button-glitch {
+        position: absolute;
+        /* Lader starttilstand og glitch-lag bruge det samme knapområde. */
+
+        inset: 0;
+        /* Lader hvert tilstandslag fylde hele knapområdet. */
+
+        pointer-events: none;
+        /* Lader linket eller summary modtage aktiveringen. */
+    }
+    /* Knaptilstandene ligger oven på hinanden uden at flytte menuens layout. */
+
+    .button-base::before, .button-base::after, .button-slice::before, .button-slice::after {
+        content: "";
+        /* Opretter de dekorative knapflader og skygger. */
+
+        position: absolute;
+        /* Placerer formerne efter deres Figma-koordinater. */
+
+        background-size: 100% 100%;
+        /* Tilpasser hver original form til dens aflæste område. */
+
+        background-repeat: no-repeat;
+        /* Viser hver form én gang. */
+    }
+    /* Fælles visning af de originale knapformer. */
+
+    .button-base::before {
+        inset: 12.22% 4.4% 18.89% 4.4%;
+        /* Placeringen af skyggen i Figma-starttilstanden. */
+
+        background-image: var(--button-shadow);
+        /* Bruger den aktuelle knaps originale skyggesymbol. */
+    }
+    /* Knappens almindelige skygge. */
+
+    .button-base::after {
+        inset: 8.89% 5.6% 22.22% 3.2%;
+        /* Følger knapfladens aflæste position. */
+
+        background-image: var(--button-face);
+        /* Bruger den aktuelle knaps originale flade. */
+    }
+    /* Knappens almindelige forreste flade. */
+
+    .button-label {
+        position: absolute;
+        /* Placerer teksten i dens aflæste tekstområde. */
+
+        inset: var(--label-inset);
+        /* Bruger den enkelte knaptypes tekstområde. */
+
+        display: flex;
+        /* Bruger Flexbox til at centrere etiketten. */
+
+        align-items: center;
+        /* Centrerer teksten lodret i tekstområdet. */
+
+        justify-content: center;
+        /* Centrerer teksten vandret i tekstområdet. */
+
+        transform: rotate(var(--label-angle));
+        /* Følger knaptypens teksthældning. */
+
+        z-index: 1;
+        /* Holder teksten foran knapfladen. */
+    }
+    /* Knapteksten er almindelig HTML-tekst, også i glitch-udsnittene. */
+
+    .button-glitch {
+        opacity: 0;
+        /* Skjuler glitch-lagene i knappens normale tilstand. */
+
+        color: var(--color-background);
+        /* Følger Figma-glitchtilstandenes mørke tekstfarve. */
+    }
+    /* Glitch-udsnittene er kun synlige under den korte hover-animation. */
+
+    .button-slice, .tear-accent {
+        position: absolute;
+        /* Gør hvert aflæst udsnit og accentfelt frit placerbart. */
+    }
+    /* Placering af de oprindelige glitch-udsnit. */
+
+    .button-slice {
+        overflow: hidden;
+        /* Beskærer de gentagne HTML-etiketter og knapformer til Figma-udsnittene. */
+    }
+    /* Hvert udsnit viser kun sin egen del af den komplette knap. */
+
+    .button-slice::before {
+        background-image: var(--button-hover-shadow);
+        /* Bruger den originale hover-skygge i hvert udsnit. */
+    }
+    /* Glitch-udsnittenes skygge. */
+
+    .button-slice::after {
+        background-image: var(--button-hover-face);
+        /* Bruger den originale hover-flade i hvert udsnit. */
+    }
+    /* Glitch-udsnittenes forreste flade. */
+
+    .desktop-button--projects .button-glitch--one .button-slice--1 {
+        inset: 8.89% 2.8% 68.89% 0.4%;
+        /* Udsnittets præcise placering og størrelse fra denne Figma-variant. */
+    }
+    /* Placering af ét glitch-udsnit. */
+
+    .button-glitch--one .button-slice--1::before {
+        inset: 20% 2.48% -230% 3.31%;
+        /* Skyggegrænserne genbruges af alle tre knaptyper i denne fase. */
+    }
+    /* Den synlige del af skyggen i udsnittet. */
+
+    .button-glitch--one .button-slice--1::after {
+        inset: 0 5.79% -210% 0;
+        /* Fladegrænserne genbruges af alle tre knaptyper i denne fase. */
+    }
+    /* Den synlige del af knapfladen i udsnittet. */
+
+    .desktop-button--projects .button-glitch--one .button-slice--1 .button-label {
+        inset: -59.66% 4.57% -209.58% 0;
+        /* Tekstområdets grænser fra det originale Figma-udsnit. */
+    }
+    /* Tekstens placering inden for glitch-udsnittet. */
+
+    .desktop-button--projects .button-glitch--one .button-slice--2 {
+        inset: 32.22% -1.6% 46.67% 4.8%;
+        /* Udsnittets præcise placering og størrelse fra denne Figma-variant. */
+    }
+    /* Placering af ét glitch-udsnit. */
+
+    .button-glitch--one .button-slice--2::before {
+        inset: -84.21% 2.48% -142.11% 3.31%;
+        /* Skyggegrænserne genbruges af alle tre knaptyper i denne fase. */
+    }
+    /* Den synlige del af skyggen i udsnittet. */
+
+    .button-glitch--one .button-slice--2::after {
+        inset: -105.26% 5.79% -121.05% 0;
+        /* Fladegrænserne genbruges af alle tre knaptyper i denne fase. */
+    }
+    /* Den synlige del af knapfladen i udsnittet. */
+
+    .desktop-button--projects .button-glitch--one .button-slice--2 .button-label {
+        inset: -168.07% 4.57% -120.61% 0;
+        /* Tekstområdets grænser fra det originale Figma-udsnit. */
+    }
+    /* Tekstens placering inden for glitch-udsnittet. */
+
+    .desktop-button--projects .button-glitch--one .button-slice--3 {
+        inset: 54.44% -2% 11.11% 5.2%;
+        /* Udsnittets præcise placering og størrelse fra denne Figma-variant. */
+    }
+    /* Placering af ét glitch-udsnit. */
+
+    .button-glitch--one .button-slice--3::before {
+        inset: -112.9% 2.48% 12.9% 3.31%;
+        /* Skyggegrænserne genbruges af alle tre knaptyper i denne fase. */
+    }
+    /* Den synlige del af skyggen i udsnittet. */
+
+    .button-glitch--one .button-slice--3::after {
+        inset: -125.81% 5.79% 25.81% 0;
+        /* Fladegrænserne genbruges af alle tre knaptyper i denne fase. */
+    }
+    /* Den synlige del af knapfladen i udsnittet. */
+
+    .desktop-button--projects .button-glitch--one .button-slice--3 .button-label {
+        inset: -164.3% 4.57% 26.08% 0;
+        /* Tekstområdets grænser fra det originale Figma-udsnit. */
+    }
+    /* Tekstens placering inden for glitch-udsnittet. */
+
+    .button-glitch--one .tear-accent--left {
+        inset: 30% 89.6% 67.78% 0.8%;
+        /* Aflæst placering af glitch-accenten. */
+
+        background-color: var(--color-pink);
+        /* Bevarer accentfeltets oprindelige farve. */
+    }
+    /* Et af Figma-effektens små farvede accentfelter. */
+
+    .button-glitch--one .tear-accent--right {
+        inset: 53.33% 3.6% 44.44% 87.2%;
+        /* Aflæst placering af glitch-accenten. */
+
+        background-color: var(--color-yellow);
+        /* Bevarer accentfeltets oprindelige farve. */
+    }
+    /* Et af Figma-effektens små farvede accentfelter. */
+
+    .desktop-button--projects .button-glitch--two .button-slice--1 {
+        inset: 8.89% -2.8% 75.56% 6%;
+        /* Udsnittets præcise placering og størrelse fra denne Figma-variant. */
+    }
+    /* Placering af ét glitch-udsnit. */
+
+    .button-glitch--two .button-slice--1::before {
+        inset: 28.57% 2.48% -371.43% 3.31%;
+        /* Skyggegrænserne genbruges af alle tre knaptyper i denne fase. */
+    }
+    /* Den synlige del af skyggen i udsnittet. */
+
+    .button-glitch--two .button-slice--1::after {
+        inset: 0 5.79% -342.86% 0;
+        /* Fladegrænserne genbruges af alle tre knaptyper i denne fase. */
+    }
+    /* Den synlige del af knapfladen i udsnittet. */
+
+    .desktop-button--projects .button-glitch--two .button-slice--1 .button-label {
+        inset: -85.23% 4.57% -342.25% 0;
+        /* Tekstområdets grænser fra det originale Figma-udsnit. */
+    }
+    /* Tekstens placering inden for glitch-udsnittet. */
+
+    .desktop-button--projects .button-glitch--two .button-slice--2 {
+        inset: 25.56% 1.2% 42.22% 2%;
+        /* Udsnittets præcise placering og størrelse fra denne Figma-variant. */
+    }
+    /* Placering af ét glitch-udsnit. */
+
+    .button-glitch--two .button-slice--2::before {
+        inset: -34.48% 2.48% -79.31% 3.31%;
+        /* Skyggegrænserne genbruges af alle tre knaptyper i denne fase. */
+    }
+    /* Den synlige del af skyggen i udsnittet. */
+
+    .button-glitch--two .button-slice--2::after {
+        inset: -48.28% 5.79% -65.52% 0;
+        /* Fladegrænserne genbruges af alle tre knaptyper i denne fase. */
+    }
+    /* Den synlige del af knapfladen i udsnittet. */
+
+    .desktop-button--projects .button-glitch--two .button-slice--2 .button-label {
+        inset: -89.42% 4.57% -65.22% 0;
+        /* Tekstområdets grænser fra det originale Figma-udsnit. */
+    }
+    /* Tekstens placering inden for glitch-udsnittet. */
+
+    .desktop-button--projects .button-glitch--two .button-slice--3 {
+        inset: 58.89% 2% 11.11% 1.2%;
+        /* Udsnittets præcise placering og størrelse fra denne Figma-variant. */
+    }
+    /* Placering af ét glitch-udsnit. */
+
+    .button-glitch--two .button-slice--3::before {
+        inset: -144.44% 2.48% 14.81% 3.31%;
+        /* Skyggegrænserne genbruges af alle tre knaptyper i denne fase. */
+    }
+    /* Den synlige del af skyggen i udsnittet. */
+
+    .button-glitch--two .button-slice--3::after {
+        inset: -159.26% 5.79% 29.63% 0;
+        /* Fladegrænserne genbruges af alle tre knaptyper i denne fase. */
+    }
+    /* Den synlige del af knapfladen i udsnittet. */
+
+    .desktop-button--projects .button-glitch--two .button-slice--3 .button-label {
+        inset: -203.45% 4.57% 29.94% 0;
+        /* Tekstområdets grænser fra det originale Figma-udsnit. */
+    }
+    /* Tekstens placering inden for glitch-udsnittet. */
+
+    .button-glitch--two .tear-accent--left {
+        inset: 35.56% 87.2% 62.22% 3.2%;
+        /* Aflæst placering af glitch-accenten. */
+
+        background-color: var(--color-pink);
+        /* Bevarer accentfeltets oprindelige farve. */
+    }
+    /* Et af Figma-effektens små farvede accentfelter. */
+
+    .button-glitch--two .tear-accent--right {
+        inset: 47.78% 6.4% 50% 84.4%;
+        /* Aflæst placering af glitch-accenten. */
+
+        background-color: var(--color-yellow);
+        /* Bevarer accentfeltets oprindelige farve. */
+    }
+    /* Et af Figma-effektens små farvede accentfelter. */
+
+    .desktop-button--about .button-glitch--one .button-slice--1 {
+        inset: 8.89% -2% 68.89% 5.2%;
+        /* Udsnittets præcise placering og størrelse fra denne Figma-variant. */
+    }
+    /* Placering af ét glitch-udsnit. */
+
+    .desktop-button--about .button-glitch--one .button-slice--1 .button-label {
+        inset: 0 5.91% -269.24% -1.34%;
+        /* Tekstområdets grænser fra det originale Figma-udsnit. */
+    }
+    /* Tekstens placering inden for glitch-udsnittet. */
+
+    .desktop-button--about .button-glitch--one .button-slice--2 {
+        inset: 32.22% 2.8% 46.67% 0.4%;
+        /* Udsnittets præcise placering og størrelse fra denne Figma-variant. */
+    }
+    /* Placering af ét glitch-udsnit. */
+
+    .desktop-button--about .button-glitch--one .button-slice--2 .button-label {
+        inset: -105.26% 5.91% -183.41% -1.34%;
+        /* Tekstområdets grænser fra det originale Figma-udsnit. */
+    }
+    /* Tekstens placering inden for glitch-udsnittet. */
+
+    .desktop-button--about .button-glitch--one .button-slice--3 {
+        inset: 54.44% -1.6% 11.11% 4.8%;
+        /* Udsnittets præcise placering og størrelse fra denne Figma-variant. */
+    }
+    /* Placering af ét glitch-udsnit. */
+
+    .desktop-button--about .button-glitch--one .button-slice--3 .button-label {
+        inset: -125.81% 5.91% -12.41% -1.34%;
+        /* Tekstområdets grænser fra det originale Figma-udsnit. */
+    }
+    /* Tekstens placering inden for glitch-udsnittet. */
+
+    .desktop-button--about .button-glitch--two .button-slice--1 {
+        inset: 8.89% 2% 75.56% 1.2%;
+        /* Udsnittets præcise placering og størrelse fra denne Figma-variant. */
+    }
+    /* Placering af ét glitch-udsnit. */
+
+    .desktop-button--about .button-glitch--two .button-slice--1 .button-label {
+        inset: 0 5.91% -427.48% -1.34%;
+        /* Tekstområdets grænser fra det originale Figma-udsnit. */
+    }
+    /* Tekstens placering inden for glitch-udsnittet. */
+
+    .desktop-button--about .button-glitch--two .button-slice--2 {
+        inset: 25.56% -2.8% 42.22% 6%;
+        /* Udsnittets præcise placering og størrelse fra denne Figma-variant. */
+    }
+    /* Placering af ét glitch-udsnit. */
+
+    .desktop-button--about .button-glitch--two .button-slice--2 .button-label {
+        inset: -48.28% 5.91% -106.37% -1.34%;
+        /* Tekstområdets grænser fra det originale Figma-udsnit. */
+    }
+    /* Tekstens placering inden for glitch-udsnittet. */
+
+    .desktop-button--about .button-glitch--two .button-slice--3 {
+        inset: 58.89% 1.2% 11.11% 2%;
+        /* Udsnittets præcise placering og størrelse fra denne Figma-variant. */
+    }
+    /* Placering af ét glitch-udsnit. */
+
+    .desktop-button--about .button-glitch--two .button-slice--3 .button-label {
+        inset: -159.26% 5.91% -14.25% -1.34%;
+        /* Tekstområdets grænser fra det originale Figma-udsnit. */
+    }
+    /* Tekstens placering inden for glitch-udsnittet. */
+
+    .desktop-button--contact .button-glitch--one .button-slice--1 {
+        inset: 8.89% -1.6% 68.89% 4.8%;
+        /* Udsnittets præcise placering og størrelse fra denne Figma-variant. */
+    }
+    /* Placering af ét glitch-udsnit. */
+
+    .desktop-button--contact .button-glitch--one .button-slice--1 .button-label {
+        inset: -19.9% 5.35% -209.95% 0;
+        /* Tekstområdets grænser fra det originale Figma-udsnit. */
+    }
+    /* Tekstens placering inden for glitch-udsnittet. */
+
+    .desktop-button--contact .button-glitch--one .button-slice--2 {
+        inset: 32.22% -2% 46.67% 5.2%;
+        /* Udsnittets præcise placering og størrelse fra denne Figma-variant. */
+    }
+    /* Placering af ét glitch-udsnit. */
+
+    .desktop-button--contact .button-glitch--one .button-slice--2 .button-label {
+        inset: -126.21% 5.35% -121% 0;
+        /* Tekstområdets grænser fra det originale Figma-udsnit. */
+    }
+    /* Tekstens placering inden for glitch-udsnittet. */
+
+    .desktop-button--contact .button-glitch--one .button-slice--3 {
+        inset: 54.44% 2.8% 11.11% 0.4%;
+        /* Udsnittets præcise placering og størrelse fra denne Figma-variant. */
+    }
+    /* Placering af ét glitch-udsnit. */
+
+    .desktop-button--contact .button-glitch--one .button-slice--3 .button-label {
+        inset: -138.64% 5.35% 25.84% 0;
+        /* Tekstområdets grænser fra det originale Figma-udsnit. */
+    }
+    /* Tekstens placering inden for glitch-udsnittet. */
+
+    .desktop-button--contact .button-glitch--two .button-slice--1 {
+        inset: 8.89% 1.2% 75.56% 2%;
+        /* Udsnittets præcise placering og størrelse fra denne Figma-variant. */
+    }
+    /* Placering af ét glitch-udsnit. */
+
+    .desktop-button--contact .button-glitch--two .button-slice--1 .button-label {
+        inset: -28.42% 5.35% -342.79% 0;
+        /* Tekstområdets grænser fra det originale Figma-udsnit. */
+    }
+    /* Tekstens placering inden for glitch-udsnittet. */
+
+    .desktop-button--contact .button-glitch--two .button-slice--2 {
+        inset: 25.56% 2% 42.22% 1.2%;
+        /* Udsnittets præcise placering og størrelse fra denne Figma-variant. */
+    }
+    /* Placering af ét glitch-udsnit. */
+
+    .desktop-button--contact .button-glitch--two .button-slice--2 .button-label {
+        inset: -62% 5.35% -65.48% 0;
+        /* Tekstområdets grænser fra det originale Figma-udsnit. */
+    }
+    /* Tekstens placering inden for glitch-udsnittet. */
+
+    .desktop-button--contact .button-glitch--two .button-slice--3 {
+        inset: 58.89% -2.8% 11.11% 6%;
+        /* Udsnittets præcise placering og størrelse fra denne Figma-variant. */
+    }
+    /* Placering af ét glitch-udsnit. */
+
+    .desktop-button--contact .button-glitch--two .button-slice--3 .button-label {
+        inset: -174% 5.35% 29.66% 0;
+        /* Tekstområdets grænser fra det originale Figma-udsnit. */
+    }
+    /* Tekstens placering inden for glitch-udsnittet. */
+
+    .desktop-button:hover, .desktop-button:focus-visible {
+        color: var(--color-background);
+        /* Skifter tekstfarven til designets mørke hover-farve. */
+    }
+    /* Hover-effekten kan også ses ved tastaturfokus. */
+
+    .desktop-button:hover .button-base::before, .desktop-button:focus-visible .button-base::before, .desktop-projects[open] > .desktop-button .button-base::before {
+        inset: 18.89% 2% 12.22% 6.8%;
+        /* Flytter skyggen til Figma-hovertilstandens placering. */
+
+        background-image: var(--button-hover-shadow);
+        /* Bruger den originale pink hover-skygge. */
+    }
+    /* Skyggen i den aktive eller hoverede knap. */
+
+    .desktop-button:hover .button-base::after, .desktop-button:focus-visible .button-base::after, .desktop-projects[open] > .desktop-button .button-base::after {
+        background-image: var(--button-hover-face);
+        /* Bruger den originale hover-flade. */
+    }
+    /* Fladen i den aktive eller hoverede knap. */
+
+    .desktop-projects[open] > .desktop-button {
+        color: var(--color-background);
+        /* Bevarer den mørke tekst, mens Projects-undermenuen er åben. */
+    }
+    /* Åben Projects markeres med designets aktive farver. */
+
+    .desktop-button--projects:hover .button-base .button-label, .desktop-button--projects:focus-visible .button-base .button-label, .desktop-projects[open] > .desktop-button .button-base .button-label {
+        inset: 2.3% 4.43% 15.65% 3.2%;
+        /* Følger Projects-tekstens lille forskydning i hover-tilstanden. */
+    }
+    /* Projects-tekstens aktive placering. */
+
+    .desktop-button:hover .button-base, .desktop-button:focus-visible .button-base {
+        animation: button-settle 180ms step-end forwards;
+        /* Viser først den samlede hover-knap efter de to 90 ms glitch-trin. */
+    }
+    /* Den samlede knap vises, når glitch-forløbet er slut. */
+
+    .desktop-button:hover .button-glitch--one, .desktop-button:focus-visible .button-glitch--one {
+        animation: button-glitch-one 180ms step-end forwards;
+        /* Viser første udsnitstilstand i de første 90 ms. */
+    }
+    /* Første korte glitch-trin. */
+
+    .desktop-button:hover .button-glitch--two, .desktop-button:focus-visible .button-glitch--two {
+        animation: button-glitch-two 180ms step-end forwards;
+        /* Viser anden udsnitstilstand i de næste 90 ms. */
+    }
+    /* Andet korte glitch-trin. */
+
+    .desktop-submenu {
+        display: flex;
+        /* Bruger Flexbox til de to projektlinks. */
+
+        flex-direction: column;
+        /* Placerer links under hinanden. */
+
+        gap: 0.3377rem;
+        /* Følger afstanden mellem de 82,597 px høje linkområder. */
+
+        margin-top: 0.597714rem;
+        /* Lader første projektlink begynde 110 px efter Projects-områdets top. */
+
+        margin-left: 1.7925rem;
+        /* Følger undermenuens indrykning på 28,68 px. */
+
+        width: 14.3398rem;
+        /* Svarer til undermenuens 229,437 px brede links. */
+    }
+    /* Projects-undermenuen på desktop. */
+
+    .desktop-submenu .desktop-button {
+        height: 5.1623rem;
+        /* Følger projektlinksområdernes 82,597 px højde. */
+    }
+    /* Undermenuens links har deres egen aflæste størrelse. */
+
+    .desktop-projects[open] {
+        margin-bottom: -1.2873rem;
+        /* Lader About Me begynde ved 300 px, når de to ekstra projektlinks vises. */
+    }
+    /* Kompenserer for Figma-layoutets mindre afstand efter den åbne undermenu. */
+
+    .social-links--desktop {
+        position: absolute;
+        /* Placerer ikonrækken nederst i panelet. */
+
+        right: 1.4375rem;
+        /* Følger rækkens 23 px afstand til panelets højre kant. */
+
+        bottom: 2.125rem;
+        /* Følger den aflæste nederste afstand i navigationen. */
+
+        flex-direction: row-reverse;
+        /* Desktopdesignet viser mail før LinkedIn. */
+
+        gap: 0.1875rem;
+        /* Følger afstanden på 3 px mellem ikonernes 76 px store områder. */
+    }
+    /* De sociale ikoners desktopplacering. */
+
+    .social-link {
+        --icon-size: 4.75rem;
+        /* Bevarer desktopikonets oprindelige højde på 76 px. */
+
+        width: 4.75rem;
+        /* Svarer til desktopikonernes 76 px bredde. */
+
+        height: 4.75rem;
+        /* Svarer til desktopikonernes 76 px højde. */
+    }
+    /* Sociale links får deres desktopstørrelse. */
+
+    .social-link--linkedin {
+        --icon-default: url("../assets/icons/linkedin-desktop-default.png");
+        /* Den originale desktop-starttilstand. */
+
+        --icon-glitch-one: url("../assets/icons/linkedin-desktop-glitch-1.png");
+        /* Første originale desktop-glitchtilstand. */
+
+        --icon-glitch-two: url("../assets/icons/linkedin-desktop-glitch-2.png");
+        /* Anden originale desktop-glitchtilstand. */
+
+        --icon-active: url("../assets/icons/linkedin-desktop-active.png");
+        /* Den originale afsluttende hover-tilstand. */
+    }
+    /* Desktopfilerne for linkedin erstatter mobilfilerne. */
+
+    .social-link--mail {
+        --icon-default: url("../assets/icons/mail-desktop-default.png");
+        /* Den originale desktop-starttilstand. */
+
+        --icon-glitch-one: url("../assets/icons/mail-desktop-glitch-1.png");
+        /* Første originale desktop-glitchtilstand. */
+
+        --icon-glitch-two: url("../assets/icons/mail-desktop-glitch-2.png");
+        /* Anden originale desktop-glitchtilstand. */
+
+        --icon-active: url("../assets/icons/mail-desktop-active.png");
+        /* Den originale afsluttende hover-tilstand. */
+    }
+    /* Desktopfilerne for mail erstatter mobilfilerne. */
+
+    .social-link--mail {
+        height: 4.8125rem;
+        /* Følger mailinstansens aflæste højde på 77 px. */
+    }
+    /* Mailikonets ene ekstra pixel i desktopdesignet. */
+
+    .social-link:hover::before, .social-link:focus-visible::before {
+        animation: social-hover 180ms step-end forwards;
+        /* Følger de to 90 ms glitch-trin og bliver derefter i hover-tilstanden. */
+    }
+    /* Sociale hover-effekter kræver kun CSS. */
+
+}
+/* Media queryen anvendes fra det godkendte breakpoint på 1100 px. */
+
+@keyframes button-settle {
+    0% {
+        opacity: 0;
+        /* Bestemmer hvilket af de originale knaplag der vises i dette trin. */
+    }
+    /* Ét synlighedstrin i knapforløbet. */
+
+    100% {
+        opacity: 1;
+        /* Bestemmer hvilket af de originale knaplag der vises i dette trin. */
+    }
+    /* Ét synlighedstrin i knapforløbet. */
+
+}
+/* De tre lag skiftes med step-end og efterligner Figma-forløbets øjeblikkelige skift. */
+
+@keyframes button-glitch-one {
+    0% {
+        opacity: 1;
+        /* Bestemmer hvilket af de originale knaplag der vises i dette trin. */
+    }
+    /* Ét synlighedstrin i knapforløbet. */
+
+    50%, 100% {
+        opacity: 0;
+        /* Bestemmer hvilket af de originale knaplag der vises i dette trin. */
+    }
+    /* Ét synlighedstrin i knapforløbet. */
+
+}
+/* De tre lag skiftes med step-end og efterligner Figma-forløbets øjeblikkelige skift. */
+
+@keyframes button-glitch-two {
+    0% {
+        opacity: 0;
+        /* Bestemmer hvilket af de originale knaplag der vises i dette trin. */
+    }
+    /* Ét synlighedstrin i knapforløbet. */
+
+    50% {
+        opacity: 1;
+        /* Bestemmer hvilket af de originale knaplag der vises i dette trin. */
+    }
+    /* Ét synlighedstrin i knapforløbet. */
+
+    100% {
+        opacity: 0;
+        /* Bestemmer hvilket af de originale knaplag der vises i dette trin. */
+    }
+    /* Ét synlighedstrin i knapforløbet. */
+
+}
+/* De tre lag skiftes med step-end og efterligner Figma-forløbets øjeblikkelige skift. */
+
+@keyframes social-hover {
+    0% {
+        width: calc(100% + 2px);
+        /* Bevarer den første eksportfils ekstra 2 px mod venstre. */
+
+        left: -2px;
+        /* Gengiver Figma-udsnittets placering uden at presse filen sammen. */
+
+        background-image: var(--icon-glitch-one);
+        /* Viser den aflæste originale ikonfil på dette tidspunkt. */
+    }
+    /* Ét trin i ikonets hover-forløb. */
+
+    50% {
+        width: 100%;
+        /* Anden glitch-fil bruger igen den normale ikonbredde. */
+
+        left: 0;
+        /* Anden glitch-fil begynder ved linkets venstre kant. */
+
+        background-image: var(--icon-glitch-two);
+        /* Viser den aflæste originale ikonfil på dette tidspunkt. */
+    }
+    /* Ét trin i ikonets hover-forløb. */
+
+    100% {
+        background-image: var(--icon-active);
+        /* Viser den aflæste originale ikonfil på dette tidspunkt. */
+    }
+    /* Ét trin i ikonets hover-forløb. */
+
+}
+/* Desktopikonets hover-tilstand bevares, indtil mus eller fokus flyttes væk. */
+
+/* ==========================================================
+   7. Brugerens ønske om reduceret bevægelse
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-letter {
+        transition: none;
+        /* Undgår bevægelse, når brugeren har valgt reduceret bevægelse. */
+    }
+    /* JavaScript starter heller ikke hovedtekstens animation i denne indstilling. */
+
+    .desktop-button:hover .button-base,
+    .desktop-button:focus-visible .button-base,
+    .desktop-button:hover .button-glitch,
+    .desktop-button:focus-visible .button-glitch,
+    .social-link::before,
+    .social-link:hover::before,
+    .social-link:focus-visible::before,
+    .social-link.is-animating::before {
+        animation: none;
+        /* Fjerner de korte glitch-forløb, mens links og knapper fortsat fungerer. */
+    }
+    /* Funktionerne bevares uden de dekorative animationer. */
+
+}
+/* Media queryen følger brugerens tilgængelighedsindstilling på enheden. */
+
+
+
