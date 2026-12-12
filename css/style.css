@@ -4407,3 +4407,1225 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 
 
+
+/* ==========================================================
+   11. About Me – mobilversion og portrættets CSS-animation
+   Kun den nye sides egne klasser får nye regler.
+   ========================================================== */
+
+.about-page {
+    background-image: url("../assets/images/about-glitch-mobile.png");
+    /* Bruger About Me-designets originale mobile baggrund. */
+}
+/* About Me får sit eget baggrundsmønster. */
+
+.about-main {
+    padding: 1rem var(--mobile-gutter) 0;
+    /* Bevarer 16 px over indholdet og mobilens fælles sidemargen på 20 px. */
+}
+/* Mobilindholdets afstande følger About Me-designet. */
+
+.about-page .semester-title {
+    margin-bottom: 1.125rem;
+    /* Giver 18 px mellem hovedoverskriften og portrættet. */
+
+    font-size: 2.75rem;
+    /* Følger mobiloverskriftens 44 px; den fælles linjeafstand giver en tekstboks på 66 px. */
+}
+/* About Me har en større mobiloverskrift end projektsiderne. */
+
+.about-profile {
+    margin: 0 calc(-1 * var(--mobile-gutter));
+    /* Lader portrættets gruppe gå ud til vinduets kanter, mens biografien får sin egen tekstmargen. */
+}
+/* Gruppen samler portræt og præsentation uden at ændre læserækkefølgen. */
+
+.about-portrait {
+    position: relative;
+    /* Gør figuren til reference for de overlejrede portrætudsnit. */
+
+    width: 18.75rem;
+    /* Følger portrættets 300 px brede mobilramme. */
+
+    max-width: 100%;
+    /* Lader rammen krympe, hvis der er mindre plads end 300 px. */
+
+    aspect-ratio: 300 / 384.7423;
+    /* Reserverer portrættets aflæste mobile proportioner før billedet indlæses. */
+
+    margin: 0 0 0 -0.625rem;
+    /* Fjerner figure-standardmargener og følger mobilrammens 10 px forskydning mod venstre. */
+
+    overflow: hidden;
+    /* Beskærer de forskudte glitch-udsnit ved portrætrammens kant. */
+}
+/* Portrættets ramme følger Figma og begrænser den dekorative effekt. */
+
+.about-portrait-layer {
+    position: absolute;
+    /* Lader hvert portrætlag placeres i forhold til sin ramme. */
+
+    inset: 0;
+    /* Fylder som udgangspunkt hele portrætrammen. */
+
+    background-image: url("../assets/images/about-portrait-base.svg");
+    /* Bruger den originale pink silhuet som baggrund bag fotoet. */
+
+    background-size: 100% 100%;
+    /* Lader silhuetten følge portrætrammens mål. */
+
+    background-repeat: no-repeat;
+    /* Viser silhuetten én gang pr. portrætlag. */
+}
+/* Den samme originale silhuet genbruges i normalbilledet og glitch-udsnittene. */
+
+.about-portrait-layer img {
+    position: absolute;
+    /* Placerer fotoet oven på den pink silhuet. */
+
+    top: 5.51%;
+    /* Følger fotoets aflæste topafstand i Figma-komponenten. */
+
+    left: 3.14%;
+    /* Følger fotoets aflæste venstreafstand. */
+
+    width: 88.41%;
+    /* Følger fotobredden mellem komponentens venstre- og højreafstand. */
+
+    height: 91.89%;
+    /* Følger fotohøjden mellem komponentens top- og bundafstand. */
+
+    object-fit: cover;
+    /* Bevarer fotoets proportioner i det originale billedområde. */
+}
+/* Det transparente originalfoto placeres præcist over silhuetten. */
+
+.about-portrait-base {
+    animation: about-portrait-base 11.6s steps(1, end) infinite;
+    /* Skifter normalbilledet øjeblikkeligt ved de aflæste tidspunkter i det gentagne 11,6 sekunders forløb. */
+}
+/* Normalbilledets alt-tekst findes kun én gang; de dekorative kopier er skjult for skærmlæsere. */
+
+.about-portrait-glitch {
+    position: absolute;
+    /* Lægger de dekorative udsnit i samme område som normalportrættet. */
+
+    inset: 0;
+    /* Lader animationslaget fylde portrætrammen. */
+
+    opacity: 0;
+    /* Skjuler udsnittene under Figma-forløbets normale ventetilstande. */
+
+    pointer-events: none;
+    /* Forhindrer de rent dekorative billedlag i at modtage tryk. */
+
+    animation: about-portrait-glitch 11.6s steps(1, end) infinite;
+    /* Viser kun udsnittene i de tre korte glitch-perioder. */
+}
+/* Glitch-laget indeholder seks vandrette bånd som i Figma-komponenten. */
+
+.about-portrait-slice {
+    position: absolute;
+    /* Placerer hvert bånd inden for det samlede portræt. */
+
+    overflow: hidden;
+    /* Viser kun den del af det fulde portræt, der ligger inden for båndet. */
+}
+/* Båndenes indre billedlag forskydes, mens deres beskæring bliver stående. */
+
+.about-portrait-slice--1 {
+    inset: 0 0 81.93% 0;
+    /* Følger den originale øvre og nedre beskæring af bånd 1 i Figma. */
+}
+/* Placering af portrættets bånd 1. */
+
+.about-portrait-slice--1 .about-portrait-layer {
+    inset: 0 0 -453.39% 0;
+    /* Genskaber hele portrættets højde og lodrette placering inde i det beskårne bånd. */
+
+    animation: about-portrait-band-1 11.6s steps(1, end) infinite;
+    /* Skifter båndets vandrette forskydning efter Figma-variantens 60, 60 og 80 millisekunder. */
+}
+/* Bånd 1 genbruger samme foto og silhuet uden ekstra billedfiler. */
+
+.about-portrait-slice--2 {
+    inset: 18.07% 0 67.99% 0;
+    /* Følger den originale øvre og nedre beskæring af bånd 2 i Figma. */
+}
+/* Placering af portrættets bånd 2. */
+
+.about-portrait-slice--2 .about-portrait-layer {
+    inset: -129.67% 0 -487.91% 0;
+    /* Genskaber hele portrættets højde og lodrette placering inde i det beskårne bånd. */
+
+    animation: about-portrait-band-2 11.6s steps(1, end) infinite;
+    /* Skifter båndets vandrette forskydning efter Figma-variantens 60, 60 og 80 millisekunder. */
+}
+/* Bånd 2 genbruger samme foto og silhuet uden ekstra billedfiler. */
+
+.about-portrait-slice--3 {
+    inset: 32.01% 0 52.07% 0;
+    /* Følger den originale øvre og nedre beskæring af bånd 3 i Figma. */
+}
+/* Placering af portrættets bånd 3. */
+
+.about-portrait-slice--3 .about-portrait-layer {
+    inset: -200.96% 0 -326.92% 0;
+    /* Genskaber hele portrættets højde og lodrette placering inde i det beskårne bånd. */
+
+    animation: about-portrait-band-3 11.6s steps(1, end) infinite;
+    /* Skifter båndets vandrette forskydning efter Figma-variantens 60, 60 og 80 millisekunder. */
+}
+/* Bånd 3 genbruger samme foto og silhuet uden ekstra billedfiler. */
+
+.about-portrait-slice--4 {
+    inset: 47.93% 0 30.93% 0;
+    /* Følger den originale øvre og nedre beskæring af bånd 4 i Figma. */
+}
+/* Placering af portrættets bånd 4. */
+
+.about-portrait-slice--4 .about-portrait-layer {
+    inset: -226.81% 0 -146.38% 0;
+    /* Genskaber hele portrættets højde og lodrette placering inde i det beskårne bånd. */
+
+    animation: about-portrait-band-4 11.6s steps(1, end) infinite;
+    /* Skifter båndets vandrette forskydning efter Figma-variantens 60, 60 og 80 millisekunder. */
+}
+/* Bånd 4 genbruger samme foto og silhuet uden ekstra billedfiler. */
+
+.about-portrait-slice--5 {
+    inset: 69.07% 0 20.06% 0;
+    /* Følger den originale øvre og nedre beskæring af bånd 5 i Figma. */
+}
+/* Placering af portrættets bånd 5. */
+
+.about-portrait-slice--5 .about-portrait-layer {
+    inset: -635.21% 0 -184.51% 0;
+    /* Genskaber hele portrættets højde og lodrette placering inde i det beskårne bånd. */
+
+    animation: about-portrait-band-5 11.6s steps(1, end) infinite;
+    /* Skifter båndets vandrette forskydning efter Figma-variantens 60, 60 og 80 millisekunder. */
+}
+/* Bånd 5 genbruger samme foto og silhuet uden ekstra billedfiler. */
+
+.about-portrait-slice--6 {
+    inset: 79.94% 0 0 0;
+    /* Følger den originale øvre og nedre beskæring af bånd 6 i Figma. */
+}
+/* Placering af portrættets bånd 6. */
+
+.about-portrait-slice--6 .about-portrait-layer {
+    inset: -398.47% 0 0 0;
+    /* Genskaber hele portrættets højde og lodrette placering inde i det beskårne bånd. */
+
+    animation: about-portrait-band-6 11.6s steps(1, end) infinite;
+    /* Skifter båndets vandrette forskydning efter Figma-variantens 60, 60 og 80 millisekunder. */
+}
+/* Bånd 6 genbruger samme foto og silhuet uden ekstra billedfiler. */
+
+.about-biography {
+    margin: 1.375rem var(--mobile-gutter) 0;
+    /* Giver 22 px efter portrættet og bringer teksten tilbage til mobilens 20 px sidemargen. */
+}
+/* Biografien følger portrættet i almindeligt tekstflow. */
+
+.about-heading {
+    margin: 0;
+    /* Fjerner browserens standardafstande på h2, så Figma-afstandene kan anvendes. */
+
+    font-size: 2.125rem;
+    /* Følger mobilens 34 px i WHO I AM og MY SKILLS. */
+
+    font-weight: 400;
+    /* Bevarer Anton Regular uden kunstig fed skrift. */
+
+    line-height: 1.5;
+    /* Følger de 51 px høje mobile overskriftsfelter. */
+
+    text-transform: uppercase;
+    /* Viser mobiloverskrifterne med versaler som i Figma. */
+
+    color: var(--color-pink);
+    /* Bruger designets fælles pink accentfarve. */
+}
+/* De to indholdssektioner deler mobiltypografi. */
+
+.about-biography > p {
+    margin-top: 0.625rem;
+    /* Giver 10 px fra overskriftens tekstboks til biografien. */
+
+    font-size: 1rem;
+    /* Følger mobilbeskrivelsens 16 px. */
+
+    line-height: 1.5;
+    /* Giver 24 px mellem tekstlinjerne. */
+}
+/* Biografiens tekst kan ombrydes naturligt på forskellige mobilbredder. */
+
+.about-quote {
+    margin: 1.875rem 0.5rem 0;
+    /* Giver 30 px efter biografien og 8 px ekstra indrykning i hver side. */
+
+    font-size: 1.125rem;
+    /* Følger mobilcitatets 18 px. */
+
+    line-height: 1.5;
+    /* Giver Figma-citatets 27 px mellem linjerne. */
+}
+/* Citat og navneangivelse følger hinanden i almindeligt flow. */
+
+.about-quote blockquote {
+    margin: 0;
+    /* Fjerner blockquote-elementets standardindrykning, fordi figurens margen allerede følger Figma. */
+}
+/* Citatet beholder sin semantik uden ekstra browserafstande. */
+
+.about-skills {
+    margin-top: 2rem;
+    /* Giver 32 px efter citatets navneangivelse. */
+}
+/* Kompetencesektionen følger efter citatet på mobil. */
+
+.about-skills-list {
+    display: flex;
+    /* Bruger Flexbox til de fire kompetenceikoner på én række. */
+
+    align-items: center;
+    /* Centrerer ikoner med forskellige højder lodret. */
+
+    gap: 0.75rem;
+    /* Giver 12 px mellem ikonernes lige brede pladser. */
+
+    width: calc(100% - 0.625rem);
+    /* Følger Figma-rækkens 340 px ved en 390 px bred mobil. */
+
+    margin-top: 1.25rem;
+    /* Giver 20 px mellem overskriftsfeltet og ikonrækken. */
+}
+/* Flexbox fordeler logoerne uden CSS Grid. */
+
+.about-skill {
+    display: flex;
+    /* Gør det muligt at centrere hvert logo i dets plads. */
+
+    flex: 1 1 0;
+    /* Fordeler pladsen ligeligt og tillader ikonerne at krympe med rækken. */
+
+    align-items: center;
+    /* Centrerer logoet lodret i rækken. */
+
+    justify-content: center;
+    /* Centrerer logoet vandret i dets plads. */
+
+    min-width: 0;
+    /* Tillader flex-elementerne at blive smallere end logoernes oprindelige billedbredde. */
+
+    height: 4.0625rem;
+    /* Følger mobilrækkens 65 px højde. */
+}
+/* Hvert listepunkt repræsenterer én kompetence. */
+
+.about-skill > img {
+    display: block;
+    /* Fjerner billeders ekstra baselineafstand. */
+
+    width: auto;
+    /* Bevarer billedernes originale bredde-højde-forhold. */
+
+    max-width: 100%;
+    /* Forhindrer et logo i at blive bredere end sin Flexbox-plads. */
+
+    height: 4.0625rem;
+    /* Følger mobilens 65 px høje HTML- og CSS-logoer. */
+
+    object-fit: contain;
+    /* Bevarer hele logoet uden beskæring. */
+}
+/* De originale logoer skaleres proportionalt. */
+
+.about-skill--illustrator > img {
+    height: 3.75rem;
+    /* Følger Illustrator-logoets særskilte mobile højde på 60 px. */
+}
+/* Illustrator er lidt mindre end de øvrige mobilikoner. */
+
+.about-figma-crop {
+    position: relative;
+    /* Gør beskæringsrammen til reference for det originale Figma-billede. */
+
+    display: block;
+    /* Giver beskæringsrammen sin egen boks. */
+
+    width: 2.689655rem;
+    /* Følger det synlige Figma-logos bredde på cirka 43,034 px. */
+
+    max-width: 100%;
+    /* Holder logoet inden for sin plads på smalle skærme. */
+
+    height: 4.0625rem;
+    /* Følger Figma-logoets 65 px højde. */
+
+    overflow: hidden;
+    /* Beskærer originalfilens transparente tomrum som i Figma. */
+}
+/* Den originale Figma-fil genbruges med designets billedbeskæring. */
+
+.about-figma-crop img {
+    position: absolute;
+    /* Placerer originalbilledet i forhold til beskæringsrammen. */
+
+    top: -33.57%;
+    /* Følger billedets lodrette forskydning fra Figma. */
+
+    left: -76.33%;
+    /* Følger billedets vandrette forskydning fra Figma. */
+
+    width: 252.13%;
+    /* Følger originalbilledets aflæste størrelse i beskæringen. */
+
+    height: 167.49%;
+    /* Følger originalbilledets aflæste højde i beskæringen. */
+
+    max-width: none;
+    /* Tillader originalbilledet at være større end rammen, så beskæringen bliver korrekt. */
+}
+/* Kun logoets relevante udsnit vises; selve billedfilen er uændret. */
+
+.about-page .semester-footer {
+    margin-top: 2.1875rem;
+    /* Følger About Me-footerens 35 px afstand efter kompetenceikonerne. */
+}
+/* About Me genbruger den fælles footer med sin egen topafstand. */
+
+/* Figma-forløbet er 3 sekunders pause, 3 korte billeder, 5 sekunders pause,
+   3 korte billeder, 3 sekunders pause og 3 korte billeder: i alt 11,6 sekunder.
+   Procenterne nedenfor er de aflæste tidspunkter divideret med 11,6 sekunder.
+   steps(1, end) skifter øjeblikkeligt som Figma-overgangen INSTANT. */
+
+@keyframes about-portrait-base {
+    0%, 27.586207%, 72.413793%, 100% {
+        opacity: 1;
+        /* Viser normaltilstanden under pauserne på 3, 5 og 3 sekunder. */
+    }
+    /* Ventetilstandenes synlighed. */
+
+    25.862069%, 70.689655%, 98.275862% {
+        opacity: 0;
+        /* Skifter synlighed ved starten af hver kort glitch-periode. */
+    }
+    /* Glitch-periodernes synlighed. */
+
+}
+/* Skifter mellem normalportræt og dekorative udsnit uden at ændre tekst eller tilgængelighed. */
+
+@keyframes about-portrait-glitch {
+    0%, 27.586207%, 72.413793%, 100% {
+        opacity: 0;
+        /* Viser normaltilstanden under pauserne på 3, 5 og 3 sekunder. */
+    }
+    /* Ventetilstandenes synlighed. */
+
+    25.862069%, 70.689655%, 98.275862% {
+        opacity: 1;
+        /* Skifter synlighed ved starten af hver kort glitch-periode. */
+    }
+    /* Glitch-periodernes synlighed. */
+
+}
+/* Skifter mellem normalportræt og dekorative udsnit uden at ændre tekst eller tilgængelighed. */
+
+@keyframes about-portrait-band-1 {
+    0%, 100% {
+        transform: translateX(0);
+        /* Starter og afslutter båndet uden vandret forskydning. */
+    }
+    /* Forløbets udgangspunkt. */
+
+    25.862069% {
+        transform: translateX(0%);
+        /* Følger den aflæste forskydning i Figma-variant 1A. */
+    }
+    /* Position for bånd 1 i dette animationsbillede. */
+
+    26.379310% {
+        transform: translateX(0%);
+        /* Følger den aflæste forskydning i Figma-variant 1B. */
+    }
+    /* Position for bånd 1 i dette animationsbillede. */
+
+    26.896552% {
+        transform: translateX(1.18%);
+        /* Følger den aflæste forskydning i Figma-variant 1C. */
+    }
+    /* Position for bånd 1 i dette animationsbillede. */
+
+    70.689655% {
+        transform: translateX(0%);
+        /* Følger den aflæste forskydning i Figma-variant 2A. */
+    }
+    /* Position for bånd 1 i dette animationsbillede. */
+
+    71.206897% {
+        transform: translateX(-0.98%);
+        /* Følger den aflæste forskydning i Figma-variant 2B. */
+    }
+    /* Position for bånd 1 i dette animationsbillede. */
+
+    71.724138% {
+        transform: translateX(1.77%);
+        /* Følger den aflæste forskydning i Figma-variant 2C. */
+    }
+    /* Position for bånd 1 i dette animationsbillede. */
+
+    98.275862% {
+        transform: translateX(0%);
+        /* Følger den aflæste forskydning i Figma-variant 3A. */
+    }
+    /* Position for bånd 1 i dette animationsbillede. */
+
+    98.793103% {
+        transform: translateX(0.79%);
+        /* Følger den aflæste forskydning i Figma-variant 3B. */
+    }
+    /* Position for bånd 1 i dette animationsbillede. */
+
+    99.310345% {
+        transform: translateX(-1.57%);
+        /* Følger den aflæste forskydning i Figma-variant 3C. */
+    }
+    /* Position for bånd 1 i dette animationsbillede. */
+
+}
+/* Vandret screen-tear-bevægelse for ét af portrættets seks bånd. */
+
+@keyframes about-portrait-band-2 {
+    0%, 100% {
+        transform: translateX(0);
+        /* Starter og afslutter båndet uden vandret forskydning. */
+    }
+    /* Forløbets udgangspunkt. */
+
+    25.862069% {
+        transform: translateX(2.36%);
+        /* Følger den aflæste forskydning i Figma-variant 1A. */
+    }
+    /* Position for bånd 2 i dette animationsbillede. */
+
+    26.379310% {
+        transform: translateX(-3.73%);
+        /* Følger den aflæste forskydning i Figma-variant 1B. */
+    }
+    /* Position for bånd 2 i dette animationsbillede. */
+
+    26.896552% {
+        transform: translateX(5.89%);
+        /* Følger den aflæste forskydning i Figma-variant 1C. */
+    }
+    /* Position for bånd 2 i dette animationsbillede. */
+
+    70.689655% {
+        transform: translateX(-2.55%);
+        /* Følger den aflæste forskydning i Figma-variant 2A. */
+    }
+    /* Position for bånd 2 i dette animationsbillede. */
+
+    71.206897% {
+        transform: translateX(4.32%);
+        /* Følger den aflæste forskydning i Figma-variant 2B. */
+    }
+    /* Position for bånd 2 i dette animationsbillede. */
+
+    71.724138% {
+        transform: translateX(-6.09%);
+        /* Følger den aflæste forskydning i Figma-variant 2C. */
+    }
+    /* Position for bånd 2 i dette animationsbillede. */
+
+    98.275862% {
+        transform: translateX(1.57%);
+        /* Følger den aflæste forskydning i Figma-variant 3A. */
+    }
+    /* Position for bånd 2 i dette animationsbillede. */
+
+    98.793103% {
+        transform: translateX(-4.72%);
+        /* Følger den aflæste forskydning i Figma-variant 3B. */
+    }
+    /* Position for bånd 2 i dette animationsbillede. */
+
+    99.310345% {
+        transform: translateX(5.7%);
+        /* Følger den aflæste forskydning i Figma-variant 3C. */
+    }
+    /* Position for bånd 2 i dette animationsbillede. */
+
+}
+/* Vandret screen-tear-bevægelse for ét af portrættets seks bånd. */
+
+@keyframes about-portrait-band-3 {
+    0%, 100% {
+        transform: translateX(0);
+        /* Starter og afslutter båndet uden vandret forskydning. */
+    }
+    /* Forløbets udgangspunkt. */
+
+    25.862069% {
+        transform: translateX(-1.77%);
+        /* Følger den aflæste forskydning i Figma-variant 1A. */
+    }
+    /* Position for bånd 3 i dette animationsbillede. */
+
+    26.379310% {
+        transform: translateX(4.52%);
+        /* Følger den aflæste forskydning i Figma-variant 1B. */
+    }
+    /* Position for bånd 3 i dette animationsbillede. */
+
+    26.896552% {
+        transform: translateX(-5.11%);
+        /* Følger den aflæste forskydning i Figma-variant 1C. */
+    }
+    /* Position for bånd 3 i dette animationsbillede. */
+
+    70.689655% {
+        transform: translateX(0.98%);
+        /* Følger den aflæste forskydning i Figma-variant 2A. */
+    }
+    /* Position for bånd 3 i dette animationsbillede. */
+
+    71.206897% {
+        transform: translateX(-3.54%);
+        /* Følger den aflæste forskydning i Figma-variant 2B. */
+    }
+    /* Position for bånd 3 i dette animationsbillede. */
+
+    71.724138% {
+        transform: translateX(5.5%);
+        /* Følger den aflæste forskydning i Figma-variant 2C. */
+    }
+    /* Position for bånd 3 i dette animationsbillede. */
+
+    98.275862% {
+        transform: translateX(-2.75%);
+        /* Følger den aflæste forskydning i Figma-variant 3A. */
+    }
+    /* Position for bånd 3 i dette animationsbillede. */
+
+    98.793103% {
+        transform: translateX(3.54%);
+        /* Følger den aflæste forskydning i Figma-variant 3B. */
+    }
+    /* Position for bånd 3 i dette animationsbillede. */
+
+    99.310345% {
+        transform: translateX(-6.29%);
+        /* Følger den aflæste forskydning i Figma-variant 3C. */
+    }
+    /* Position for bånd 3 i dette animationsbillede. */
+
+}
+/* Vandret screen-tear-bevægelse for ét af portrættets seks bånd. */
+
+@keyframes about-portrait-band-4 {
+    0%, 100% {
+        transform: translateX(0);
+        /* Starter og afslutter båndet uden vandret forskydning. */
+    }
+    /* Forløbets udgangspunkt. */
+
+    25.862069% {
+        transform: translateX(0%);
+        /* Følger den aflæste forskydning i Figma-variant 1A. */
+    }
+    /* Position for bånd 4 i dette animationsbillede. */
+
+    26.379310% {
+        transform: translateX(-1.38%);
+        /* Følger den aflæste forskydning i Figma-variant 1B. */
+    }
+    /* Position for bånd 4 i dette animationsbillede. */
+
+    26.896552% {
+        transform: translateX(2.36%);
+        /* Følger den aflæste forskydning i Figma-variant 1C. */
+    }
+    /* Position for bånd 4 i dette animationsbillede. */
+
+    70.689655% {
+        transform: translateX(0%);
+        /* Følger den aflæste forskydning i Figma-variant 2A. */
+    }
+    /* Position for bånd 4 i dette animationsbillede. */
+
+    71.206897% {
+        transform: translateX(1.77%);
+        /* Følger den aflæste forskydning i Figma-variant 2B. */
+    }
+    /* Position for bånd 4 i dette animationsbillede. */
+
+    71.724138% {
+        transform: translateX(-2.75%);
+        /* Følger den aflæste forskydning i Figma-variant 2C. */
+    }
+    /* Position for bånd 4 i dette animationsbillede. */
+
+    98.275862% {
+        transform: translateX(0%);
+        /* Følger den aflæste forskydning i Figma-variant 3A. */
+    }
+    /* Position for bånd 4 i dette animationsbillede. */
+
+    98.793103% {
+        transform: translateX(-1.96%);
+        /* Følger den aflæste forskydning i Figma-variant 3B. */
+    }
+    /* Position for bånd 4 i dette animationsbillede. */
+
+    99.310345% {
+        transform: translateX(2.55%);
+        /* Følger den aflæste forskydning i Figma-variant 3C. */
+    }
+    /* Position for bånd 4 i dette animationsbillede. */
+
+}
+/* Vandret screen-tear-bevægelse for ét af portrættets seks bånd. */
+
+@keyframes about-portrait-band-5 {
+    0%, 100% {
+        transform: translateX(0);
+        /* Starter og afslutter båndet uden vandret forskydning. */
+    }
+    /* Forløbets udgangspunkt. */
+
+    25.862069% {
+        transform: translateX(1.38%);
+        /* Følger den aflæste forskydning i Figma-variant 1A. */
+    }
+    /* Position for bånd 5 i dette animationsbillede. */
+
+    26.379310% {
+        transform: translateX(2.95%);
+        /* Følger den aflæste forskydning i Figma-variant 1B. */
+    }
+    /* Position for bånd 5 i dette animationsbillede. */
+
+    26.896552% {
+        transform: translateX(-3.93%);
+        /* Følger den aflæste forskydning i Figma-variant 1C. */
+    }
+    /* Position for bånd 5 i dette animationsbillede. */
+
+    70.689655% {
+        transform: translateX(-1.57%);
+        /* Følger den aflæste forskydning i Figma-variant 2A. */
+    }
+    /* Position for bånd 5 i dette animationsbillede. */
+
+    71.206897% {
+        transform: translateX(3.34%);
+        /* Følger den aflæste forskydning i Figma-variant 2B. */
+    }
+    /* Position for bånd 5 i dette animationsbillede. */
+
+    71.724138% {
+        transform: translateX(-4.52%);
+        /* Følger den aflæste forskydning i Figma-variant 2C. */
+    }
+    /* Position for bånd 5 i dette animationsbillede. */
+
+    98.275862% {
+        transform: translateX(1.96%);
+        /* Følger den aflæste forskydning i Figma-variant 3A. */
+    }
+    /* Position for bånd 5 i dette animationsbillede. */
+
+    98.793103% {
+        transform: translateX(-2.95%);
+        /* Følger den aflæste forskydning i Figma-variant 3B. */
+    }
+    /* Position for bånd 5 i dette animationsbillede. */
+
+    99.310345% {
+        transform: translateX(4.72%);
+        /* Følger den aflæste forskydning i Figma-variant 3C. */
+    }
+    /* Position for bånd 5 i dette animationsbillede. */
+
+}
+/* Vandret screen-tear-bevægelse for ét af portrættets seks bånd. */
+
+@keyframes about-portrait-band-6 {
+    0%, 100% {
+        transform: translateX(0);
+        /* Starter og afslutter båndet uden vandret forskydning. */
+    }
+    /* Forløbets udgangspunkt. */
+
+    25.862069% {
+        transform: translateX(0%);
+        /* Følger den aflæste forskydning i Figma-variant 1A. */
+    }
+    /* Position for bånd 6 i dette animationsbillede. */
+
+    26.379310% {
+        transform: translateX(0%);
+        /* Følger den aflæste forskydning i Figma-variant 1B. */
+    }
+    /* Position for bånd 6 i dette animationsbillede. */
+
+    26.896552% {
+        transform: translateX(-0.79%);
+        /* Følger den aflæste forskydning i Figma-variant 1C. */
+    }
+    /* Position for bånd 6 i dette animationsbillede. */
+
+    70.689655% {
+        transform: translateX(0%);
+        /* Følger den aflæste forskydning i Figma-variant 2A. */
+    }
+    /* Position for bånd 6 i dette animationsbillede. */
+
+    71.206897% {
+        transform: translateX(0%);
+        /* Følger den aflæste forskydning i Figma-variant 2B. */
+    }
+    /* Position for bånd 6 i dette animationsbillede. */
+
+    71.724138% {
+        transform: translateX(0.98%);
+        /* Følger den aflæste forskydning i Figma-variant 2C. */
+    }
+    /* Position for bånd 6 i dette animationsbillede. */
+
+    98.275862% {
+        transform: translateX(0%);
+        /* Følger den aflæste forskydning i Figma-variant 3A. */
+    }
+    /* Position for bånd 6 i dette animationsbillede. */
+
+    98.793103% {
+        transform: translateX(0%);
+        /* Følger den aflæste forskydning i Figma-variant 3B. */
+    }
+    /* Position for bånd 6 i dette animationsbillede. */
+
+    99.310345% {
+        transform: translateX(-1.18%);
+        /* Følger den aflæste forskydning i Figma-variant 3C. */
+    }
+    /* Position for bånd 6 i dette animationsbillede. */
+
+}
+/* Vandret screen-tear-bevægelse for ét af portrættets seks bånd. */
+
+/* ==========================================================
+   12. About Me – desktop fra det fælles breakpoint på 1100 px
+   Figma-kompositionen skaleres samlet i pladsen til venstre for menuen.
+   ========================================================== */
+
+@media (min-width: 1100px) {
+
+    .about-page {
+        background-image: none;
+        /* Desktopindholdet bruger Figma-designets ensfarvede grå baggrund. */
+    }
+    /* Baggrundsmønstret findes kun i header og footer på desktop. */
+
+    .about-page .site-header, .about-page .semester-footer {
+        background-image: url("../assets/images/about-glitch-desktop.png");
+        /* Erstatter kun denne sides header- og footerbaggrund med About Me-eksporten. */
+    }
+    /* De fælles baggrundsplaceringer viser originalmønstrets top og bund. */
+
+    .about-page .semester-home {
+        left: calc(100% - 36.75rem);
+        /* Bevarer Figma-placeringen ved 852 px på en 1440 px skærm og flytter knappen med panelet ved smallere desktopvinduer. */
+    }
+    /* Home-knappen følger den åbne menu uden at komme ind under dens lyse flade. */
+
+    .about-main {
+        padding: 0;
+        /* Fjerner mobilens sidemargener, så desktopkompositionen kan begynde ved venstre kant. */
+    }
+    /* Desktopkompositionen styrer sine egne afstande. */
+
+    .about-page .semester-title {
+        top: 1.90625rem;
+        /* Følger About Me-titlens top på 30,5 px i desktopheaderen. */
+
+        margin: 0;
+        /* Fjerner mobilens afstand efter hovedoverskriften. */
+
+        font-size: 6rem;
+        /* Følger desktopoverskriftens 96 px. */
+    }
+    /* Den fælles titelplacering bruges med About Me-designets egen topafstand. */
+
+    .about-mobile-period {
+        display: none;
+        /* Punktummerne indgår kun i mobilens overskrifter. */
+    }
+    /* Desktop viser About Me, Who I am og My Skills uden punktum. */
+
+    .about-content {
+        --about-unit: min(1px, calc((100vw - 27.5625rem) / 999));
+        /* Én designenhed er 1 px ved Figma-bredden 1440 px. Ved smallere desktopvinduer skalerer den efter pladsen til venstre for menuens 441 px. */
+
+        position: relative;
+        /* Giver citatet et referencepunkt inden for indholdskompositionen. */
+
+        width: calc(100% - 27.5625rem);
+        /* Reserverer plads til den permanent åbne desktopmenu. */
+
+        max-width: 62.4375rem;
+        /* Bevarer Figma-kompositionens bredde på 999 px i større vinduer. */
+
+        padding-top: calc(120 * var(--about-unit));
+        /* Følger de 120 px mellem headerens bund og portrættets top. */
+
+        padding-bottom: calc(75.392 * var(--about-unit));
+        /* Følger afstanden fra kompetencelogoernes bund til footeren. */
+    }
+    /* En fælles designenhed holder størrelser og afstande i samme forhold uden overlap med menuen. */
+
+    .about-profile {
+        position: relative;
+        /* Gør profilgruppen til reference for portræt og det skrå biografifelt. */
+
+        height: calc(815 * var(--about-unit));
+        /* Følger gruppens samlede højde fra portrættets top til biografifeltets bund. */
+
+        margin: 0;
+        /* Fjerner mobilens negative sidemargener. */
+    }
+    /* Desktopprofilens grafiske dele placeres som den aflæste Figma-komposition. */
+
+    .about-portrait {
+        position: absolute;
+        /* Placerer portrættet øverst i profilgruppen. */
+
+        top: 0;
+        /* Lader portrættet begynde ved gruppens top. */
+
+        left: calc(-21 * var(--about-unit));
+        /* Følger portrætrammens 21 px forskydning ud over venstre kant. */
+
+        width: calc(485 * var(--about-unit));
+        /* Følger desktoprammens 485 px og skalerer med indholdets plads. */
+
+        aspect-ratio: 485 / 622;
+        /* Følger desktoprammens aflæste proportioner. */
+
+        margin: 0;
+        /* Fjerner mobilens særskilte billedmargen. */
+    }
+    /* De samme portrætlag og animationer fungerer i desktopstørrelsen. */
+
+    .about-biography {
+        position: absolute;
+        /* Lader biografifeltet overlappe portrættets nederste del. */
+
+        top: calc(580 * var(--about-unit));
+        /* Følger feltets top ved 877 px på siden, 580 px under portrættets top. */
+
+        left: 0;
+        /* Lader det skrå tekstfelt møde sidens venstre kant. */
+
+        width: calc(708 * var(--about-unit));
+        /* Følger det originale tekstfelts bredde. */
+
+        height: calc(235 * var(--about-unit));
+        /* Følger det originale tekstfelts højde. */
+
+        margin: 0;
+        /* Fjerner mobilens afstande omkring biografien. */
+
+        background-image: url("../assets/images/about-biography-banner.svg");
+        /* Bruger den originale skrå baggrundsform fra Figma. */
+
+        background-size: 100% 100%;
+        /* Lader den originale form følge feltets skalerede mål. */
+
+        background-repeat: no-repeat;
+        /* Viser baggrundsformen én gang. */
+    }
+    /* Biografiens grafiske baggrund bevares som et separat dekorativt SVG-element. */
+
+    .about-page .about-heading {
+        position: absolute;
+        /* Placeringen følger de aflæste tekstpositioner inde i de skrå felter. */
+
+        font-size: calc(64 * var(--about-unit));
+        /* Følger desktopoverskrifternes 64 px ved Figma-bredden. */
+
+        text-transform: none;
+        /* Bevarer desktoptekstens almindelige store begyndelsesbogstaver. */
+
+        color: var(--color-light);
+        /* Desktopoverskrifterne bruger Figma-designets lyse tekstfarve. */
+
+        transform-origin: left top;
+        /* Lader rotationen begynde ved det samme øverste venstre punkt som i Figma. */
+    }
+    /* Desktopoverskrifterne skaleres og roteres sammen med deres tekstfelter. */
+
+    .about-biography .about-heading {
+        top: calc(2 * var(--about-unit));
+        /* Følger overskriftens top 2 px inde i biografifeltet. */
+
+        left: calc(86.696 * var(--about-unit));
+        /* Følger overskriftens aflæste vandrette placering. */
+
+        width: calc(234 * var(--about-unit));
+        /* Bevarer Figma-overskriftens tekstbredde. */
+
+        transform: rotate(3.563464deg);
+        /* Gengiver biografioverskriftens oprindelige hældning. */
+    }
+    /* Who I am følger den originale skrå tekstplacering. */
+
+    .about-biography > p {
+        position: absolute;
+        /* Placerer beskrivelsen i det originale skrå tekstfelt. */
+
+        top: calc(99.8655 * var(--about-unit));
+        /* Følger beskrivelsens top i forhold til biografifeltet. */
+
+        left: calc(113.6654 * var(--about-unit));
+        /* Følger beskrivelsens vandrette indrykning. */
+
+        width: calc(544 * var(--about-unit));
+        /* Bevarer Figma-tekstfeltets bredde og linjeombrydning. */
+
+        margin: 0;
+        /* Fjerner mobilens afstand over beskrivelsen. */
+
+        font-size: calc(20 * var(--about-unit));
+        /* Følger desktopbeskrivelsens 20 px. */
+
+        transform: rotate(3.563464deg);
+        /* Giver beskrivelsen samme hældning som overskriften. */
+
+        transform-origin: left top;
+        /* Bevarer tekstfeltets aflæste udgangspunkt under rotationen. */
+    }
+    /* Biografien bruger samme tekstindhold på mobil og desktop. */
+
+    .about-quote {
+        position: absolute;
+        /* Placerer citatet ved siden af portrættet uden at ændre dokumentets læserækkefølge. */
+
+        top: calc(222.2032 * var(--about-unit));
+        /* Følger citatets top ved 399,203 px på hele siden. */
+
+        left: calc(410 * var(--about-unit));
+        /* Følger citatets vandrette placering i Figma. */
+
+        width: calc(587 * var(--about-unit));
+        /* Bevarer originalcitatets tekstbredde. */
+
+        margin: 0;
+        /* Fjerner mobilens indrykning og topafstand. */
+
+        font-size: calc(20 * var(--about-unit));
+        /* Følger desktopcitatets 20 px. */
+
+        line-height: 2;
+        /* Følger citatets 40 px linjeafstand ved Figma-størrelsen. */
+
+        transform: rotate(-5.984786deg);
+        /* Gengiver citatets oprindelige hældning. */
+
+        transform-origin: left top;
+        /* Følger Figma-tekstfeltets rotationspunkt. */
+    }
+    /* Citatet er en del af den grafiske desktopkomposition. */
+
+    .about-skills {
+        position: relative;
+        /* Giver kompetenceoverskrift og ikonrække et fælles referencepunkt. */
+
+        height: calc(353.608 * var(--about-unit));
+        /* Følger afstanden fra overskriftsfeltets top til det nederste logo. */
+
+        margin-top: calc(119 * var(--about-unit));
+        /* Følger mellemrummet fra biografifeltets bund til kompetencefeltet. */
+    }
+    /* Kompetencesektionen følger profilgruppen i sidens lodrette flow. */
+
+    .about-skills::before {
+        content: "";
+        /* Opretter et rent dekorativt baggrundslag uden ekstra HTML. */
+
+        position: absolute;
+        /* Placerer den originale skrå baggrund bag kompetenceoverskriften. */
+
+        top: 0;
+        /* Lader baggrunden begynde ved kompetencesektionens top. */
+
+        left: calc(464 * var(--about-unit));
+        /* Følger baggrundens vandrette placering i Figma. */
+
+        width: calc(512.5 * var(--about-unit));
+        /* Følger baggrundens originale bredde. */
+
+        height: calc(155 * var(--about-unit));
+        /* Følger baggrundens originale højde. */
+
+        background-image: url("../assets/images/about-skills-banner.svg");
+        /* Bruger kompetenceoverskriftens originale SVG-baggrund. */
+
+        background-size: 100% 100%;
+        /* Lader SVG-formen følge kompositionens skalering. */
+
+        background-repeat: no-repeat;
+        /* Viser den dekorative form én gang. */
+    }
+    /* Den skrå kompetencebaggrund er dekorativ og indeholder ingen tekst. */
+
+    .about-skills .about-heading {
+        top: calc(26.2581 * var(--about-unit));
+        /* Følger overskriftens lodrette placering i baggrundsfeltet. */
+
+        left: calc(591.5 * var(--about-unit));
+        /* Følger overskriftens vandrette placering i Figma. */
+
+        width: calc(231 * var(--about-unit));
+        /* Bevarer Figma-tekstfeltets bredde. */
+
+        transform: rotate(-1.800557deg);
+        /* Gengiver kompetenceoverskriftens oprindelige hældning. */
+    }
+    /* My Skills står oven på sin egen originale baggrund. */
+
+    .about-skills-list {
+        position: absolute;
+        /* Placerer ikonrækken under det skrå overskriftsfelt. */
+
+        top: calc(207 * var(--about-unit));
+        /* Følger rækkens top 207 px under kompetencesektionens begyndelse. */
+
+        left: calc(141 * var(--about-unit));
+        /* Følger første logos vandrette placering. */
+
+        align-items: flex-start;
+        /* Lader alle fire logoer begynde ved samme top som i desktopdesignet. */
+
+        gap: 0;
+        /* De forskellige Figma-afstande angives på de enkelte listepunkter. */
+
+        width: calc(808 * var(--about-unit));
+        /* Følger ikonrækkens samlede bredde fra første til sidste logo. */
+
+        margin-top: 0;
+        /* Fjerner mobilens afstand mellem overskrift og ikonrække. */
+    }
+    /* Flexbox bevarer logoernes rækkefølge og deres aflæste mellemrum. */
+
+    .about-skill {
+        flex: 0 0 auto;
+        /* Bevarer hvert logos aflæste bredde i den skalerede komposition. */
+
+        align-items: flex-start;
+        /* Lader logoet begynde ved rækkens fælles top. */
+
+        height: auto;
+        /* Lader hvert logo beholde sin egen aflæste højde. */
+    }
+    /* Desktoplogoernes forskellige størrelser bevares. */
+
+    .about-figma-crop {
+        width: calc(96 * var(--about-unit));
+        /* Følger desktop-Figma-logoets bredde på 96 px. */
+
+        height: calc(145 * var(--about-unit));
+        /* Følger desktop-Figma-logoets højde på 145 px. */
+    }
+    /* Figma-logoet bruger den samme originale beskæring i desktopstørrelse. */
+
+    .about-skill--figma {
+        margin-right: calc(117 * var(--about-unit));
+        /* Følger den aflæste afstand til næste logo i Figma. */
+    }
+    /* Desktopikonernes forskellige mellemrum følger designet. */
+
+    .about-skill--illustrator {
+        margin-right: calc(111 * var(--about-unit));
+        /* Følger den aflæste afstand til næste logo i Figma. */
+    }
+    /* Desktopikonernes forskellige mellemrum følger designet. */
+
+    .about-skill--html {
+        margin-right: calc(133 * var(--about-unit));
+        /* Følger den aflæste afstand til næste logo i Figma. */
+    }
+    /* Desktopikonernes forskellige mellemrum følger designet. */
+
+    .about-skill--illustrator > img {
+        width: calc(145 * var(--about-unit));
+        /* Følger logoets aflæste desktopbredde. */
+
+        height: calc(145 * var(--about-unit));
+        /* Følger logoets aflæste desktophøjde. */
+    }
+    /* Det originale logo får sin egen proportionale desktopstørrelse. */
+
+    .about-skill--html > img {
+        width: calc(102 * var(--about-unit));
+        /* Følger logoets aflæste desktopbredde. */
+
+        height: calc(143.789 * var(--about-unit));
+        /* Følger logoets aflæste desktophøjde. */
+    }
+    /* Det originale logo får sin egen proportionale desktopstørrelse. */
+
+    .about-skill--css > img {
+        width: calc(104 * var(--about-unit));
+        /* Følger logoets aflæste desktopbredde. */
+
+        height: calc(146.608 * var(--about-unit));
+        /* Følger logoets aflæste desktophøjde. */
+    }
+    /* Det originale logo får sin egen proportionale desktopstørrelse. */
+
+    .about-page .semester-footer {
+        margin-top: 0;
+        /* Indholdskompositionens bundafstand placerer allerede footeren korrekt. */
+    }
+    /* Desktopfooteren følger kompositionen direkte. */
+
+    .about-page .about-navigation {
+        position: fixed;
+        /* Lader navigationen blive stående langs vinduets højre kant. */
+
+        top: 0;
+        /* Følger About Me-panelets topplacering. */
+
+        bottom: auto;
+        /* Forhindrer den fælles regel i at strække panelet til hele sidens højde. */
+
+        height: min(100vh, 64rem);
+        /* Følger Figma-panelets 1024 px og holder panelet inden for lavere vinduer. */
+
+        z-index: 10;
+        /* Holder navigation og links foran de dekorative indholdslag. */
+
+        transition: none;
+        /* Menuen står permanent åben og har ingen glidebevægelse. */
+    }
+    /* About Me har hverken lukkeknap, timer eller menucontroller i JavaScript. */
+
+}
+/* Desktopreglerne gælder kun About Me fra det allerede anvendte breakpoint. */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .about-portrait-base, .about-portrait-glitch, .about-portrait-slice .about-portrait-layer {
+        animation: none;
+        /* Stopper portrættets dekorative animation, når brugeren har valgt reduceret bevægelse. */
+    }
+    /* Det statiske normalportræt forbliver synligt; glitch-lagets grundværdi er opacity: 0. */
+
+}
+/* Medieforespørgslen respekterer brugerens bevægelsesindstilling uden nye synlige designelementer. */
+

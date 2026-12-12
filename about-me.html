@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Læs om Mads Gabor Christian Petersen, multimediedesignstuderende på Zealand med interesse for grafisk design og digitale oplevelser.">
+    <title>About Me | Mads Gabor Christian Petersen</title>
+    <link rel="preload" href="assets/fonts/anton-regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+<!-- Siden genbruger lokal Anton, den fælles navigation og sociale effekter. Desktopmenuen er permanent åben. -->
+<body class="semester-page about-page">
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <span class="brand-name">
+                <span class="brand-first-name">Mads Gabor</span>
+                <span class="brand-last-name">Christian Petersen</span>
+            </span>
+            <span class="brand-portfolio">Portfolio</span>
+        </a>
+        <!-- Navnet og Portfolio-teksten identificerer hjemmesidens ejer. Linket fører til forsiden. -->
+        <a class="desktop-button desktop-button--about semester-home" href="index.html">
+            <span class="button-base">
+                <span class="button-label">HOME</span>
+            </span>
+            <span class="button-glitch button-glitch--one" aria-hidden="true">
+                <span class="button-slice button-slice--1">
+                    <span class="button-label">HOME</span>
+                </span>
+                <span class="button-slice button-slice--2">
+                    <span class="button-label">HOME</span>
+                </span>
+                <span class="button-slice button-slice--3">
+                    <span class="button-label">HOME</span>
+                </span>
+                <span class="tear-accent tear-accent--left"></span>
+                <span class="tear-accent tear-accent--right"></span>
+            </span>
+            <span class="button-glitch button-glitch--two" aria-hidden="true">
+                <span class="button-slice button-slice--1">
+                    <span class="button-label">HOME</span>
+                </span>
+                <span class="button-slice button-slice--2">
+                    <span class="button-label">HOME</span>
+                </span>
+                <span class="button-slice button-slice--3">
+                    <span class="button-label">HOME</span>
+                </span>
+                <span class="tear-accent tear-accent--left"></span>
+                <span class="tear-accent tear-accent--right"></span>
+            </span>
+        </a>
+        <!-- Home-knappen fører tilbage til forsiden og vises kun i desktopdesignet. -->
+    </header>
+    <!-- Headeren indeholder hjemmesidens navn. Mobilmenuens knap er placeret visuelt i samme område. -->
+
+    <details class="mobile-navigation">
+        <summary class="menu-toggle">
+            <span class="visually-hidden">Menu</span>
+            <span class="menu-lines" aria-hidden="true"></span>
+            <span class="menu-close" aria-hidden="true">×</span>
+        </summary>
+        <!-- Summary er den indbyggede tastaturbetjente knap, der åbner og lukker details-menuen. -->
+        <div class="mobile-menu">
+            <nav aria-label="Hovednavigation på mobil">
+                <ul class="mobile-menu-list">
+                    <li><a class="mobile-link" href="index.html">HOME</a></li>
+                    <li>
+                        <details class="mobile-projects">
+                            <summary class="mobile-link">PROJECTS<span class="projects-arrow" aria-hidden="true"></span></summary>
+                            <ul class="mobile-submenu">
+                                <li><a class="mobile-link" href="1-semester.html">1. SEMESTER</a></li>
+                                <li><a class="mobile-link" href="personal-projects.html">PERSONAL PROJECTS</a></li>
+                            </ul>
+                        </details>
+                        <!-- Projects åbner en undermenu med de to projektsider uden brug af JavaScript. -->
+                    </li>
+                    <li><a class="mobile-link" href="about-me.html" aria-current="page">ABOUT ME</a></li>
+                    <li><a class="mobile-link" href="contact.html">CONTACT</a></li>
+                </ul>
+            </nav>
+            <!-- Menuen genbruger den fælles navigation. About Me er markeret som den aktuelle side. -->
+            <p class="menu-label">NAVIGATION</p>
+            <ul class="social-links social-links--mobile">
+                <li>
+                    <a class="social-link social-link--linkedin" href="https://www.linkedin.com/in/mads-petersen-036247453/">
+                        <span class="visually-hidden">Mads Petersen på LinkedIn</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="social-link social-link--mail" href="mailto:map052@edu.zealand.dk">
+                        <span class="visually-hidden">Skriv til map052@edu.zealand.dk</span>
+                    </a>
+                </li>
+            </ul>
+            <!-- De sociale links åbner LinkedIn-profilen og brugerens mailprogram. Ikonerne er eksporteret fra Figma. -->
+        </div>
+        <!-- Menulaget indeholder hovednavigation, Projects-undermenu og sociale links på mobil. -->
+    </details>
+    <!-- Mobilnavigationen bruger details og summary til at skifte mellem åben og lukket tilstand. -->
+
+    <main class="semester-main about-main" id="main-content" lang="en">
+        <h1 class="semester-title">About Me<span class="about-mobile-period">.</span></h1>
+        <div class="about-content">
+            <div class="about-profile">
+                <figure class="about-portrait">
+                    <span class="about-portrait-base about-portrait-layer">
+                        <img src="assets/images/about-portrait-photo.png" alt="Portræt af Mads med briller og en brun skjorte." lang="da" width="918" height="1224" decoding="async">
+                    </span>
+                    <span class="about-portrait-glitch" aria-hidden="true">
+                        <span class="about-portrait-slice about-portrait-slice--1">
+                            <span class="about-portrait-layer">
+                                <img src="assets/images/about-portrait-photo.png" alt="" width="918" height="1224" decoding="async">
+                            </span>
+                        </span>
+                        <span class="about-portrait-slice about-portrait-slice--2">
+                            <span class="about-portrait-layer">
+                                <img src="assets/images/about-portrait-photo.png" alt="" width="918" height="1224" decoding="async">
+                            </span>
+                        </span>
+                        <span class="about-portrait-slice about-portrait-slice--3">
+                            <span class="about-portrait-layer">
+                                <img src="assets/images/about-portrait-photo.png" alt="" width="918" height="1224" decoding="async">
+                            </span>
+                        </span>
+                        <span class="about-portrait-slice about-portrait-slice--4">
+                            <span class="about-portrait-layer">
+                                <img src="assets/images/about-portrait-photo.png" alt="" width="918" height="1224" decoding="async">
+                            </span>
+                        </span>
+                        <span class="about-portrait-slice about-portrait-slice--5">
+                            <span class="about-portrait-layer">
+                                <img src="assets/images/about-portrait-photo.png" alt="" width="918" height="1224" decoding="async">
+                            </span>
+                        </span>
+                        <span class="about-portrait-slice about-portrait-slice--6">
+                            <span class="about-portrait-layer">
+                                <img src="assets/images/about-portrait-photo.png" alt="" width="918" height="1224" decoding="async">
+                            </span>
+                        </span>
+                    </span>
+                    <!-- De seks dekorative udsnit gentager det samme foto og den originale pink form fra Figma under glitch-forløbet. -->
+                </figure>
+                <!-- Figuren viser det originale portræt. CSS styrer Figma-komponentens gentagne glitch-effekt uden ny JavaScript. -->
+                <section class="about-biography" aria-labelledby="about-biography-title">
+                    <h2 class="about-heading" id="about-biography-title">Who I am<span class="about-mobile-period">.</span></h2>
+                    <p>I'm a multimedia design student at Zealand with an interest in graphic design, visual communication and digital experiences.</p>
+                </section>
+                <!-- Præsentationen fortæller om uddannelse og faglige interesser med den originale tekst fra Figma. -->
+            </div>
+            <!-- Gruppen samler portræt og præsentation; på desktop overlapper tekstfeltet portrættets nederste del som i Figma. -->
+
+            <figure class="about-quote">
+                <blockquote>
+                    <p>"The human mind, in fact, is capable of 'myth-making', of conceiving things that are not contained in its primary experience."</p>
+                </blockquote>
+                <figcaption>- J.R.R. Tolien</figcaption>
+            </figure>
+            <!-- Blockquote markerer citatet, og figcaption gengiver den tilhørende navneangivelse præcis som i Figma. -->
+
+            <section class="about-skills" aria-labelledby="about-skills-title">
+                <h2 class="about-heading" id="about-skills-title">My Skills<span class="about-mobile-period">.</span></h2>
+                <ul class="about-skills-list">
+                    <li class="about-skill about-skill--figma">
+                        <span class="about-figma-crop">
+                            <img src="assets/icons/skill-figma.png" alt="Figma" width="4096" height="4096" loading="lazy" decoding="async">
+                        </span>
+                    </li>
+                    <li class="about-skill about-skill--illustrator">
+                        <img src="assets/icons/skill-illustrator.png" alt="Adobe Illustrator" loading="lazy" decoding="async">
+                    </li>
+                    <li class="about-skill about-skill--html">
+                        <img src="assets/icons/skill-html.png" alt="HTML5" loading="lazy" decoding="async">
+                    </li>
+                    <li class="about-skill about-skill--css">
+                        <img src="assets/icons/skill-css.png" alt="CSS3" loading="lazy" decoding="async">
+                    </li>
+                </ul>
+                <!-- Listen viser de fire kompetencer med de originale logoer og Figma-billedets originale beskæring. -->
+            </section>
+            <!-- Kompetenceområdet har sin egen h2-overskrift og skifter fra pink mobiloverskrift til et skråt desktopfelt. -->
+        </div>
+        <!-- Indholdsgruppen bevarer læserækkefølgen og afgrænser desktopkompositionen fra det åbne navigationspanel. -->
+    </main>
+    <!-- Main indeholder sidens ene hovedoverskrift, portræt, præsentation, citat og kompetencer. -->
+
+    <footer class="semester-footer">
+        <p class="semester-footer-name">
+            <span>Mads Gabor</span>
+            <span>Christian Petersen</span>
+        </p>
+        <p class="semester-footer-label">Portfolio</p>
+    </footer>
+    <!-- Den fælles footer afslutter About Me med navn og Portfolio-tekst som i Figma. -->
+
+    <nav class="desktop-navigation about-navigation" aria-label="Hovednavigation på desktop">
+        <ul class="desktop-menu-list">
+            <li>
+                <details class="desktop-projects">
+                    <summary class="desktop-button desktop-button--projects">
+                        <span class="button-base">
+                            <span class="button-label">PROJECTS</span>
+                        </span>
+                        <span class="button-glitch button-glitch--one" aria-hidden="true">
+                            <span class="button-slice button-slice--1">
+                                <span class="button-label">PROJECTS</span>
+                            </span>
+                            <span class="button-slice button-slice--2">
+                                <span class="button-label">PROJECTS</span>
+                            </span>
+                            <span class="button-slice button-slice--3">
+                                <span class="button-label">PROJECTS</span>
+                            </span>
+                            <span class="tear-accent tear-accent--left"></span>
+                            <span class="tear-accent tear-accent--right"></span>
+                        </span>
+                        <span class="button-glitch button-glitch--two" aria-hidden="true">
+                            <span class="button-slice button-slice--1">
+                                <span class="button-label">PROJECTS</span>
+                            </span>
+                            <span class="button-slice button-slice--2">
+                                <span class="button-label">PROJECTS</span>
+                            </span>
+                            <span class="button-slice button-slice--3">
+                                <span class="button-label">PROJECTS</span>
+                            </span>
+                            <span class="tear-accent tear-accent--left"></span>
+                            <span class="tear-accent tear-accent--right"></span>
+                        </span>
+                    </summary>
+                    <!-- Knapteksten gentages i tre beskårne animationsudsnit. Kopierne er skjult for skærmlæsere. -->
+                    <ul class="desktop-submenu">
+                        <li>
+                            <a class="desktop-button desktop-button--about" href="1-semester.html">
+                                <span class="button-base">
+                                    <span class="button-label">1. SEMESTER</span>
+                                </span>
+                                <span class="button-glitch button-glitch--one" aria-hidden="true">
+                                    <span class="button-slice button-slice--1">
+                                        <span class="button-label">1. SEMESTER</span>
+                                    </span>
+                                    <span class="button-slice button-slice--2">
+                                        <span class="button-label">1. SEMESTER</span>
+                                    </span>
+                                    <span class="button-slice button-slice--3">
+                                        <span class="button-label">1. SEMESTER</span>
+                                    </span>
+                                    <span class="tear-accent tear-accent--left"></span>
+                                    <span class="tear-accent tear-accent--right"></span>
+                                </span>
+                                <span class="button-glitch button-glitch--two" aria-hidden="true">
+                                    <span class="button-slice button-slice--1">
+                                        <span class="button-label">1. SEMESTER</span>
+                                    </span>
+                                    <span class="button-slice button-slice--2">
+                                        <span class="button-label">1. SEMESTER</span>
+                                    </span>
+                                    <span class="button-slice button-slice--3">
+                                        <span class="button-label">1. SEMESTER</span>
+                                    </span>
+                                    <span class="tear-accent tear-accent--left"></span>
+                                    <span class="tear-accent tear-accent--right"></span>
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="desktop-button desktop-button--about" href="personal-projects.html">
+                                <span class="button-base">
+                                    <span class="button-label">PERSONLIGE PROJEKTER</span>
+                                </span>
+                                <span class="button-glitch button-glitch--one" aria-hidden="true">
+                                    <span class="button-slice button-slice--1">
+                                        <span class="button-label">PERSONLIGE PROJEKTER</span>
+                                    </span>
+                                    <span class="button-slice button-slice--2">
+                                        <span class="button-label">PERSONLIGE PROJEKTER</span>
+                                    </span>
+                                    <span class="button-slice button-slice--3">
+                                        <span class="button-label">PERSONLIGE PROJEKTER</span>
+                                    </span>
+                                    <span class="tear-accent tear-accent--left"></span>
+                                    <span class="tear-accent tear-accent--right"></span>
+                                </span>
+                                <span class="button-glitch button-glitch--two" aria-hidden="true">
+                                    <span class="button-slice button-slice--1">
+                                        <span class="button-label">PERSONLIGE PROJEKTER</span>
+                                    </span>
+                                    <span class="button-slice button-slice--2">
+                                        <span class="button-label">PERSONLIGE PROJEKTER</span>
+                                    </span>
+                                    <span class="button-slice button-slice--3">
+                                        <span class="button-label">PERSONLIGE PROJEKTER</span>
+                                    </span>
+                                    <span class="tear-accent tear-accent--left"></span>
+                                    <span class="tear-accent tear-accent--right"></span>
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </details>
+                <!-- Projects åbner de to projektlinks. Desktopdesignet bruger teksten PERSONLIGE PROJEKTER. -->
+            </li>
+            <li>
+                <a class="desktop-button desktop-button--about" href="about-me.html" aria-current="page">
+                    <span class="button-base">
+                        <span class="button-label">ABOUT ME</span>
+                    </span>
+                    <span class="button-glitch button-glitch--one" aria-hidden="true">
+                        <span class="button-slice button-slice--1">
+                            <span class="button-label">ABOUT ME</span>
+                        </span>
+                        <span class="button-slice button-slice--2">
+                            <span class="button-label">ABOUT ME</span>
+                        </span>
+                        <span class="button-slice button-slice--3">
+                            <span class="button-label">ABOUT ME</span>
+                        </span>
+                        <span class="tear-accent tear-accent--left"></span>
+                        <span class="tear-accent tear-accent--right"></span>
+                    </span>
+                    <span class="button-glitch button-glitch--two" aria-hidden="true">
+                        <span class="button-slice button-slice--1">
+                            <span class="button-label">ABOUT ME</span>
+                        </span>
+                        <span class="button-slice button-slice--2">
+                            <span class="button-label">ABOUT ME</span>
+                        </span>
+                        <span class="button-slice button-slice--3">
+                            <span class="button-label">ABOUT ME</span>
+                        </span>
+                        <span class="tear-accent tear-accent--left"></span>
+                        <span class="tear-accent tear-accent--right"></span>
+                    </span>
+                </a>
+            </li>
+            <li>
+                <a class="desktop-button desktop-button--contact" href="contact.html">
+                    <span class="button-base">
+                        <span class="button-label">CONTACT</span>
+                    </span>
+                    <span class="button-glitch button-glitch--one" aria-hidden="true">
+                        <span class="button-slice button-slice--1">
+                            <span class="button-label">CONTACT</span>
+                        </span>
+                        <span class="button-slice button-slice--2">
+                            <span class="button-label">CONTACT</span>
+                        </span>
+                        <span class="button-slice button-slice--3">
+                            <span class="button-label">CONTACT</span>
+                        </span>
+                        <span class="tear-accent tear-accent--left"></span>
+                        <span class="tear-accent tear-accent--right"></span>
+                    </span>
+                    <span class="button-glitch button-glitch--two" aria-hidden="true">
+                        <span class="button-slice button-slice--1">
+                            <span class="button-label">CONTACT</span>
+                        </span>
+                        <span class="button-slice button-slice--2">
+                            <span class="button-label">CONTACT</span>
+                        </span>
+                        <span class="button-slice button-slice--3">
+                            <span class="button-label">CONTACT</span>
+                        </span>
+                        <span class="tear-accent tear-accent--left"></span>
+                        <span class="tear-accent tear-accent--right"></span>
+                    </span>
+                </a>
+            </li>
+        </ul>
+        <!-- Hovednavigationen markerer About Me som den aktuelle side. -->
+        <ul class="social-links social-links--desktop">
+            <li>
+                <a class="social-link social-link--linkedin" href="https://www.linkedin.com/in/mads-petersen-036247453/">
+                    <span class="visually-hidden">Mads Petersen på LinkedIn</span>
+                </a>
+            </li>
+            <li>
+                <a class="social-link social-link--mail" href="mailto:map052@edu.zealand.dk">
+                    <span class="visually-hidden">Skriv til map052@edu.zealand.dk</span>
+                </a>
+            </li>
+        </ul>
+        <!-- De sociale links åbner LinkedIn-profilen og brugerens mailprogram. Ikonerne er eksporteret fra Figma. -->
+    </nav>
+    <!-- Desktopnavigationen står permanent åben som aftalt. Den har hverken lukkeknap eller timer. -->
+</body>
+</html>
+
+
