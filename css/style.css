@@ -3852,8 +3852,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
         top: 3.1875rem;
         /* Følger Home-knappens 51 px topplacering. */
 
-        left: 59.166667%;
-        /* Følger knappens vandrette placering ved 852 px på et 1440 px design. */
+        left: calc(100% - 36.75rem);
+        /* Giver Home-knappen samme afstand til højre kant som på About Me og Contact, også ved andre desktopbredder. */
 
         width: 12.5rem;
         /* Følger knappens 200 px bredde. */
