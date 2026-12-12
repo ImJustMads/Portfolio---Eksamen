@@ -1,0 +1,51 @@
+<svg width="78" height="76" viewBox="0 0 78 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+<g id="Button / Mail / Screen Tear">
+
+<g id="State=Glitch 1">
+<circle id="Offset shadow / Unclipped circle" cx="45" cy="43" r="30" fill="#D90076"/>
+<g id="Slice 1" clip-path="url(#clip0_12_81)">
+<g id="Mail / Yellow face">
+<circle id="Yellow face" cx="42" cy="35" r="30" fill="#F5ED36"/>
+<g id="Mail glyph">
+<g id="envelope">
+<path id="Vector" d="M32 26H52C53.3807 26 54.5 27.1193 54.5 28.5V41.5C54.5 42.8807 53.3807 44 52 44H32C30.6193 44 29.5 42.8807 29.5 41.5V28.5C29.5 27.1193 30.6193 26 32 26Z" stroke-width="2.8" stroke-linejoin="round" stroke="#292929"/>
+</g>
+</g>
+</g>
+</g>
+<g id="Slice 2" clip-path="url(#clip1_12_81)">
+<g id="Mail / Yellow face_2">
+<circle id="Yellow face_2" cx="30" cy="35" r="30" fill="#F5ED36"/>
+<g id="Mail glyph_2">
+<g id="envelope_2">
+<path id="Vector_2" d="M20 26H40C41.3807 26 42.5 27.1193 42.5 28.5V41.5C42.5 42.8807 41.3807 44 40 44H20C18.6193 44 17.5 42.8807 17.5 41.5V28.5C17.5 27.1193 18.6193 26 20 26Z" stroke-width="2.8" stroke-linejoin="round" stroke="#292929"/>
+<path id="Vector_3" d="M18.5 27.5L30 36.5L41.5 27.5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke="#292929"/>
+</g>
+</g>
+</g>
+</g>
+<g id="Slice 3" clip-path="url(#clip2_12_81)">
+<g id="Mail / Yellow face_3">
+<circle id="Yellow face_3" cx="41" cy="35" r="30" fill="#F5ED36"/>
+<g id="Mail glyph_3">
+<g id="envelope_3">
+<path id="Vector_4" d="M31 26H51C52.3807 26 53.5 27.1193 53.5 28.5V41.5C53.5 42.8807 52.3807 44 51 44H31C29.6193 44 28.5 42.8807 28.5 41.5V28.5C28.5 27.1193 29.6193 26 31 26Z" stroke-width="2.8" stroke-linejoin="round" stroke="#292929"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_12_81">
+<rect width="60" height="20" fill="white" transform="translate(12 5)"/>
+</clipPath>
+<clipPath id="clip1_12_81">
+<rect width="60" height="20" fill="white" transform="translate(0 25)"/>
+</clipPath>
+<clipPath id="clip2_12_81">
+<rect width="60" height="20" fill="white" transform="translate(11 45)"/>
+</clipPath>
+</defs>
+</svg>

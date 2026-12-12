@@ -3256,3 +3256,1016 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 
 
+/* ==========================================================
+   8. 1. Semester – nye regler til den aktuelle underside
+   Forsidens eksisterende regler ovenfor ændres ikke.
+   ========================================================== */
+
+.semester-page {
+    position: relative;
+    /* Gør siden til reference for desktopoverskriftens aflæste placering. */
+
+    display: flex;
+    /* Bruger Flexbox til sidens header, hovedindhold og footer. */
+
+    flex-direction: column;
+    /* Placerer sidens hovedområder lodret. */
+
+    min-height: 100vh;
+    /* Lader siden mindst fylde vinduet. */
+
+    background-image: url("../assets/images/semester-glitch-mobile.png");
+    /* Bruger semesterdesignets originale mobile glitch-baggrund. */
+
+    background-size: 100% auto;
+    /* Tilpasser mønstret til bredden uden at ændre proportionerne. */
+
+    background-position: center top;
+    /* Lader mønstret begynde ved sidens top. */
+
+    background-repeat: repeat-y;
+    /* Fortsætter mønstret, hvis indholdet bliver højere ved andre skærmbredder. */
+}
+/* Mobilversionen er grundlaget for semestersiden. */
+
+.semester-home, .semester-navigation {
+    display: none;
+    /* Home-knappen og sidepanelet hører til desktopversionen. */
+}
+/* Mobilen bruger den eksisterende hamburgermenu. */
+
+.semester-main {
+    flex: 1;
+    /* Lader hovedindholdet udfylde den ledige plads over footeren. */
+
+    padding: 1rem var(--mobile-gutter) 0;
+    /* Giver 16 px over overskriften og 20 px i siderne som i mobil-Figma. */
+}
+/* Semestersidens mobile indholdsområde. */
+
+.semester-title {
+    margin: 0 0 1.875rem;
+    /* Giver 30 px mellem hovedoverskriften og første projekt. */
+
+    font-size: 2.5rem;
+    /* Svarer til mobiloverskriftens 40 px. */
+
+    font-weight: 400;
+    /* Bevarer Anton Regular. */
+
+    line-height: 1.5;
+    /* Følger overskriftens 60 px høje tekstboks. */
+
+    text-transform: uppercase;
+    /* Viser 1. SEMESTER med mobilens versaler. */
+}
+/* Sidens ene primære h1-overskrift. */
+
+.semester-projects {
+    display: flex;
+    /* Bruger Flexbox til rækkefølgen af projektartikler. */
+
+    flex-direction: column;
+    /* Placerer projekterne under hinanden. */
+
+    gap: 2.0625rem;
+    /* Følger mobilens 33 px mellem projektartiklerne. */
+}
+/* De tre projekter følger Figma-rækkefølgen. */
+
+.semester-project {
+    display: flex;
+    /* Bruger Flexbox til at ændre billedets og tekstens placering mellem mobil og desktop. */
+
+    flex-direction: column;
+    /* Placerer indholdet lodret på mobil. */
+
+    padding-bottom: 2.1875rem;
+    /* Giver 35 px mellem projektteksten og den nederste streg. */
+
+    border-bottom: 2px solid var(--color-pink);
+    /* Gengiver den pink skillelinje under hvert mobilprojekt. */
+}
+/* Hvert projekt er en selvstændig artikel med en afsluttende skillelinje. */
+
+.semester-project-copy {
+    display: contents;
+    /* Fjerner kun tekstgruppens egen layoutboks på mobil, så overskrift og beskrivelse kan placeres på hver sin side af billedet. */
+}
+/* Den samme tekstgruppe bliver en samlet kolonne på desktop. */
+
+.semester-project-heading {
+    order: 0;
+    /* Placerer artikeloverskriften før billedet i det mobile Flexbox-layout. */
+}
+/* Artikelheaderen står øverst i mobilversionen. */
+
+.semester-project-index {
+    font-size: 0.8125rem;
+    /* Svarer til Figma-etiketternes 13 px. */
+
+    line-height: 1.25rem;
+    /* Bevarer indeksfeltets aflæste højde på 20 px. */
+
+    color: var(--color-pink);
+    /* Følger de pink projektnumre i mobilversionen. */
+}
+/* Projektets nummer vises som eksempelvis 01 / PROJECT. */
+
+.semester-project-title {
+    margin: 0.5rem 0 0;
+    /* Giver 8 px mellem projektindeks og overskrift og fjerner browserens h2-margener. */
+
+    font-size: 2rem;
+    /* Svarer til mobilens 32 px projektoverskrifter. */
+
+    font-weight: 400;
+    /* Bruger Anton Regular ligesom de øvrige overskrifter. */
+
+    line-height: 1.5;
+    /* Giver 48 px pr. overskriftslinje som i Figma. */
+
+    text-transform: uppercase;
+    /* Mobilens projektoverskrifter står med versaler. */
+}
+/* Et logisk h2-niveau under sidens h1. */
+
+.semester-project-media {
+    order: 1;
+    /* Placerer billedet mellem overskrift og beskrivelse på mobil. */
+
+    width: calc(100% - 0.3125rem);
+    /* Reserverer 5 px til højre for den pink billedskygge; billedet bliver 345 px ved en 390 px skærm. */
+
+    aspect-ratio: 345 / 245;
+    /* Følger mobilbilledernes aflæste format. */
+
+    margin: 0.875rem 0 0;
+    /* Giver 14 px fra overskriften til billedet og fjerner figure-elementets standardindrykning. */
+
+    background-color: var(--color-button);
+    /* Bruger projektmediets grå baggrund under indlæsning. */
+
+    box-shadow: 5px 5px 0 var(--color-pink);
+    /* Gengiver Figma-billedernes pink forskydning uden en ekstra wrapper. */
+}
+/* Projektbilledets mobile størrelse og skygge. */
+
+.semester-project-media img {
+    display: block;
+    /* Fjerner den ekstra baselineafstand under et almindeligt inline-billede. */
+
+    width: 100%;
+    /* Lader projektbilledet følge figurens bredde. */
+
+    height: 100%;
+    /* Lader billedet udfylde det aflæste medieformat. */
+
+    object-fit: cover;
+    /* Bevarer proportionerne og udfylder billedområdet. */
+
+    object-position: left top;
+    /* Bevarer udgangspunktet for Figma-beskæringen. */
+}
+/* Billedfilerne er eksporteret med Figma-beskæringen og gengives proportionalt. */
+
+.semester-project-description {
+    order: 2;
+    /* Placerer beskrivelsen under billedet på mobil. */
+
+    margin-top: 1.375rem;
+    /* Giver 22 px fra billedets boks til beskrivelsen. */
+
+    font-size: 1rem;
+    /* Svarer til mobilbeskrivelsernes 16 px. */
+
+    line-height: 1.5;
+    /* Giver Figma-teksternes 24 px linjeafstand. */
+}
+/* Projektets forklaring og egne bidrag. */
+
+.semester-project-description > p + p, .semester-project-contribution {
+    margin-top: 1.5rem;
+    /* Gengiver én tom tekstlinje på 24 px mellem de aflæste afsnit. */
+}
+/* Adskiller opgavebeskrivelse, projektretning og egne bidrag. */
+
+.semester-footer {
+    position: relative;
+    /* Giver den dekorative footerlinje et referencepunkt. */
+
+    min-height: 6.875rem;
+    /* Følger mobilfooterens 110 px højde og tillader mere plads, hvis tekst bliver større. */
+
+    margin-top: 2.0625rem;
+    /* Giver 33 px efter den sidste projektartikel. */
+
+    padding: 1.5625rem var(--mobile-gutter) 1rem;
+    /* Følger navnets 25 px topafstand og 20 px sidemargener. */
+}
+/* Footeren afslutter semestersiden. */
+
+.semester-footer::before {
+    content: "";
+    /* Opretter den dekorative pink footerlinje. */
+
+    position: absolute;
+    /* Placeringen påvirker ikke footerens tekstflow. */
+
+    top: 0.5rem;
+    /* Følger linjens 8 px topafstand. */
+
+    left: var(--mobile-gutter);
+    /* Giver samme venstremargen som hovedindholdet. */
+
+    right: var(--mobile-gutter);
+    /* Giver samme højremargen som hovedindholdet. */
+
+    height: 2px;
+    /* Følger footerlinjens aflæste tykkelse. */
+
+    background-color: var(--color-pink);
+    /* Bevarer designets pink accentfarve. */
+}
+/* Footerens mobile skillelinje. */
+
+.semester-footer-name {
+    font-size: 1.0625rem;
+    /* Svarer til mobilfooterens 17 px navnetekst. */
+
+    text-transform: uppercase;
+    /* Følger mobilfooterens versaler. */
+}
+/* Navnet i den mobile footer. */
+
+.semester-footer-label {
+    margin-top: 0.34375rem;
+    /* Lader Portfolio begynde 56 px fra footerens top. */
+
+    font-size: 1.125rem;
+    /* Svarer til mobilfooterens 18 px. */
+
+    text-transform: uppercase;
+    /* Følger mobilfooterens versaler. */
+
+    color: var(--color-pink);
+    /* Bevarer den pink Portfolio-tekst. */
+}
+/* Portfolio-etiketten i den mobile footer. */
+
+.semester-page .mobile-navigation[open] ~ .semester-main, .semester-page .mobile-navigation[open] ~ .semester-footer {
+    visibility: hidden;
+    /* Fjerner bagvedliggende indhold fra den synlige side og tastaturrækkefølgen, mens mobilmenuen er åben. */
+}
+/* Mobilmenuen dækker kun den aktuelle sides indhold. */
+
+
+/* ==========================================================
+   9. Desktoptilpasninger til 1. Semester fra 1100 px
+   Alle tillæg er afgrænset til den nye underside.
+   ========================================================== */
+
+@media (min-width: 1100px) {
+
+    .semester-page {
+        background-color: var(--color-button);
+        /* Følger semestersidens aflæste desktopbaggrund på #444448. */
+
+        background-image: none;
+        /* Det store projektområde er ensfarvet i desktopdesignet; mønstret findes i header og footer. */
+    }
+    /* Desktopversionens projektområde har sin egen grå grundfarve. */
+
+    .semester-page .site-header {
+        height: 11.0625rem;
+        /* Følger semesterheaderens 177 px højde. */
+
+        background-image: url("../assets/images/semester-glitch-desktop.png");
+        /* Bruger kun semesterbaggrundens originale øverste del. */
+
+        background-size: 100% auto;
+        /* Bevarer baggrundens proportioner. */
+
+        background-position: center top;
+        /* Viser mønstret fra designets top. */
+
+        background-repeat: no-repeat;
+        /* Undgår gentagelse inde i headeren. */
+    }
+    /* Desktopheaderen rummer navn, sidetitel og Home-knap. */
+
+    .semester-page .brand {
+        top: 0;
+        /* Følger navnets aflæste øverste position. */
+
+        left: 1.3125rem;
+        /* Følger navnets aflæste 21 px venstreplacering. */
+    }
+    /* Desktopnavnet placeres efter semestersidens header. */
+
+    .semester-page .brand-portfolio {
+        display: none;
+        /* I semesterheaderen står sidetitlen under navnet, mens Portfolio findes i footeren. */
+    }
+    /* Semesterheaderens indhold følger den nye Figma-side. */
+
+    .semester-main {
+        padding: 0;
+        /* Desktopprojekterne styrer selv deres aflæste indvendige afstande. */
+    }
+    /* Desktopindholdet går på tværs af siden. */
+
+    .semester-title {
+        position: absolute;
+        /* Placerer sidetitlen i headerens reserverede område, mens h1 fortsat ligger i main semantisk. */
+
+        z-index: 6;
+        /* Holder hovedoverskriften synlig foran headerens dekorative baggrund. */
+
+        top: 2.09375rem;
+        /* Følger tekstboksens aflæste top på 33,5 px. */
+
+        left: 1.1875rem;
+        /* Følger sidetitlens aflæste 19 px venstreplacering. */
+
+        margin: 0;
+        /* Fjerner mobilens afstand under hovedoverskriften. */
+
+        font-size: 6rem;
+        /* Følger desktopoverskriftens 96 px. */
+
+        text-transform: none;
+        /* Desktop bruger teksten 1. Semester med almindelige begyndelsesbogstaver. */
+    }
+    /* Sidens h1 gengiver desktopheaderens store titel. */
+
+    .semester-projects {
+        gap: 0;
+        /* Desktopartiklerne møder hinanden uden mobilens ekstra mellemrum. */
+    }
+    /* Desktopprojekterne følger deres 731 px høje sektioner. */
+
+    .semester-project {
+        flex-direction: row;
+        /* Placerer billede og tekst ved siden af hinanden. */
+
+        align-items: flex-start;
+        /* Lader hver tekstkolonne begynde ved sin aflæste topplacering. */
+
+        gap: 1.1875rem;
+        /* Giver 19 px mellem billede og tekstkolonne. */
+
+        min-height: 45.6875rem;
+        /* Følger desktopsektionernes 731 px og tillader mere højde ved ombrud. */
+
+        padding: 2.25rem 1.3125rem 2.3125rem 1.25rem;
+        /* Følger billedets 36 px topafstand, 37 px bundafstand og de aflæste sidemargener. */
+
+        border-bottom: 0;
+        /* Mobilens pink skillelinjer indgår ikke i desktopprojektområdet. */
+    }
+    /* Flexbox fordeler den brede projektsektion uden faste indholdspositioner. */
+
+    .semester-project-media {
+        order: 0;
+        /* Placerer projektbilledet før tekstkolonnen på desktop. */
+
+        flex: 926 1 0;
+        /* Fordeler pladsen efter Figma-billedets 926 px i forhold til tekstens 454 px. */
+
+        width: auto;
+        /* Lader Flexbox bestemme billedbredden. */
+
+        min-width: 0;
+        /* Lader billedområdet blive smallere mellem breakpointet og Figma-bredden. */
+
+        aspect-ratio: 926 / 658;
+        /* Bevarer desktopbilledets nøjagtige aflæste format. */
+
+        margin-top: 0;
+        /* Artikelpadding giver den nødvendige topafstand. */
+
+        box-shadow: none;
+        /* Desktopbillederne har ingen pink forskudt skygge. */
+    }
+    /* Projektbilledet fylder cirka to tredjedele af desktopsektionen. */
+
+    .semester-project-copy {
+        order: 1;
+        /* Placerer tekstkolonnen til højre for billedet. */
+
+        display: block;
+        /* Gør tekstgruppen til en samlet boks på desktop. */
+
+        flex: 454 1 0;
+        /* Fordeler pladsen efter Figma-tekstkolonnens 454 px. */
+
+        min-width: 0;
+        /* Tillader naturlige linjeskift ved smallere desktopvinduer. */
+    }
+    /* Samler projektoverskrift og beskrivelse i højre kolonne. */
+
+    .semester-project--braunstein .semester-project-copy {
+        margin-top: -0.9375rem;
+        /* Følger tekstkolonnens aflæste forskydning i forhold til billedets top. */
+    }
+    /* Tekstkolonnens desktopplacering for braunstein. */
+
+    .semester-project--surrealism .semester-project-copy {
+        margin-top: -0.1875rem;
+        /* Følger tekstkolonnens aflæste forskydning i forhold til billedets top. */
+    }
+    /* Tekstkolonnens desktopplacering for surrealism. */
+
+    .semester-project--videolab .semester-project-copy {
+        margin-top: -0.625rem;
+        /* Følger tekstkolonnens aflæste forskydning i forhold til billedets top. */
+    }
+    /* Tekstkolonnens desktopplacering for videolab. */
+
+    .semester-project-index {
+        display: none;
+        /* De små projektnumre findes kun i mobilversionen. */
+    }
+    /* Desktopoverskrifterne begynder uden projektindeks. */
+
+    .semester-project-title {
+        margin: 0;
+        /* Desktop har ingen mobilafstand mellem indeks og overskrift. */
+
+        font-size: clamp(3rem, 4.444444vw, 4rem);
+        /* Bruger Figma-størrelsen 64 px ved 1440 px og skalerer ned til cirka 49 px ved 1100 px. */
+
+        line-height: 1.25;
+        /* Giver Figma-designets 80 px linjeafstand ved 64 px tekst. */
+
+        text-transform: none;
+        /* Følger desktopoverskrifternes blanding af store og små bogstaver. */
+    }
+    /* Desktoptypografien tilpasses mellem breakpointet og Figma-bredden. */
+
+    .semester-project--braunstein .semester-project-title {
+        width: calc(100% + 17px);
+        /* Giver den første overskrift sit bredere Figma-område og holder den inden for vinduet. */
+
+        margin-left: 0.25rem;
+        /* Følger overskriftens 4 px ekstra indrykning i forhold til brødteksten. */
+    }
+    /* Den første projektoverskrift har et lidt bredere og forskudt område i Figma. */
+
+    .semester-project-description {
+        margin-top: 0;
+        /* I andet og tredje desktopprojekt følger beskrivelsen direkte efter overskriftens tekstboks. */
+
+        font-size: 1.25rem;
+        /* Følger desktopbeskrivelsernes 20 px. */
+
+        line-height: 1.5;
+        /* Følger desktopteksternes 30 px linjeafstand. */
+    }
+    /* Projektbeskrivelsens desktoptypografi. */
+
+    .semester-project--braunstein .semester-project-description {
+        margin-top: 0.75rem;
+        /* Følger det første projekts 12 px afstand efter overskriften. */
+    }
+    /* Første projekt har sin egen aflæste afstand mellem overskrift og beskrivelse. */
+
+    .semester-project-description > p + p, .semester-project-contribution {
+        margin-top: 1.875rem;
+        /* Giver én tom tekstlinje på 30 px mellem desktopafsnittene. */
+    }
+    /* Desktopafsnittenes afstand følger den større linjeafstand. */
+
+    .semester-project-contribution ul {
+        padding-left: 1.875rem;
+        /* Følger rollelisternes 30 px tekstindrykning. */
+
+        list-style: disc;
+        /* Viser de punkttegn, der fremgår af desktopdesignet. */
+    }
+    /* Egne bidrag vises som en punktliste på desktop. */
+
+    .semester-footer {
+        height: 8.8125rem;
+        /* Følger desktopfooterens 141 px. */
+
+        min-height: 8.8125rem;
+        /* Bevarer footerens højde, selv om sidens øvrige områder ændrer højde. */
+
+        margin-top: 0;
+        /* Desktopfooteren følger direkte efter tredje projektsektion. */
+
+        padding: 0.5rem 1.1875rem 0;
+        /* Følger navnets 8 px topafstand og 19 px venstreafstand. */
+
+        background-image: url("../assets/images/semester-glitch-desktop.png");
+        /* Bruger semesterdesignets originale footerbaggrund. */
+
+        background-size: 100% auto;
+        /* Bevarer mønstrets proportioner. */
+
+        background-position: center bottom;
+        /* Lader footerens mønster følge footerens placering, også når teksten gør siden højere. */
+
+        background-repeat: no-repeat;
+        /* Viser footerudsnittet én gang. */
+    }
+    /* Desktopfooteren får det originale mønster og den større navnetekst. */
+
+    .semester-footer::before {
+        display: none;
+        /* Den mobile pink footerlinje indgår ikke i desktopdesignet. */
+    }
+    /* Desktopfooteren vises uden mobilens ekstra linje. */
+
+    .semester-footer-name {
+        display: flex;
+        /* Bruger Flexbox til navnets to dele. */
+
+        gap: 0.625rem;
+        /* Følger navnets 10 px afstand mellem delene. */
+
+        height: 3rem;
+        /* Lader Portfolio begynde 48 px under navnets begyndelse. */
+
+        font-size: 2.5rem;
+        /* Følger desktopfooterens 40 px navnetekst. */
+
+        text-transform: none;
+        /* Desktop bruger almindelige store begyndelsesbogstaver. */
+    }
+    /* Navnet står på én linje i desktopfooteren. */
+
+    .semester-footer-name span + span {
+        position: relative;
+        /* Gør det muligt at følge den aflæste lille forskydning. */
+
+        top: 0.0625rem;
+        /* Anden del af navnet ligger 1 px lavere i Figma. */
+    }
+    /* Footerens anden navnedel følger Figma-placeringen. */
+
+    .semester-footer-label {
+        margin-top: 0;
+        /* Navnefeltets højde placerer allerede Portfolio ved 56 px. */
+
+        font-size: 2rem;
+        /* Følger desktopfooterens 32 px. */
+
+        text-transform: none;
+        /* Følger desktopteksten Portfolio. */
+
+        color: var(--color-light);
+        /* Desktopfooteren bruger den lyse tekstfarve. */
+    }
+    /* Portfolio-etiketten i desktopfooteren. */
+
+    .semester-page .mobile-navigation[open] ~ .semester-main, .semester-page .mobile-navigation[open] ~ .semester-footer {
+        visibility: visible;
+        /* Viser desktopindholdet, hvis vinduet gøres større, mens mobilmenuen står åben. */
+    }
+    /* Et åbent mobilmenu-element skjuler ikke desktopindholdet. */
+
+    .semester-home {
+        --button-face: url("../assets/images/semester-home-face.svg");
+        /* Bruger Home-knappens originale lyse flade. */
+
+        --button-shadow: url("../assets/images/semester-home-shadow.svg");
+        /* Bruger Home-knappens originale skygge. */
+
+        --button-hover-face: url("../assets/images/semester-home-hover-face.svg");
+        /* Bruger Home-knappens originale hover-flade. */
+
+        --button-hover-shadow: url("../assets/images/semester-home-hover-shadow.svg");
+        /* Bruger Home-knappens originale hover-skygge. */
+
+        --label-inset: 8.89% 5.72% 9.06% 1.9%;
+        /* Følger Home-etikettens aflæste tekstområde. */
+
+        position: absolute;
+        /* Placerer Home-knappen i headerens reserverede område. */
+
+        display: block;
+        /* Viser Home-knappen på desktop. */
+
+        top: 3.1875rem;
+        /* Følger Home-knappens 51 px topplacering. */
+
+        left: 59.166667%;
+        /* Følger knappens vandrette placering ved 852 px på et 1440 px design. */
+
+        width: 12.5rem;
+        /* Følger knappens 200 px bredde. */
+
+        height: 4.5rem;
+        /* Følger knappens 72 px højde. */
+
+        font-size: 1.25rem;
+        /* Følger Home-tekstens 20 px. */
+
+        color: var(--color-background);
+        /* Home bruger mørk tekst på en lys flade. */
+
+        pointer-events: auto;
+        /* Gør Home-linket klikbart i den eksisterende headers ellers gennemsigtige klikområde. */
+    }
+    /* Home genbruger den fælles knapstruktur med sidens egne originale flader. */
+
+    .semester-home .button-base::before {
+        inset: 13.33% 4.4% 17.78% 4.4%;
+        /* Følger Home-skyggens egen aflæste startplacering. */
+    }
+    /* Home-knappens skygge afviger lidt fra de øvrige knappers. */
+
+    .semester-home:hover .button-base::before, .semester-home:focus-visible .button-base::before {
+        inset: 17.78% 2.4% 13.33% 6.4%;
+        /* Følger Home-skyggens egen hover-placering. */
+    }
+    /* Home-knappens originale hover-skyggeplacering. */
+
+    .semester-home .button-glitch--one .button-slice--1 {
+        inset: 8.89% -2% 68.89% 5.2%;
+        /* Følger udsnittets placering i Home-knappens Figma-variant. */
+    }
+    /* Home-effektens aflæste udsnit. */
+
+    .semester-home .button-glitch--one .button-slice--1::before {
+        inset: 40% 2.48% -250% 3.31%;
+        /* Følger den originale skygges beskæring i udsnittet. */
+
+        background-image: url("../assets/images/semester-home-glitch-one-shadow-1.svg");
+        /* Bruger netop denne Home-variants originale skyggestykke. */
+    }
+    /* Den originale skygge i Home-effektens udsnit. */
+
+    .semester-home .button-glitch--one .button-slice--1::after {
+        inset: 0 5.79% -210% 0;
+        /* Følger den originale flades beskæring i udsnittet. */
+
+        background-image: url("../assets/images/semester-home-hover-face.svg");
+        /* Bruger netop denne Home-variants originale fladestykke. */
+    }
+    /* Den originale flade i Home-effektens udsnit. */
+
+    .semester-home .button-glitch--one .button-slice--1 .button-label {
+        inset: 0 5.91% -269.24% -1.34%;
+        /* Følger den aflæste tekstplacering i Home-udsnittet. */
+    }
+    /* Home-tekstens placering under glitch-effekten. */
+
+    .semester-home .button-glitch--one .button-slice--2 {
+        inset: 32.22% 2.8% 46.67% 0.4%;
+        /* Følger udsnittets placering i Home-knappens Figma-variant. */
+    }
+    /* Home-effektens aflæste udsnit. */
+
+    .semester-home .button-glitch--one .button-slice--2::before {
+        inset: -63.16% 2.48% -163.16% 3.31%;
+        /* Følger den originale skygges beskæring i udsnittet. */
+
+        background-image: url("../assets/images/semester-home-glitch-one-shadow-2.svg");
+        /* Bruger netop denne Home-variants originale skyggestykke. */
+    }
+    /* Den originale skygge i Home-effektens udsnit. */
+
+    .semester-home .button-glitch--one .button-slice--2::after {
+        inset: -105.26% 5.79% -121.05% 0;
+        /* Følger den originale flades beskæring i udsnittet. */
+
+        background-image: url("../assets/images/semester-home-glitch-one-face-2.svg");
+        /* Bruger netop denne Home-variants originale fladestykke. */
+    }
+    /* Den originale flade i Home-effektens udsnit. */
+
+    .semester-home .button-glitch--one .button-slice--2 .button-label {
+        inset: -105.26% 5.91% -183.41% -1.34%;
+        /* Følger den aflæste tekstplacering i Home-udsnittet. */
+    }
+    /* Home-tekstens placering under glitch-effekten. */
+
+    .semester-home .button-glitch--one .button-slice--3 {
+        inset: 54.44% -1.6% 11.11% 4.8%;
+        /* Følger udsnittets placering i Home-knappens Figma-variant. */
+    }
+    /* Home-effektens aflæste udsnit. */
+
+    .semester-home .button-glitch--one .button-slice--3::before {
+        inset: -100% 2.48% 0 3.31%;
+        /* Følger den originale skygges beskæring i udsnittet. */
+
+        background-image: url("../assets/images/semester-home-glitch-one-shadow-3.svg");
+        /* Bruger netop denne Home-variants originale skyggestykke. */
+    }
+    /* Den originale skygge i Home-effektens udsnit. */
+
+    .semester-home .button-glitch--one .button-slice--3::after {
+        inset: -125.81% 5.79% 25.81% 0;
+        /* Følger den originale flades beskæring i udsnittet. */
+
+        background-image: url("../assets/images/semester-home-glitch-one-face-3.svg");
+        /* Bruger netop denne Home-variants originale fladestykke. */
+    }
+    /* Den originale flade i Home-effektens udsnit. */
+
+    .semester-home .button-glitch--one .button-slice--3 .button-label {
+        inset: -125.81% 5.91% -12.41% -1.34%;
+        /* Følger den aflæste tekstplacering i Home-udsnittet. */
+    }
+    /* Home-tekstens placering under glitch-effekten. */
+
+    .semester-home .button-glitch--two .button-slice--1 {
+        inset: 8.89% 2% 75.56% 1.2%;
+        /* Følger udsnittets placering i Home-knappens Figma-variant. */
+    }
+    /* Home-effektens aflæste udsnit. */
+
+    .semester-home .button-glitch--two .button-slice--1::before {
+        inset: 57.14% 2.48% -400% 3.31%;
+        /* Følger den originale skygges beskæring i udsnittet. */
+
+        background-image: url("../assets/images/semester-home-glitch-one-shadow-1.svg");
+        /* Bruger netop denne Home-variants originale skyggestykke. */
+    }
+    /* Den originale skygge i Home-effektens udsnit. */
+
+    .semester-home .button-glitch--two .button-slice--1::after {
+        inset: 0 5.79% -342.86% 0;
+        /* Følger den originale flades beskæring i udsnittet. */
+
+        background-image: url("../assets/images/semester-home-hover-face.svg");
+        /* Bruger netop denne Home-variants originale fladestykke. */
+    }
+    /* Den originale flade i Home-effektens udsnit. */
+
+    .semester-home .button-glitch--two .button-slice--1 .button-label {
+        inset: 0 5.91% -427.48% -1.34%;
+        /* Følger den aflæste tekstplacering i Home-udsnittet. */
+    }
+    /* Home-tekstens placering under glitch-effekten. */
+
+    .semester-home .button-glitch--two .button-slice--2 {
+        inset: 25.56% -2.8% 42.22% 6%;
+        /* Følger udsnittets placering i Home-knappens Figma-variant. */
+    }
+    /* Home-effektens aflæste udsnit. */
+
+    .semester-home .button-glitch--two .button-slice--2::before {
+        inset: -20.69% 2.48% -93.1% 3.31%;
+        /* Følger den originale skygges beskæring i udsnittet. */
+
+        background-image: url("../assets/images/semester-home-glitch-two-shadow-2.svg");
+        /* Bruger netop denne Home-variants originale skyggestykke. */
+    }
+    /* Den originale skygge i Home-effektens udsnit. */
+
+    .semester-home .button-glitch--two .button-slice--2::after {
+        inset: -48.28% 5.79% -65.52% 0;
+        /* Følger den originale flades beskæring i udsnittet. */
+
+        background-image: url("../assets/images/semester-home-glitch-two-face-2.svg");
+        /* Bruger netop denne Home-variants originale fladestykke. */
+    }
+    /* Den originale flade i Home-effektens udsnit. */
+
+    .semester-home .button-glitch--two .button-slice--2 .button-label {
+        inset: -48.28% 5.91% -106.37% -1.34%;
+        /* Følger den aflæste tekstplacering i Home-udsnittet. */
+    }
+    /* Home-tekstens placering under glitch-effekten. */
+
+    .semester-home .button-glitch--two .button-slice--3 {
+        inset: 58.89% 1.2% 11.11% 2%;
+        /* Følger udsnittets placering i Home-knappens Figma-variant. */
+    }
+    /* Home-effektens aflæste udsnit. */
+
+    .semester-home .button-glitch--two .button-slice--3::before {
+        inset: -129.63% 2.48% 0 3.31%;
+        /* Følger den originale skygges beskæring i udsnittet. */
+
+        background-image: url("../assets/images/semester-home-glitch-two-shadow-3.svg");
+        /* Bruger netop denne Home-variants originale skyggestykke. */
+    }
+    /* Den originale skygge i Home-effektens udsnit. */
+
+    .semester-home .button-glitch--two .button-slice--3::after {
+        inset: -159.26% 5.79% 29.63% 0;
+        /* Følger den originale flades beskæring i udsnittet. */
+
+        background-image: url("../assets/images/semester-home-glitch-two-face-3.svg");
+        /* Bruger netop denne Home-variants originale fladestykke. */
+    }
+    /* Den originale flade i Home-effektens udsnit. */
+
+    .semester-home .button-glitch--two .button-slice--3 .button-label {
+        inset: -159.26% 5.91% -14.25% -1.34%;
+        /* Følger den aflæste tekstplacering i Home-udsnittet. */
+    }
+    /* Home-tekstens placering under glitch-effekten. */
+
+    .semester-navigation {
+        position: fixed;
+        /* Lader desktopmenuen blive i vinduet som Figma-panelet. */
+
+        inset: 1px 0 0;
+        /* Følger panelets øverste 1 px afstand og dækker vinduets resterende højde. */
+
+        display: block;
+        /* Viser desktopmenuens lag. */
+
+        overflow: hidden;
+        /* Holder det indskubbede panel uden for vinduet uden vandret scrolling. */
+
+        pointer-events: none;
+        /* Lader projektindholdet modtage tryk uden for menu og pileknap. */
+
+        z-index: 10;
+        /* Lægger desktopmenuen over projektindholdet som i Figma. */
+    }
+    /* Desktopmenuen har sit eget lag på semestersiden. */
+
+    .semester-page .desktop-navigation {
+        top: 0;
+        /* Det ydre navigationslag giver allerede den øverste afstand. */
+
+        height: 100%;
+        /* Lader panelet følge vinduets højde. */
+
+        pointer-events: auto;
+        /* Gør den åbne menus links klikbare. */
+
+        transform: translateX(0);
+        /* Starter med det åbne panel som i Figma-tilstanden Arrival. */
+
+        transition: transform 350ms ease-out;
+        /* Følger Figma-panelets manuelle åbn/luk-overgang. */
+    }
+    /* Det genbrugte panel kan flyttes uden at ændre projektindholdets bredde. */
+
+    .semester-navigation-toggle {
+        position: absolute;
+        /* Placerer pileknappen i det samme navigationslag som panelet. */
+
+        top: calc(50% - 2.5rem);
+        /* Følger knappens cirka 472 px topplacering i 1024 px designet og tilpasser placeringen til vinduets højde. */
+
+        right: 23.875rem;
+        /* Følger den åbne knaps 382 px afstand fra højre vindueskant. */
+
+        width: 3.375rem;
+        /* Følger knapområdets 54 px bredde. */
+
+        height: 3rem;
+        /* Følger knapområdets 48 px højde. */
+
+        font-size: 1.625rem;
+        /* Følger pilens 26 px. */
+
+        color: #262626;
+        /* Følger pilens aflæste mørke tekstfarve. */
+
+        pointer-events: auto;
+        /* Holder pileknappen klikbar i det gennemsigtige navigationslag. */
+
+        z-index: 1;
+        /* Holder pileknappen foran panelets baggrund. */
+
+        transition: right 350ms ease-out;
+        /* Flytter knappen med panelets manuelle overgang. */
+    }
+    /* Den gule pil åbner og lukker desktopmenuen. */
+
+    .semester-navigation-toggle::before, .semester-navigation-toggle::after {
+        content: "";
+        /* Opretter Figma-knappens to enkle rektangulære flader. */
+
+        position: absolute;
+        /* Placerer flade og skygge efter de aflæste koordinater. */
+
+        width: 2.8125rem;
+        /* Følger fladernes 45 px bredde. */
+
+        height: 2.5rem;
+        /* Følger fladernes 40 px højde. */
+    }
+    /* Pileknappens flade og forskudte skygge. */
+
+    .semester-navigation-toggle::before {
+        top: 0.4375rem;
+        /* Forskyder skyggen 7 px fra knappens top. */
+
+        left: 0.4375rem;
+        /* Forskyder skyggen 7 px fra knappens venstre kant. */
+
+        background-color: var(--color-pink);
+        /* Bevarer pilens pink skygge. */
+    }
+    /* Pileknappens originale skygge. */
+
+    .semester-navigation-toggle::after {
+        top: 0.125rem;
+        /* Følger fladens 2 px topafstand. */
+
+        left: 0.125rem;
+        /* Følger fladens 2 px venstreafstand. */
+
+        background-color: var(--color-yellow);
+        /* Bevarer den gule knapflade fra Figma. */
+    }
+    /* Pileknappens originale gule flade. */
+
+    .semester-navigation-arrow {
+        position: absolute;
+        /* Centrerer pilen i den gule knapflade. */
+
+        top: 0.125rem;
+        /* Lader pilens tekstområde følge fladens top. */
+
+        left: 0.125rem;
+        /* Lader pilens tekstområde følge fladens venstre kant. */
+
+        width: 2.8125rem;
+        /* Bruger det aflæste 45 px tekstområde. */
+
+        height: 2.5rem;
+        /* Bruger det aflæste 40 px tekstområde. */
+
+        line-height: 2.5rem;
+        /* Centrerer pilen lodret i tekstområdet. */
+
+        text-align: center;
+        /* Centrerer pilen vandret. */
+
+        z-index: 1;
+        /* Holder pilen synlig foran den gule flade. */
+    }
+    /* Den dekorative pil ligger i den semantiske knap. */
+
+    .semester-navigation.is-collapsed .desktop-navigation {
+        transform: translateX(100%);
+        /* Flytter hele panelet 441 px mod højre og dermed uden for vinduet. */
+    }
+    /* Lukket tilstand svarer til Figma-panelets fulde vandrette forskydning. */
+
+    .semester-navigation.is-collapsed .semester-navigation-toggle {
+        right: 0.3125rem;
+        /* Følger den lukkede knaps 5 px afstand fra højre vindueskant. */
+    }
+    /* Pileknappen forbliver tilgængelig, når panelet er lukket. */
+
+    .semester-navigation.is-collapsed .semester-navigation-arrow {
+        transform: rotate(180deg);
+        /* Vender pilen, så den peger mod venstre, når panelet kan åbnes. */
+    }
+    /* Pilens retning viser panelets aktuelle tilstand. */
+
+    .semester-navigation.is-arriving .desktop-navigation, .semester-navigation.is-arriving .semester-navigation-toggle {
+        transition-duration: 850ms;
+        /* Følger Figma-ankomstens langsommere overgang efter den indledende pause. */
+
+        transition-timing-function: ease-in-out;
+        /* Følger ankomstovergangens aflæste acceleration og opbremsning. */
+    }
+    /* Den første automatiske lukning har Figma-ankomstens særlige overgang. */
+
+}
+/* Desktopreglerne gælder kun 1. Semester fra det allerede godkendte breakpoint. */
+
+@media (min-width: 1100px) and (max-height: 800px) {
+
+    .semester-page .desktop-navigation {
+        overflow-y: auto;
+        /* Gør menuens nederste indhold tilgængeligt på lave desktopvinduer. */
+    }
+    /* Et lavt vindue kan scrolle inde i panelet. */
+
+    .semester-page .social-links--desktop {
+        position: static;
+        /* Lader ikonrækken følge menupunkterne frem for at overlappe dem på lave skærme. */
+
+        margin: 4rem 1.4375rem 2.125rem 0;
+        /* Giver afstand efter menupunkterne og bevarer højre- og bundmargenerne. */
+
+        justify-content: flex-start;
+        /* Holder de omvendte desktopikoner mod højre i rækken. */
+    }
+    /* Ikonerne bliver tilgængelige efter menuens indhold på lave vinduer. */
+
+}
+/* Højde-tilpasningen forhindrer overlap i den åbne desktopmenu. */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .semester-page .desktop-navigation, .semester-navigation-toggle {
+        transition: none;
+        /* Bevarer åbn/luk-funktionen uden den dekorative glidebevægelse. */
+    }
+    /* Desktopmenuen følger brugerens ønske om reduceret bevægelse. */
+
+}
+/* Reduceret bevægelse ændrer kun den nye menus overgang. */
+
+
+
+

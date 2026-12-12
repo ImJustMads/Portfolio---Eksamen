@@ -1,0 +1,18 @@
+<svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+<g id="Mobile / Social / Mail / Touch">
+<g id="State=Active">
+<circle id="Offset shadow" cx="31.6842" cy="31.6842" r="22.1053" fill="#D90076"/>
+<circle id="Hover outline" cx="25.7895" cy="25.7895" r="21.3684" stroke-width="1.47368" stroke="#F5ED36"/>
+<g id="Mail / Yellow face">
+<circle id="Yellow face" cx="25.7895" cy="25.7895" r="22.1053" fill="#F5ED36"/>
+<g id="Mail glyph">
+<g id="envelope">
+<path id="Vector" d="M18.421 19.1579H33.1579C34.1752 19.1579 35 19.9826 35 21V30.579C35 31.5963 34.1752 32.4211 33.1579 32.4211H18.421C17.4037 32.4211 16.5789 31.5963 16.5789 30.579V21C16.5789 19.9826 17.4037 19.1579 18.421 19.1579Z" stroke-width="2.06316" stroke-linejoin="round" stroke="#292929"/>
+<path id="Vector_2" d="M17.3157 20.2632L25.7894 26.8948L34.2631 20.2632" stroke-width="2.06316" stroke-linecap="round" stroke-linejoin="round" stroke="#292929"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Projekter fra mit første semester på multimediedesigneruddannelsen: idéudvikling, UI-design og Videolab VFX.">
+    <title>1. Semester | Mads Gabor Christian Petersen</title>
+    <link rel="preload" href="assets/fonts/anton-regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/semester-navigation.js" defer></script>
+</head>
+<!-- Siden genbruger lokal Anton og fælles styling. Den separate menufil styrer den godkendte desktopnavigation. -->
+<body class="semester-page">
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <span class="brand-name">
+                <span class="brand-first-name">Mads Gabor</span>
+                <span class="brand-last-name">Christian Petersen</span>
+            </span>
+            <span class="brand-portfolio">Portfolio</span>
+        </a>
+        <!-- Navnet og Portfolio-teksten identificerer hjemmesidens ejer. Linket fører til forsiden. -->
+        <a class="desktop-button desktop-button--about semester-home" href="index.html">
+            <span class="button-base">
+                <span class="button-label">HOME</span>
+            </span>
+            <span class="button-glitch button-glitch--one" aria-hidden="true">
+                <span class="button-slice button-slice--1">
+                    <span class="button-label">HOME</span>
+                </span>
+                <span class="button-slice button-slice--2">
+                    <span class="button-label">HOME</span>
+                </span>
+                <span class="button-slice button-slice--3">
+                    <span class="button-label">HOME</span>
+                </span>
+                <span class="tear-accent tear-accent--left"></span>
+                <span class="tear-accent tear-accent--right"></span>
+            </span>
+            <span class="button-glitch button-glitch--two" aria-hidden="true">
+                <span class="button-slice button-slice--1">
+                    <span class="button-label">HOME</span>
+                </span>
+                <span class="button-slice button-slice--2">
+                    <span class="button-label">HOME</span>
+                </span>
+                <span class="button-slice button-slice--3">
+                    <span class="button-label">HOME</span>
+                </span>
+                <span class="tear-accent tear-accent--left"></span>
+                <span class="tear-accent tear-accent--right"></span>
+            </span>
+        </a>
+        <!-- Home-knappen fører tilbage til forsiden og vises kun i desktopdesignet. -->
+    </header>
+    <!-- Headeren indeholder hjemmesidens navn. Mobilmenuens knap er placeret visuelt i samme område. -->
+
+    <details class="mobile-navigation">
+        <summary class="menu-toggle">
+            <span class="visually-hidden">Menu</span>
+            <span class="menu-lines" aria-hidden="true"></span>
+            <span class="menu-close" aria-hidden="true">×</span>
+        </summary>
+        <!-- Summary er den indbyggede tastaturbetjente knap, der åbner og lukker details-menuen. -->
+        <div class="mobile-menu">
+            <nav aria-label="Hovednavigation på mobil">
+                <ul class="mobile-menu-list">
+                    <li><a class="mobile-link" href="index.html">HOME</a></li>
+                    <li>
+                        <details class="mobile-projects">
+                            <summary class="mobile-link">PROJECTS<span class="projects-arrow" aria-hidden="true"></span></summary>
+                            <ul class="mobile-submenu">
+                                <li><a class="mobile-link" href="1-semester.html" aria-current="page">1. SEMESTER</a></li>
+                                <li><a class="mobile-link" href="personal-projects.html">PERSONAL PROJECTS</a></li>
+                            </ul>
+                        </details>
+                        <!-- Projects åbner en undermenu med de to projektsider uden brug af JavaScript. -->
+                    </li>
+                    <li><a class="mobile-link" href="about-me.html">ABOUT ME</a></li>
+                    <li><a class="mobile-link" href="contact.html">CONTACT</a></li>
+                </ul>
+            </nav>
+            <!-- Menuen genbruger den fælles navigation. 1. Semester er markeret som den aktuelle side. -->
+            <p class="menu-label">NAVIGATION</p>
+            <ul class="social-links social-links--mobile">
+                <li>
+                    <a class="social-link social-link--linkedin" href="https://www.linkedin.com/in/mads-petersen-036247453/">
+                        <span class="visually-hidden">Mads Petersen på LinkedIn</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="social-link social-link--mail" href="mailto:map052@edu.zealand.dk">
+                        <span class="visually-hidden">Skriv til map052@edu.zealand.dk</span>
+                    </a>
+                </li>
+            </ul>
+            <!-- De sociale links åbner LinkedIn-profilen og brugerens mailprogram. Ikonerne er eksporteret fra Figma. -->
+        </div>
+        <!-- Menulaget indeholder hovednavigation, Projects-undermenu og sociale links på mobil. -->
+    </details>
+    <!-- Mobilnavigationen bruger details og summary til at skifte mellem åben og lukket tilstand. -->
+
+    <main class="semester-main" id="main-content">
+        <h1 class="semester-title">1. Semester</h1>
+        <div class="semester-projects">
+            <article class="semester-project semester-project--braunstein" lang="en" aria-labelledby="project-01-title">
+                <div class="semester-project-copy">
+                    <header class="semester-project-heading">
+                        <p class="semester-project-index">01 / PROJECT</p>
+                        <h2 class="semester-project-title" id="project-01-title">Idea Development &amp; Communication</h2>
+                    </header>
+                    <!-- Artikelheaderen identificerer projektets nummer og emne. Nummeret vises i mobilversionen. -->
+                    <div class="semester-project-description">
+                        <p>For this project, we were tasked with developing a visual identity and a concept for a fictional client with a specific target audience. This could, for example, be a cultural institution planning a family event during the autumn holidays. Each group was assigned a fictional client, an event and a target audience.</p>
+                        <p>Our client was Braunstein, and our task was to develop a tasting workshop for families.</p>
+                        <div class="semester-project-contribution">
+                            <p>My role in the project included:</p>
+                            <ul>
+                                <li>Developing a narrative that communicates the purpose and motivation behind the event.</li>
+                                <li>Creating mockups for social media.</li>
+                            </ul>
+                        </div>
+                        <!-- Listen beskriver mine konkrete bidrag til projektet. Punkttegn vises i desktopversionen. -->
+                    </div>
+                    <!-- Beskrivelsen forklarer opgaven, projektets retning og mine egne arbejdsopgaver. -->
+                </div>
+                <!-- Tekstgruppen samler overskrift og beskrivelse ved siden af billedet på desktop. -->
+                <figure class="semester-project-media">
+                    <img src="assets/images/semester-braunstein.png" alt="Skærmbillede af Braunstein-konceptets hjemmeside med bryggeriet og teksten Håndværk der smager af mere." lang="da" width="926" height="658" decoding="async">
+                </figure>
+                <!-- Figuren viser projektets originale billede fra Figma med den samme beskæring. -->
+            </article>
+            <!-- Projekt 01 præsenteres som en selvstændig artikel med overskrift, beskrivelse og billede. -->
+
+            <article class="semester-project semester-project--surrealism" lang="en" aria-labelledby="project-02-title">
+                <div class="semester-project-copy">
+                    <header class="semester-project-heading">
+                        <p class="semester-project-index">02 / PROJECT</p>
+                        <h2 class="semester-project-title" id="project-02-title">Design UI &amp; Content</h2>
+                    </header>
+                    <!-- Artikelheaderen identificerer projektets nummer og emne. Nummeret vises i mobilversionen. -->
+                    <div class="semester-project-description">
+                        <p>For this project, we were tasked with designing and developing a website for the fictional art association Studenternes Kunstforening Sjælland. The aim was to create a digital product that communicates the association’s message while visually reflecting a specific artistic style.</p>
+                        <p>The artistic style we worked with for this project was Surrealism.</p>
+                        <div class="semester-project-contribution">
+                            <p>My role in the project included:</p>
+                            <ul>
+                                <li>Creating and editing images in Adobe Photoshop.</li>
+                                <li>Designing the logo in Adobe Illustrator.</li>
+                            </ul>
+                        </div>
+                        <!-- Listen beskriver mine konkrete bidrag til projektet. Punkttegn vises i desktopversionen. -->
+                    </div>
+                    <!-- Beskrivelsen forklarer opgaven, projektets retning og mine egne arbejdsopgaver. -->
+                </div>
+                <!-- Tekstgruppen samler overskrift og beskrivelse ved siden af billedet på desktop. -->
+                <figure class="semester-project-media">
+                    <img src="assets/images/semester-surrealism.png" alt="Skærmbillede af hjemmesiden til Studenternes Kunstforening Sjælland." lang="da" width="926" height="658" loading="lazy" decoding="async">
+                </figure>
+                <!-- Figuren viser projektets originale billede fra Figma med den samme beskæring. -->
+            </article>
+            <!-- Projekt 02 præsenteres som en selvstændig artikel med overskrift, beskrivelse og billede. -->
+
+            <article class="semester-project semester-project--videolab" lang="en" aria-labelledby="project-03-title">
+                <div class="semester-project-copy">
+                    <header class="semester-project-heading">
+                        <p class="semester-project-index">03 / PROJECT</p>
+                        <h2 class="semester-project-title" id="project-03-title">Videolab<br>VFX</h2>
+                    </header>
+                    <!-- Artikelheaderen identificerer projektets nummer og emne. Nummeret vises i mobilversionen. -->
+                    <div class="semester-project-description">
+                        <p>For this project, we were tasked with creating a visual teaser for a fictional film. The final product was to be an approximately 35-second teaser combining different forms of visual storytelling, such as live-action footage, animation, AI-generated content and other creative techniques.</p>
+                        <p>Our teaser was an interpretation of what a sequel to The Wolf of Wall Street could look like.</p>
+                        <div class="semester-project-contribution">
+                            <p>My role in the project included:</p>
+                            <ul>
+                                <li>Creating and editing the teaser.</li>
+                                <li>Creating the narrative story.</li>
+                            </ul>
+                        </div>
+                        <!-- Listen beskriver mine konkrete bidrag til projektet. Punkttegn vises i desktopversionen. -->
+                    </div>
+                    <!-- Beskrivelsen forklarer opgaven, projektets retning og mine egne arbejdsopgaver. -->
+                </div>
+                <!-- Tekstgruppen samler overskrift og beskrivelse ved siden af billedet på desktop. -->
+                <figure class="semester-project-media">
+                    <img src="assets/images/semester-videolab.png" alt="EMT Film Production-logo med guldbogstaver, en kameralinse og en filmrulle på gul baggrund." lang="da" width="926" height="658" loading="lazy" decoding="async">
+                </figure>
+                <!-- Figuren viser projektets originale billede fra Figma med den samme beskæring. -->
+            </article>
+            <!-- Projekt 03 præsenteres som en selvstændig artikel med overskrift, beskrivelse og billede. -->
+        </div>
+        <!-- Projektoversigten samler de tre semesterprojekter i samme rækkefølge som Figma. -->
+    </main>
+    <!-- Main indeholder sidens ene hovedoverskrift og de tre selvstændige projektartikler. -->
+
+    <footer class="semester-footer">
+        <p class="semester-footer-name">
+            <span>Mads Gabor</span>
+            <span>Christian Petersen</span>
+        </p>
+        <p class="semester-footer-label">Portfolio</p>
+    </footer>
+    <!-- Footeren afslutter siden med navn og Portfolio-tekst som i mobil- og desktopdesignet. -->
+
+    <div class="semester-navigation">
+        <button class="semester-navigation-toggle" type="button" aria-expanded="true" aria-controls="semester-menu">
+            <span class="visually-hidden">Åbn eller luk navigationen</span>
+            <span class="semester-navigation-arrow" aria-hidden="true">&gt;</span>
+        </button>
+        <!-- Knappen er den gule pil fra desktopdesignet og styrer det separate navigationspanel. -->
+        <nav class="desktop-navigation" id="semester-menu" aria-label="Hovednavigation på desktop">
+            <ul class="desktop-menu-list">
+                <li>
+                    <details class="desktop-projects">
+                        <summary class="desktop-button desktop-button--projects">
+                            <span class="button-base">
+                                <span class="button-label">PROJECTS</span>
+                            </span>
+                            <span class="button-glitch button-glitch--one" aria-hidden="true">
+                                <span class="button-slice button-slice--1">
+                                    <span class="button-label">PROJECTS</span>
+                                </span>
+                                <span class="button-slice button-slice--2">
+                                    <span class="button-label">PROJECTS</span>
+                                </span>
+                                <span class="button-slice button-slice--3">
+                                    <span class="button-label">PROJECTS</span>
+                                </span>
+                                <span class="tear-accent tear-accent--left"></span>
+                                <span class="tear-accent tear-accent--right"></span>
+                            </span>
+                            <span class="button-glitch button-glitch--two" aria-hidden="true">
+                                <span class="button-slice button-slice--1">
+                                    <span class="button-label">PROJECTS</span>
+                                </span>
+                                <span class="button-slice button-slice--2">
+                                    <span class="button-label">PROJECTS</span>
+                                </span>
+                                <span class="button-slice button-slice--3">
+                                    <span class="button-label">PROJECTS</span>
+                                </span>
+                                <span class="tear-accent tear-accent--left"></span>
+                                <span class="tear-accent tear-accent--right"></span>
+                            </span>
+                        </summary>
+                        <!-- Knapteksten gentages i tre beskårne animationsudsnit. Kopierne er skjult for skærmlæsere. -->
+                        <ul class="desktop-submenu">
+                            <li>
+                                <a class="desktop-button desktop-button--about" href="1-semester.html" aria-current="page">
+                                    <span class="button-base">
+                                        <span class="button-label">1. SEMESTER</span>
+                                    </span>
+                                    <span class="button-glitch button-glitch--one" aria-hidden="true">
+                                        <span class="button-slice button-slice--1">
+                                            <span class="button-label">1. SEMESTER</span>
+                                        </span>
+                                        <span class="button-slice button-slice--2">
+                                            <span class="button-label">1. SEMESTER</span>
+                                        </span>
+                                        <span class="button-slice button-slice--3">
+                                            <span class="button-label">1. SEMESTER</span>
+                                        </span>
+                                        <span class="tear-accent tear-accent--left"></span>
+                                        <span class="tear-accent tear-accent--right"></span>
+                                    </span>
+                                    <span class="button-glitch button-glitch--two" aria-hidden="true">
+                                        <span class="button-slice button-slice--1">
+                                            <span class="button-label">1. SEMESTER</span>
+                                        </span>
+                                        <span class="button-slice button-slice--2">
+                                            <span class="button-label">1. SEMESTER</span>
+                                        </span>
+                                        <span class="button-slice button-slice--3">
+                                            <span class="button-label">1. SEMESTER</span>
+                                        </span>
+                                        <span class="tear-accent tear-accent--left"></span>
+                                        <span class="tear-accent tear-accent--right"></span>
+                                    </span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="desktop-button desktop-button--about" href="personal-projects.html">
+                                    <span class="button-base">
+                                        <span class="button-label">PERSONLIGE PROJEKTER</span>
+                                    </span>
+                                    <span class="button-glitch button-glitch--one" aria-hidden="true">
+                                        <span class="button-slice button-slice--1">
+                                            <span class="button-label">PERSONLIGE PROJEKTER</span>
+                                        </span>
+                                        <span class="button-slice button-slice--2">
+                                            <span class="button-label">PERSONLIGE PROJEKTER</span>
+                                        </span>
+                                        <span class="button-slice button-slice--3">
+                                            <span class="button-label">PERSONLIGE PROJEKTER</span>
+                                        </span>
+                                        <span class="tear-accent tear-accent--left"></span>
+                                        <span class="tear-accent tear-accent--right"></span>
+                                    </span>
+                                    <span class="button-glitch button-glitch--two" aria-hidden="true">
+                                        <span class="button-slice button-slice--1">
+                                            <span class="button-label">PERSONLIGE PROJEKTER</span>
+                                        </span>
+                                        <span class="button-slice button-slice--2">
+                                            <span class="button-label">PERSONLIGE PROJEKTER</span>
+                                        </span>
+                                        <span class="button-slice button-slice--3">
+                                            <span class="button-label">PERSONLIGE PROJEKTER</span>
+                                        </span>
+                                        <span class="tear-accent tear-accent--left"></span>
+                                        <span class="tear-accent tear-accent--right"></span>
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
+                    </details>
+                    <!-- Projects åbner de to projektlinks. Desktopdesignet bruger teksten PERSONLIGE PROJEKTER. -->
+                </li>
+                <li>
+                    <a class="desktop-button desktop-button--about" href="about-me.html">
+                        <span class="button-base">
+                            <span class="button-label">ABOUT ME</span>
+                        </span>
+                        <span class="button-glitch button-glitch--one" aria-hidden="true">
+                            <span class="button-slice button-slice--1">
+                                <span class="button-label">ABOUT ME</span>
+                            </span>
+                            <span class="button-slice button-slice--2">
+                                <span class="button-label">ABOUT ME</span>
+                            </span>
+                            <span class="button-slice button-slice--3">
+                                <span class="button-label">ABOUT ME</span>
+                            </span>
+                            <span class="tear-accent tear-accent--left"></span>
+                            <span class="tear-accent tear-accent--right"></span>
+                        </span>
+                        <span class="button-glitch button-glitch--two" aria-hidden="true">
+                            <span class="button-slice button-slice--1">
+                                <span class="button-label">ABOUT ME</span>
+                            </span>
+                            <span class="button-slice button-slice--2">
+                                <span class="button-label">ABOUT ME</span>
+                            </span>
+                            <span class="button-slice button-slice--3">
+                                <span class="button-label">ABOUT ME</span>
+                            </span>
+                            <span class="tear-accent tear-accent--left"></span>
+                            <span class="tear-accent tear-accent--right"></span>
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a class="desktop-button desktop-button--contact" href="contact.html">
+                        <span class="button-base">
+                            <span class="button-label">CONTACT</span>
+                        </span>
+                        <span class="button-glitch button-glitch--one" aria-hidden="true">
+                            <span class="button-slice button-slice--1">
+                                <span class="button-label">CONTACT</span>
+                            </span>
+                            <span class="button-slice button-slice--2">
+                                <span class="button-label">CONTACT</span>
+                            </span>
+                            <span class="button-slice button-slice--3">
+                                <span class="button-label">CONTACT</span>
+                            </span>
+                            <span class="tear-accent tear-accent--left"></span>
+                            <span class="tear-accent tear-accent--right"></span>
+                        </span>
+                        <span class="button-glitch button-glitch--two" aria-hidden="true">
+                            <span class="button-slice button-slice--1">
+                                <span class="button-label">CONTACT</span>
+                            </span>
+                            <span class="button-slice button-slice--2">
+                                <span class="button-label">CONTACT</span>
+                            </span>
+                            <span class="button-slice button-slice--3">
+                                <span class="button-label">CONTACT</span>
+                            </span>
+                            <span class="tear-accent tear-accent--left"></span>
+                            <span class="tear-accent tear-accent--right"></span>
+                        </span>
+                    </a>
+                </li>
+            </ul>
+            <!-- Projektmenuen markerer 1. Semester som den aktuelle side. -->
+            <ul class="social-links social-links--desktop">
+                <li>
+                    <a class="social-link social-link--linkedin" href="https://www.linkedin.com/in/mads-petersen-036247453/">
+                        <span class="visually-hidden">Mads Petersen på LinkedIn</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="social-link social-link--mail" href="mailto:map052@edu.zealand.dk">
+                        <span class="visually-hidden">Skriv til map052@edu.zealand.dk</span>
+                    </a>
+                </li>
+            </ul>
+            <!-- De sociale links åbner LinkedIn-profilen og brugerens mailprogram. Ikonerne er eksporteret fra Figma. -->
+        </nav>
+        <!-- Desktopnavigationen indeholder det originale takkede panel, menupunkter og sociale links. -->
+    </div>
+    <!-- Desktopnavigationen ligger i et separat lag, så projektindholdets bredde bevares. -->
+</body>
+</html>
+

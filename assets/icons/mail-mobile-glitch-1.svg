@@ -1,0 +1,50 @@
+<svg width="58" height="56" viewBox="0 0 58 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+<g id="Mobile / Social / Mail / Touch">
+<g id="State=Glitch 1">
+<circle id="Offset shadow / Unclipped circle" cx="33.1579" cy="31.6842" r="22.1053" fill="#D90076"/>
+<g id="Slice 1" clip-path="url(#clip0_336_18)">
+<g id="Mail / Yellow face">
+<circle id="Yellow face" cx="30.9474" cy="25.7895" r="22.1053" fill="#F5ED36"/>
+<g id="Mail glyph">
+<g id="envelope">
+<path id="Vector" d="M23.5789 19.1579H38.3158C39.3331 19.1579 40.1579 19.9826 40.1579 21V30.579C40.1579 31.5963 39.3331 32.4211 38.3158 32.4211H23.5789C22.5616 32.4211 21.7368 31.5963 21.7368 30.579V21C21.7368 19.9826 22.5616 19.1579 23.5789 19.1579Z" stroke-width="2.06316" stroke-linejoin="round" stroke="#292929"/>
+</g>
+</g>
+</g>
+</g>
+<g id="Slice 2" clip-path="url(#clip1_336_18)">
+<g id="Mail / Yellow face_2">
+<circle id="Yellow face_2" cx="22.1053" cy="25.7895" r="22.1053" fill="#F5ED36"/>
+<g id="Mail glyph_2">
+<g id="envelope_2">
+<path id="Vector_2" d="M14.7368 19.158H29.4737C30.491 19.158 31.3158 19.9827 31.3158 21.0001V30.579C31.3158 31.5964 30.491 32.4211 29.4737 32.4211H14.7368C13.7195 32.4211 12.8947 31.5964 12.8947 30.579V21.0001C12.8947 19.9827 13.7195 19.158 14.7368 19.158Z" stroke-width="2.06316" stroke-linejoin="round" stroke="#292929"/>
+<path id="Vector_3" d="M13.6315 20.2632L22.1052 26.8948L30.5789 20.2632" stroke-width="2.06316" stroke-linecap="round" stroke-linejoin="round" stroke="#292929"/>
+</g>
+</g>
+</g>
+</g>
+<g id="Slice 3" clip-path="url(#clip2_336_18)">
+<g id="Mail / Yellow face_3">
+<circle id="Yellow face_3" cx="30.2105" cy="25.7895" r="22.1053" fill="#F5ED36"/>
+<g id="Mail glyph_3">
+<g id="envelope_3">
+<path id="Vector_4" d="M22.8421 19.1579H37.5789C38.5963 19.1579 39.4211 19.9826 39.4211 21V30.579C39.4211 31.5963 38.5963 32.4211 37.5789 32.4211H22.8421C21.8247 32.4211 21 31.5963 21 30.579V21C21 19.9826 21.8247 19.1579 22.8421 19.1579Z" stroke-width="2.06316" stroke-linejoin="round" stroke="#292929"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_336_18">
+<rect width="44.2105" height="14.7368" fill="white" transform="translate(8.8421 3.6842)"/>
+</clipPath>
+<clipPath id="clip1_336_18">
+<rect width="44.2105" height="14.7368" fill="white" transform="translate(0 18.4211)"/>
+</clipPath>
+<clipPath id="clip2_336_18">
+<rect width="44.2105" height="14.7368" fill="white" transform="translate(8.10529 33.1579)"/>
+</clipPath>
+</defs>
+</svg>
