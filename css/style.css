@@ -2452,17 +2452,20 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
         flex-direction: column;
         /* Placerer Projects, About Me og Contact under hinanden. */
 
-        gap: 2.5rem;
-        /* Svarer til Figma-menuens 40 px mellem knapområderne. */
+        gap: 1.5rem;
+        /* Giver 24 px mellem hovedknapperne, så menuen fylder mindre i højden. */
 
-        margin-top: 8.986835rem;
-        /* Følger knaplistens start ved 143,789 px i navigationen. */
+        margin-top: 6.5rem;
+        /* Flytter knaplisten op til 104 px fra panelets top. */
 
-        margin-left: 9rem;
-        /* Følger knappositionens 144 px indrykning. */
+        margin-left: auto;
+        /* Lader knaplisten søge mod højre, hvor panelets lyse område er bredest. */
 
-        width: 17.924782rem;
-        /* Svarer til knapområdernes 286,797 px bredde. */
+        margin-right: 1.5rem;
+        /* Bevarer 24 px afstand til panelets højre kant. */
+
+        width: 15rem;
+        /* Gør de tre hovedknapper 240 px brede og bevarer listens afstand til højre kant. */
     }
     /* Desktopmenuens placering og lodrette afstande. */
 
@@ -2476,11 +2479,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
         width: 100%;
         /* Lader knappen følge bredden på sit menupunkt. */
 
-        height: 6.277161rem;
-        /* Svarer til knapområdets 100,435 px højde. */
+        height: 5.25rem;
+        /* Gør hovedknapperne 84 px høje, så højden følger den lidt større bredde. */
 
-        font-size: 1.5625rem;
-        /* Følger Figma-knappernes 25 px tekst. */
+        font-size: 1.3125rem;
+        /* Gør hovedknappernes tekst 21 px, så teksten følger deres lidt større størrelse. */
 
         white-space: nowrap;
         /* Bevarer menuetikettens ene linje. */
@@ -3035,31 +3038,31 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
         /* Placerer links under hinanden. */
 
         gap: 0.3377rem;
-        /* Følger afstanden mellem de 82,597 px høje linkområder. */
+        /* Bevarer afstanden mellem de to projektknapper. */
 
         margin-top: 0.597714rem;
-        /* Lader første projektlink begynde 110 px efter Projects-områdets top. */
+        /* Giver afstand mellem Projects-knappen og det første projektlink. */
 
-        margin-left: 1.7925rem;
-        /* Følger undermenuens indrykning på 28,68 px. */
+        margin-left: 10%;
+        /* Lader undermenuens indrykning følge 10 procent af den mindre hovedmenus bredde. */
 
-        width: 14.3398rem;
-        /* Svarer til undermenuens 229,437 px brede links. */
+        width: 11.2rem;
+        /* Bevarer projektknappernes bredde på 179,2 px, mens kun de tre hovedknapper bliver større. */
     }
     /* Projects-undermenuen på desktop. */
 
     .desktop-submenu .desktop-button {
-        height: 5.1623rem;
-        /* Følger projektlinksområdernes 82,597 px højde. */
+        height: 4.032rem;
+        /* Skalerer projektknapperne til cirka 64,5 px i højden sammen med den mindre hovedmenu. */
 
-        font-size: 1.125rem;
-        /* Gør begge underknappers tekst 18 px; animationsudsnittene arver samme størrelse. */
+        font-size: 0.875rem;
+        /* Gør projektetiketterne 14 px, så også den lange tekst bliver inden for knapfladen. */
     }
     /* Undermenuens links har deres egen aflæste størrelse. */
 
     .desktop-projects[open] {
         margin-bottom: -1.2873rem;
-        /* Lader About Me begynde ved 300 px, når de to ekstra projektlinks vises. */
+        /* Reducerer afstanden efter den åbne projektundermenu, så navigationen forbliver samlet. */
     }
     /* Kompenserer for Figma-layoutets mindre afstand efter den åbne undermenu. */
 
@@ -3852,8 +3855,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
         top: 3.1875rem;
         /* Følger Home-knappens 51 px topplacering. */
 
-        left: calc(100% - 36.75rem);
-        /* Giver Home-knappen samme afstand til højre kant som på About Me og Contact, også ved andre desktopbredder. */
+        left: auto;
+        /* Lader højreafstanden bestemme placeringen i stedet for den tidligere venstreplacering. */
+
+        right: 29.0625rem;
+        /* Reserverer panelets 441 px og yderligere 24 px, så Home bliver til venstre for den pink kontur. */
 
         width: 12.5rem;
         /* Følger knappens 200 px bredde. */
@@ -4235,22 +4241,40 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 @media (min-width: 1100px) and (max-height: 800px) {
 
     .semester-page .desktop-navigation {
+        display: flex;
+        /* Giver menupunkter og sociale links et fælles Flexbox-layout på lave desktopvinduer. */
+
+        flex-direction: column;
+        /* Placerer menuen øverst og ikonrækken under den i panelet. */
+
         overflow-y: auto;
         /* Gør menuens nederste indhold tilgængeligt på lave desktopvinduer. */
     }
     /* Et lavt vindue kan scrolle inde i panelet. */
 
+    .semester-page .desktop-menu-list {
+        flex-shrink: 0;
+        /* Bevarer menuknappernes højde, når vinduet er så lavt, at panelet skal scrolle. */
+    }
+    /* Hovedmenuen presses ikke sammen for at give plads til ikonerne. */
+
     .semester-page .social-links--desktop {
         position: static;
-        /* Lader ikonrækken følge menupunkterne frem for at overlappe dem på lave skærme. */
+        /* Lader Flexbox placere ikonerne og undgår overlap, når menuen skal scrolle. */
 
-        margin: 4rem 1.4375rem 2.125rem 0;
-        /* Giver afstand efter menupunkterne og bevarer højre- og bundmargenerne. */
+        margin: auto 1.4375rem 2.125rem auto;
+        /* Den automatiske topmargen skubber ikonerne ned og bevarer 23 px til højre samt 34 px til bunden. */
+
+        padding-top: 2rem;
+        /* Sikrer mindst 32 px mellem menupunkter og ikoner, hvis vinduet kræver scrolling. */
+
+        flex-shrink: 0;
+        /* Bevarer ikonernes størrelse, når der er lidt lodret plads. */
 
         justify-content: flex-start;
         /* Holder de omvendte desktopikoner mod højre i rækken. */
     }
-    /* Ikonerne bliver tilgængelige efter menuens indhold på lave vinduer. */
+    /* Ikonerne står nederst, når der er plads, og kan ellers scrolles frem under menuen. */
 
 }
 /* Højde-tilpasningen forhindrer overlap i den åbne desktopmenu. */
@@ -5237,12 +5261,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     }
     /* De fælles baggrundsplaceringer viser originalmønstrets top og bund. */
 
-    .about-page .semester-home {
-        left: calc(100% - 36.75rem);
-        /* Bevarer Figma-placeringen ved 852 px på en 1440 px skærm og flytter knappen med panelet ved smallere desktopvinduer. */
-    }
-    /* Home-knappen følger den åbne menu uden at komme ind under dens lyse flade. */
-
     .about-main {
         padding: 0;
         /* Fjerner mobilens sidemargener, så desktopkompositionen kan begynde ved venstre kant. */
@@ -6015,12 +6033,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
         /* Bruger Contact-designets originale desktopbaggrund i de fælles header- og footerudsnit. */
     }
     /* Baggrundens top og bund placeres med de allerede eksisterende regler. */
-
-    .contact-page .semester-home {
-        left: calc(100% - 36.75rem);
-        /* Følger Home-placeringen ved 852 px på en 1440 px skærm og flytter knappen med det åbne panel i smallere desktopvinduer. */
-    }
-    /* Home-knappen bevarer plads foran menuens lyse form. */
 
     .contact-main {
         padding: 0;
