@@ -1,5 +1,7 @@
 <!DOCTYPE html>
+
 <html lang="da">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,8 +11,9 @@
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
 </head>
-<!-- Dokumentet bruger dansk sprog, lokal Anton-font, én fælles CSS-fil og den godkendte JavaScript-fil. -->
+<!-- Sidens titel, skrifttype, CSS og JavaScript. -->
 <body class="home-page">
+
     <header class="site-header">
         <a class="brand" href="index.html">
             <span class="brand-name">
@@ -19,9 +22,9 @@
             </span>
             <span class="brand-portfolio">Portfolio</span>
         </a>
-        <!-- Navnet og Portfolio-teksten identificerer hjemmesidens ejer. Linket fører til forsiden. -->
+
     </header>
-    <!-- Headeren indeholder hjemmesidens navn. Mobilmenuens knap er placeret visuelt i samme område. -->
+    <!-- Headeren viser navn og Portfolio-tekst. -->
 
     <details class="mobile-navigation">
         <summary class="menu-toggle">
@@ -29,7 +32,7 @@
             <span class="menu-lines" aria-hidden="true"></span>
             <span class="menu-close" aria-hidden="true">×</span>
         </summary>
-        <!-- Summary er den indbyggede tastaturbetjente knap, der åbner og lukker details-menuen. -->
+
         <div class="mobile-menu">
             <nav aria-label="Hovednavigation på mobil">
                 <ul class="mobile-menu-list">
@@ -42,13 +45,13 @@
                                 <li><a class="mobile-link" href="personal-projects.html">PERSONAL PROJECTS</a></li>
                             </ul>
                         </details>
-                        <!-- Projects åbner en undermenu med de to projektsider uden brug af JavaScript. -->
+
                     </li>
                     <li><a class="mobile-link" href="about-me.html">ABOUT ME</a></li>
                     <li><a class="mobile-link" href="contact.html">CONTACT</a></li>
                 </ul>
             </nav>
-            <!-- Navigationens links peger på de planlagte undersider, som først oprettes efter din godkendelse af forsiden. -->
+
             <p class="menu-label">NAVIGATION</p>
             <ul class="social-links social-links--mobile">
                 <li>
@@ -62,11 +65,11 @@
                     </a>
                 </li>
             </ul>
-            <!-- De sociale links åbner LinkedIn-profilen og brugerens mailprogram. Ikonerne er eksporteret fra Figma. -->
+
         </div>
-        <!-- Menulaget indeholder hovednavigation, Projects-undermenu og sociale links på mobil. -->
+
     </details>
-    <!-- Mobilnavigationen bruger details og summary til at skifte mellem åben og lukket tilstand. -->
+    <!-- Mobilnavigationen indeholder menuknap, sidelinks og sociale ikoner. -->
 
     <main class="home-main" id="main-content">
         <h1 class="hero-title">
@@ -111,11 +114,12 @@
                     <span class="hero-letter hero-letter--36">.</span>
                 </span>
             </button>
-            <!-- Bogstaverne er HTML-tekst og kan animeres enkeltvis. Skærmlæsere får teksten samlet én gang. -->
+
         </h1>
         <p class="visually-hidden" id="hero-instructions">Aktivér teksten for at afspille glitch-animationen.</p>
+
     </main>
-    <!-- Main indeholder forsidens primære overskrift og den interaktive typografi fra Figma. -->
+    <!-- Forsidens hovedindhold er den animerede tekst. -->
 
     <nav class="desktop-navigation" aria-label="Hovednavigation på desktop">
         <ul class="desktop-menu-list">
@@ -152,7 +156,7 @@
                             <span class="tear-accent tear-accent--right"></span>
                         </span>
                     </summary>
-                    <!-- Knapteksten gentages i tre beskårne animationsudsnit. Kopierne er skjult for skærmlæsere. -->
+
                     <ul class="desktop-submenu">
                         <li>
                             <a class="desktop-button desktop-button--about" href="1-semester.html">
@@ -222,7 +226,7 @@
                         </li>
                     </ul>
                 </details>
-                <!-- Projects åbner de to projektlinks. Desktopdesignet bruger teksten PERSONLIGE PROJEKTER. -->
+
             </li>
             <li>
                 <a class="desktop-button desktop-button--about" href="about-me.html">
@@ -291,7 +295,7 @@
                 </a>
             </li>
         </ul>
-        <!-- Navigationens links peger på de planlagte undersider, som først oprettes efter din godkendelse af forsiden. -->
+
         <ul class="social-links social-links--desktop">
             <li>
                 <a class="social-link social-link--linkedin" href="https://www.linkedin.com/in/mads-petersen-036247453/">
@@ -304,9 +308,10 @@
                 </a>
             </li>
         </ul>
-        <!-- De sociale links åbner LinkedIn-profilen og brugerens mailprogram. Ikonerne er eksporteret fra Figma. -->
+
     </nav>
-    <!-- Desktopnavigationen indeholder det originale takkede panel, menupunkter og sociale links. -->
+    <!-- Desktopnavigationen indeholder sidelinks, projektundermenu og sociale ikoner. -->
 </body>
+
 </html>
 

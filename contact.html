@@ -1,5 +1,7 @@
 <!DOCTYPE html>
+
 <html lang="da">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,8 +11,9 @@
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
 </head>
-<!-- Siden genbruger lokal Anton, den fælles navigation og sociale effekter. Desktopmenuen er permanent åben. -->
+<!-- Sidens titel, skrifttype, CSS og JavaScript. -->
 <body class="semester-page contact-page">
+
     <header class="site-header">
         <a class="brand" href="index.html">
             <span class="brand-name">
@@ -19,7 +22,7 @@
             </span>
             <span class="brand-portfolio">Portfolio</span>
         </a>
-        <!-- Navnet og Portfolio-teksten identificerer hjemmesidens ejer. Linket fører til forsiden. -->
+
         <a class="desktop-button desktop-button--about semester-home" href="index.html">
             <span class="button-base">
                 <span class="button-label">HOME</span>
@@ -51,9 +54,9 @@
                 <span class="tear-accent tear-accent--right"></span>
             </span>
         </a>
-        <!-- Home-knappen fører tilbage til forsiden og vises kun i desktopdesignet. -->
+
     </header>
-    <!-- Headeren indeholder hjemmesidens navn. Mobilmenuens knap er placeret visuelt i samme område. -->
+    <!-- Headeren viser navn og Home-knappen. -->
 
     <details class="mobile-navigation">
         <summary class="menu-toggle">
@@ -61,7 +64,7 @@
             <span class="menu-lines" aria-hidden="true"></span>
             <span class="menu-close" aria-hidden="true">×</span>
         </summary>
-        <!-- Summary er den indbyggede tastaturbetjente knap, der åbner og lukker details-menuen. -->
+
         <div class="mobile-menu">
             <nav aria-label="Hovednavigation på mobil">
                 <ul class="mobile-menu-list">
@@ -74,13 +77,13 @@
                                 <li><a class="mobile-link" href="personal-projects.html">PERSONAL PROJECTS</a></li>
                             </ul>
                         </details>
-                        <!-- Projects åbner en undermenu med de to projektsider uden brug af JavaScript. -->
+
                     </li>
                     <li><a class="mobile-link" href="about-me.html">ABOUT ME</a></li>
                     <li><a class="mobile-link" href="contact.html" aria-current="page">CONTACT</a></li>
                 </ul>
             </nav>
-            <!-- Menuen genbruger den fælles navigation. Contact er markeret som den aktuelle side. -->
+
             <p class="menu-label">NAVIGATION</p>
             <ul class="social-links social-links--mobile">
                 <li>
@@ -94,26 +97,27 @@
                     </a>
                 </li>
             </ul>
-            <!-- De sociale links åbner LinkedIn-profilen og brugerens mailprogram. Ikonerne er eksporteret fra Figma. -->
+
         </div>
-        <!-- Menulaget indeholder hovednavigation, Projects-undermenu og sociale links på mobil. -->
+
     </details>
-    <!-- Mobilnavigationen bruger details og summary til at skifte mellem åben og lukket tilstand. -->
+    <!-- Mobilnavigationen indeholder menuknap, sidelinks og sociale ikoner. -->
 
     <main class="semester-main contact-main" id="main-content" lang="en">
         <h1 class="semester-title">Contact<span class="contact-mobile-period">.</span></h1>
+
         <fieldset class="contact-form">
             <legend class="visually-hidden">Contact form</legend>
             <div class="contact-field contact-field--email">
                 <label for="contact-email">YOUR EMAIL</label>
                 <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="example@email.com">
             </div>
-            <!-- E-mailfeltet har en tilknyttet label og viser Figma-designets eksempeladresse som pladsholder. -->
+
             <div class="contact-field contact-field--message">
                 <label for="contact-message">YOUR MESSAGE</label>
                 <textarea id="contact-message" name="message" rows="6" placeholder="Write your message here..."></textarea>
             </div>
-            <!-- Beskedfeltet kan udfyldes med flere linjer. Længere beskeder kan læses ved at scrolle inde i feltet. -->
+
             <button class="desktop-button contact-send" type="button">
                 <span class="button-base">
                     <span class="button-label">SEND</span>
@@ -145,11 +149,11 @@
                     <span class="tear-accent tear-accent--right"></span>
                 </span>
             </button>
-            <!-- Send-knappen viser Figma-tilstandene, men sender ingen oplysninger. type="button" forhindrer afsendelse. -->
+
         </fieldset>
-        <!-- Fieldset samler de tilhørende felter semantisk. Der er bevidst intet form-element, så Enter heller ikke kan starte afsendelse i den aftalte visuelle demonstration. -->
+
     </main>
-    <!-- Main indeholder sidens ene hovedoverskrift og kontaktformularens visuelle demonstration. -->
+    <!-- Kontaktformularen indeholder e-mailfelt, beskedfelt og en Send-knap uden afsendelse. -->
 
     <footer class="semester-footer">
         <p class="semester-footer-name">
@@ -158,7 +162,7 @@
         </p>
         <p class="semester-footer-label">Portfolio</p>
     </footer>
-    <!-- Den fælles footer afslutter Contact med navn og Portfolio-tekst som i Figma. -->
+    <!-- Footeren viser navn og Portfolio-tekst. -->
 
     <nav class="desktop-navigation contact-navigation" aria-label="Hovednavigation på desktop">
         <ul class="desktop-menu-list">
@@ -195,7 +199,7 @@
                             <span class="tear-accent tear-accent--right"></span>
                         </span>
                     </summary>
-                    <!-- Knapteksten gentages i tre beskårne animationsudsnit. Kopierne er skjult for skærmlæsere. -->
+
                     <ul class="desktop-submenu">
                         <li>
                             <a class="desktop-button desktop-button--about" href="1-semester.html">
@@ -265,7 +269,7 @@
                         </li>
                     </ul>
                 </details>
-                <!-- Projects åbner de to projektlinks. Desktopdesignet bruger teksten PERSONLIGE PROJEKTER. -->
+
             </li>
             <li>
                 <a class="desktop-button desktop-button--about" href="about-me.html">
@@ -334,7 +338,7 @@
                 </a>
             </li>
         </ul>
-        <!-- Hovednavigationen markerer Contact som den aktuelle side. -->
+
         <ul class="social-links social-links--desktop">
             <li>
                 <a class="social-link social-link--linkedin" href="https://www.linkedin.com/in/mads-petersen-036247453/">
@@ -347,12 +351,10 @@
                 </a>
             </li>
         </ul>
-        <!-- De sociale links åbner LinkedIn-profilen og brugerens mailprogram. Ikonerne er eksporteret fra Figma. -->
+
     </nav>
-    <!-- Desktopnavigationen står permanent åben som aftalt. Den har hverken lukkeknap eller timer. -->
+    <!-- Desktopnavigationen indeholder sidelinks, projektundermenu og sociale ikoner. -->
 </body>
+
 </html>
-
-
-
 
