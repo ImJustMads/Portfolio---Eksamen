@@ -16,11 +16,11 @@
 
     <header class="site-header">
         <a class="brand" href="index.html">
-            <span class="brand-name">
+            <p class="brand-name">
                 <span class="brand-first-name">Mads Gabor</span>
                 <span class="brand-last-name">Christian Petersen</span>
-            </span>
-            <span class="brand-portfolio">Portfolio</span>
+            </p>
+            <p class="brand-portfolio">Portfolio</p>
         </a>
 
         <a class="desktop-button desktop-button--about semester-home" href="index.html">
@@ -59,55 +59,45 @@
     <!-- Headeren viser navn og Home-knappen. -->
 
     <details class="mobile-navigation">
-        <summary class="menu-toggle">
-            <span class="visually-hidden">Menu</span>
-            <span class="menu-lines" aria-hidden="true"></span>
-            <span class="menu-close" aria-hidden="true">×</span>
-        </summary>
+        <summary class="menu-toggle" aria-label="Menu"></summary>
 
-        <div class="mobile-menu">
-            <nav aria-label="Hovednavigation på mobil">
-                <ul class="mobile-menu-list">
-                    <li><a class="mobile-link" href="index.html">HOME</a></li>
-                    <li>
-                        <details class="mobile-projects">
-                            <summary class="mobile-link">PROJECTS<span class="projects-arrow" aria-hidden="true"></span></summary>
-                            <ul class="mobile-submenu">
-                                <li><a class="mobile-link" href="1-semester.html">1. SEMESTER</a></li>
-                                <li><a class="mobile-link" href="personal-projects.html">PERSONAL PROJECTS</a></li>
-                            </ul>
-                        </details>
+        <nav class="mobile-menu" aria-label="Hovednavigation på mobil">
+            <ul class="mobile-menu-list">
+                <li><a class="mobile-link" href="index.html">HOME</a></li>
+                <li>
+                    <details class="mobile-projects">
+                        <summary class="mobile-link">PROJECTS<span class="projects-arrow" aria-hidden="true"></span></summary>
+                        <ul class="mobile-submenu">
+                            <li><a class="mobile-link" href="1-semester.html">1. SEMESTER</a></li>
+                            <li><a class="mobile-link" href="personal-projects.html">PERSONAL PROJECTS</a></li>
+                        </ul>
+                    </details>
 
-                    </li>
-                    <li><a class="mobile-link" href="about-me.html" aria-current="page">ABOUT ME</a></li>
-                    <li><a class="mobile-link" href="contact.html">CONTACT</a></li>
-                </ul>
-            </nav>
+                </li>
+                <li><a class="mobile-link" href="about-me.html" aria-current="page">ABOUT ME</a></li>
+                <li><a class="mobile-link" href="contact.html">CONTACT</a></li>
+            </ul>
 
             <p class="menu-label">NAVIGATION</p>
             <ul class="social-links social-links--mobile">
                 <li>
-                    <a class="social-link social-link--linkedin" href="https://www.linkedin.com/in/mads-petersen-036247453/">
-                        <span class="visually-hidden">Mads Petersen på LinkedIn</span>
-                    </a>
+                    <a class="social-link social-link--linkedin" href="https://www.linkedin.com/in/mads-petersen-036247453/" aria-label="Mads Petersen på LinkedIn"></a>
                 </li>
                 <li>
-                    <a class="social-link social-link--mail" href="mailto:map052@edu.zealand.dk">
-                        <span class="visually-hidden">Skriv til map052@edu.zealand.dk</span>
-                    </a>
+                    <a class="social-link social-link--mail" href="mailto:map052@edu.zealand.dk" aria-label="Skriv til map052@edu.zealand.dk"></a>
                 </li>
             </ul>
 
-        </div>
+        </nav>
 
     </details>
     <!-- Mobilnavigationen indeholder menuknap, sidelinks og sociale ikoner. -->
 
     <main class="semester-main about-main" id="main-content" lang="en">
-        <h1 class="semester-title">About Me<span class="about-mobile-period">.</span></h1>
+        <h1 class="semester-title" id="about-title">About Me<span class="about-mobile-period">.</span></h1>
 
-        <div class="about-content">
-            <div class="about-profile">
+        <article class="about-content" aria-labelledby="about-title">
+            <section class="about-profile" aria-labelledby="about-biography-title">
                 <figure class="about-portrait">
                     <span class="about-portrait-base about-portrait-layer">
                         <img src="assets/images/about-portrait-photo.png" alt="Portræt af Mads med briller og en brun skjorte." lang="da" width="918" height="1224" decoding="async">
@@ -147,12 +137,12 @@
 
                 </figure>
                 <!-- Portrættet vises med en automatisk glitch-effekt. -->
-                <section class="about-biography" aria-labelledby="about-biography-title">
+                <header class="about-biography">
                     <h2 class="about-heading" id="about-biography-title">Who I am<span class="about-mobile-period">.</span></h2>
                     <p>I'm a multimedia design student at Zealand with an interest in graphic design, visual communication and digital experiences.</p>
-                </section>
+                </header>
                 <!-- Præsentation af min uddannelse og mine interesser. -->
-            </div>
+            </section>
 
             <figure class="about-quote">
                 <blockquote>
@@ -183,7 +173,7 @@
 
             </section>
             <!-- Kompetencerne vises med logoer for Figma, Illustrator, HTML og CSS. -->
-        </div>
+        </article>
 
     </main>
     <!-- Hovedindholdet samler portræt, præsentation, citat og kompetencer. -->
@@ -374,14 +364,10 @@
 
         <ul class="social-links social-links--desktop">
             <li>
-                <a class="social-link social-link--linkedin" href="https://www.linkedin.com/in/mads-petersen-036247453/">
-                    <span class="visually-hidden">Mads Petersen på LinkedIn</span>
-                </a>
+                <a class="social-link social-link--linkedin" href="https://www.linkedin.com/in/mads-petersen-036247453/" aria-label="Mads Petersen på LinkedIn"></a>
             </li>
             <li>
-                <a class="social-link social-link--mail" href="mailto:map052@edu.zealand.dk">
-                    <span class="visually-hidden">Skriv til map052@edu.zealand.dk</span>
-                </a>
+                <a class="social-link social-link--mail" href="mailto:map052@edu.zealand.dk" aria-label="Skriv til map052@edu.zealand.dk"></a>
             </li>
         </ul>
 

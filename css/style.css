@@ -231,64 +231,33 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 }
 
-.menu-lines, .menu-lines::before, .menu-lines::after {
-    position: absolute;
-
-    width: 1.6875rem;
-
-    height: 0.1875rem;
-
-    background-color: var(--color-background);
-
-}
-
-.menu-lines {
-    top: 0.875rem;
-
-    left: 0.8125rem;
-
-}
-
-.menu-lines::before, .menu-lines::after {
+.menu-toggle::before {
     content: "";
-
-    left: 0;
-
-}
-
-.menu-lines::before {
-    top: 0.6875rem;
-
-}
-
-.menu-lines::after {
-    top: 1.375rem;
-
-}
-
-.menu-close {
-    display: none;
-
     position: absolute;
-
-    top: 0;
-
-    left: 0.75rem;
-
-    font-size: 2.3125rem;
-
-    color: var(--color-background);
-
+    top: 0.875rem;
+    left: 0.8125rem;
+    width: 1.6875rem;
+    height: 0.1875rem;
+    background-color: var(--color-background);
+    box-shadow: 0 0.6875rem 0 var(--color-background), 0 1.375rem 0 var(--color-background);
 }
 
-.mobile-navigation[open] .menu-lines {
+.menu-toggle::after {
+    content: "×";
     display: none;
-
+    position: absolute;
+    top: 0;
+    left: 0.75rem;
+    font-size: 2.3125rem;
+    color: var(--color-background);
 }
 
-.mobile-navigation[open] .menu-close {
-    display: block;
+.mobile-navigation[open] .menu-toggle::before {
+    display: none;
+}
 
+.mobile-navigation[open] .menu-toggle::after {
+    display: block;
 }
 
 .mobile-navigation[open] .menu-toggle {
@@ -4355,7 +4324,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 }
 
-.contact-field label {
+.contact-field {
     display: block;
 
     font-size: 1.3125rem;
@@ -4596,7 +4565,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
     }
 
-    .contact-field label {
+    .contact-field {
         font-size: 1.5rem;
 
         line-height: 1.5;
@@ -4841,3 +4810,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 /* Kontaktfelter og den faste navigation på desktop. */
 
+
+/* Bidrag er underafsnit med egne overskrifter; behold den eksisterende tekststil. */
+.semester-project-contribution h3 {
+    margin: 0;
+    font: inherit;
+}

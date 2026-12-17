@@ -4,7 +4,6 @@ const semesterToggle = document.querySelector(".semester-navigation-toggle");
 
 if (semesterNavigation && semesterMenu && semesterToggle) {
     const semesterScreen = window.matchMedia("(min-width: 1100px)");
-    const toggleLabel = semesterToggle.querySelector(".visually-hidden");
     let autoCloseTimer;
 
     function setSemesterMenu(isOpen, isArrival = false) {
@@ -17,7 +16,7 @@ if (semesterNavigation && semesterMenu && semesterToggle) {
         semesterNavigation.classList.toggle("is-collapsed", !isOpen);
         semesterToggle.setAttribute("aria-expanded", String(isOpen));
         semesterMenu.inert = !isOpen;
-        toggleLabel.textContent = isOpen ? "Luk navigationen" : "Åbn navigationen";
+        semesterToggle.setAttribute("aria-label", isOpen ? "Luk navigationen" : "Åbn navigationen");
     }
     // Åbner eller lukker desktopmenuen og opdaterer dens tilstand.
 

@@ -16,65 +16,54 @@
 
     <header class="site-header">
         <a class="brand" href="index.html">
-            <span class="brand-name">
+            <p class="brand-name">
                 <span class="brand-first-name">Mads Gabor</span>
                 <span class="brand-last-name">Christian Petersen</span>
-            </span>
-            <span class="brand-portfolio">Portfolio</span>
+            </p>
+            <p class="brand-portfolio">Portfolio</p>
         </a>
 
     </header>
     <!-- Headeren viser navn og Portfolio-tekst. -->
 
     <details class="mobile-navigation">
-        <summary class="menu-toggle">
-            <span class="visually-hidden">Menu</span>
-            <span class="menu-lines" aria-hidden="true"></span>
-            <span class="menu-close" aria-hidden="true">×</span>
-        </summary>
+        <summary class="menu-toggle" aria-label="Menu"></summary>
 
-        <div class="mobile-menu">
-            <nav aria-label="Hovednavigation på mobil">
-                <ul class="mobile-menu-list">
-                    <li><a class="mobile-link" href="index.html" aria-current="page">HOME</a></li>
-                    <li>
-                        <details class="mobile-projects">
-                            <summary class="mobile-link">PROJECTS<span class="projects-arrow" aria-hidden="true"></span></summary>
-                            <ul class="mobile-submenu">
-                                <li><a class="mobile-link" href="1-semester.html">1. SEMESTER</a></li>
-                                <li><a class="mobile-link" href="personal-projects.html">PERSONAL PROJECTS</a></li>
-                            </ul>
-                        </details>
+        <nav class="mobile-menu" aria-label="Hovednavigation på mobil">
+            <ul class="mobile-menu-list">
+                <li><a class="mobile-link" href="index.html" aria-current="page">HOME</a></li>
+                <li>
+                    <details class="mobile-projects">
+                        <summary class="mobile-link">PROJECTS<span class="projects-arrow" aria-hidden="true"></span></summary>
+                        <ul class="mobile-submenu">
+                            <li><a class="mobile-link" href="1-semester.html">1. SEMESTER</a></li>
+                            <li><a class="mobile-link" href="personal-projects.html">PERSONAL PROJECTS</a></li>
+                        </ul>
+                    </details>
 
-                    </li>
-                    <li><a class="mobile-link" href="about-me.html">ABOUT ME</a></li>
-                    <li><a class="mobile-link" href="contact.html">CONTACT</a></li>
-                </ul>
-            </nav>
+                </li>
+                <li><a class="mobile-link" href="about-me.html">ABOUT ME</a></li>
+                <li><a class="mobile-link" href="contact.html">CONTACT</a></li>
+            </ul>
 
             <p class="menu-label">NAVIGATION</p>
             <ul class="social-links social-links--mobile">
                 <li>
-                    <a class="social-link social-link--linkedin" href="https://www.linkedin.com/in/mads-petersen-036247453/">
-                        <span class="visually-hidden">Mads Petersen på LinkedIn</span>
-                    </a>
+                    <a class="social-link social-link--linkedin" href="https://www.linkedin.com/in/mads-petersen-036247453/" aria-label="Mads Petersen på LinkedIn"></a>
                 </li>
                 <li>
-                    <a class="social-link social-link--mail" href="mailto:map052@edu.zealand.dk">
-                        <span class="visually-hidden">Skriv til map052@edu.zealand.dk</span>
-                    </a>
+                    <a class="social-link social-link--mail" href="mailto:map052@edu.zealand.dk" aria-label="Skriv til map052@edu.zealand.dk"></a>
                 </li>
             </ul>
 
-        </div>
+        </nav>
 
     </details>
     <!-- Mobilnavigationen indeholder menuknap, sidelinks og sociale ikoner. -->
 
     <main class="home-main" id="main-content">
         <h1 class="hero-title">
-            <button class="hero-trigger" type="button" data-position="1" data-phase="idle" aria-describedby="hero-instructions">
-                <span class="visually-hidden" lang="en">Visual storytelling. Creative thinking.</span>
+            <button class="hero-trigger" type="button" data-position="1" data-phase="idle" aria-describedby="hero-instructions" aria-label="Visual storytelling. Creative thinking." lang="en">
                 <span class="hero-letters" aria-hidden="true">
                     <span class="hero-letter hero-letter--1">V</span>
                     <span class="hero-letter hero-letter--2">I</span>
@@ -298,14 +287,10 @@
 
         <ul class="social-links social-links--desktop">
             <li>
-                <a class="social-link social-link--linkedin" href="https://www.linkedin.com/in/mads-petersen-036247453/">
-                    <span class="visually-hidden">Mads Petersen på LinkedIn</span>
-                </a>
+                <a class="social-link social-link--linkedin" href="https://www.linkedin.com/in/mads-petersen-036247453/" aria-label="Mads Petersen på LinkedIn"></a>
             </li>
             <li>
-                <a class="social-link social-link--mail" href="mailto:map052@edu.zealand.dk">
-                    <span class="visually-hidden">Skriv til map052@edu.zealand.dk</span>
-                </a>
+                <a class="social-link social-link--mail" href="mailto:map052@edu.zealand.dk" aria-label="Skriv til map052@edu.zealand.dk"></a>
             </li>
         </ul>
 

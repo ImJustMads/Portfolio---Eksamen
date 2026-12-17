@@ -16,11 +16,11 @@
 
     <header class="site-header">
         <a class="brand" href="index.html">
-            <span class="brand-name">
+            <p class="brand-name">
                 <span class="brand-first-name">Mads Gabor</span>
                 <span class="brand-last-name">Christian Petersen</span>
-            </span>
-            <span class="brand-portfolio">Portfolio</span>
+            </p>
+            <p class="brand-portfolio">Portfolio</p>
         </a>
 
         <a class="desktop-button desktop-button--about semester-home" href="index.html">
@@ -59,46 +59,36 @@
     <!-- Headeren viser navn og Home-knappen. -->
 
     <details class="mobile-navigation">
-        <summary class="menu-toggle">
-            <span class="visually-hidden">Menu</span>
-            <span class="menu-lines" aria-hidden="true"></span>
-            <span class="menu-close" aria-hidden="true">×</span>
-        </summary>
+        <summary class="menu-toggle" aria-label="Menu"></summary>
 
-        <div class="mobile-menu">
-            <nav aria-label="Hovednavigation på mobil">
-                <ul class="mobile-menu-list">
-                    <li><a class="mobile-link" href="index.html">HOME</a></li>
-                    <li>
-                        <details class="mobile-projects">
-                            <summary class="mobile-link">PROJECTS<span class="projects-arrow" aria-hidden="true"></span></summary>
-                            <ul class="mobile-submenu">
-                                <li><a class="mobile-link" href="1-semester.html">1. SEMESTER</a></li>
-                                <li><a class="mobile-link" href="personal-projects.html">PERSONAL PROJECTS</a></li>
-                            </ul>
-                        </details>
+        <nav class="mobile-menu" aria-label="Hovednavigation på mobil">
+            <ul class="mobile-menu-list">
+                <li><a class="mobile-link" href="index.html">HOME</a></li>
+                <li>
+                    <details class="mobile-projects">
+                        <summary class="mobile-link">PROJECTS<span class="projects-arrow" aria-hidden="true"></span></summary>
+                        <ul class="mobile-submenu">
+                            <li><a class="mobile-link" href="1-semester.html">1. SEMESTER</a></li>
+                            <li><a class="mobile-link" href="personal-projects.html">PERSONAL PROJECTS</a></li>
+                        </ul>
+                    </details>
 
-                    </li>
-                    <li><a class="mobile-link" href="about-me.html">ABOUT ME</a></li>
-                    <li><a class="mobile-link" href="contact.html" aria-current="page">CONTACT</a></li>
-                </ul>
-            </nav>
+                </li>
+                <li><a class="mobile-link" href="about-me.html">ABOUT ME</a></li>
+                <li><a class="mobile-link" href="contact.html" aria-current="page">CONTACT</a></li>
+            </ul>
 
             <p class="menu-label">NAVIGATION</p>
             <ul class="social-links social-links--mobile">
                 <li>
-                    <a class="social-link social-link--linkedin" href="https://www.linkedin.com/in/mads-petersen-036247453/">
-                        <span class="visually-hidden">Mads Petersen på LinkedIn</span>
-                    </a>
+                    <a class="social-link social-link--linkedin" href="https://www.linkedin.com/in/mads-petersen-036247453/" aria-label="Mads Petersen på LinkedIn"></a>
                 </li>
                 <li>
-                    <a class="social-link social-link--mail" href="mailto:map052@edu.zealand.dk">
-                        <span class="visually-hidden">Skriv til map052@edu.zealand.dk</span>
-                    </a>
+                    <a class="social-link social-link--mail" href="mailto:map052@edu.zealand.dk" aria-label="Skriv til map052@edu.zealand.dk"></a>
                 </li>
             </ul>
 
-        </div>
+        </nav>
 
     </details>
     <!-- Mobilnavigationen indeholder menuknap, sidelinks og sociale ikoner. -->
@@ -108,15 +98,15 @@
 
         <fieldset class="contact-form">
             <legend class="visually-hidden">Contact form</legend>
-            <div class="contact-field contact-field--email">
-                <label for="contact-email">YOUR EMAIL</label>
+            <label class="contact-field contact-field--email" for="contact-email">
+                YOUR EMAIL
                 <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="example@email.com">
-            </div>
+            </label>
 
-            <div class="contact-field contact-field--message">
-                <label for="contact-message">YOUR MESSAGE</label>
+            <label class="contact-field contact-field--message" for="contact-message">
+                YOUR MESSAGE
                 <textarea id="contact-message" name="message" rows="6" placeholder="Write your message here..."></textarea>
-            </div>
+            </label>
 
             <button class="desktop-button contact-send" type="button">
                 <span class="button-base">
@@ -341,14 +331,10 @@
 
         <ul class="social-links social-links--desktop">
             <li>
-                <a class="social-link social-link--linkedin" href="https://www.linkedin.com/in/mads-petersen-036247453/">
-                    <span class="visually-hidden">Mads Petersen på LinkedIn</span>
-                </a>
+                <a class="social-link social-link--linkedin" href="https://www.linkedin.com/in/mads-petersen-036247453/" aria-label="Mads Petersen på LinkedIn"></a>
             </li>
             <li>
-                <a class="social-link social-link--mail" href="mailto:map052@edu.zealand.dk">
-                    <span class="visually-hidden">Skriv til map052@edu.zealand.dk</span>
-                </a>
+                <a class="social-link social-link--mail" href="mailto:map052@edu.zealand.dk" aria-label="Skriv til map052@edu.zealand.dk"></a>
             </li>
         </ul>
 
